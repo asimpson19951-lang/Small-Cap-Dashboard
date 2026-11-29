@@ -227,7 +227,17 @@ export function chartSvg(allBars, opts = {}) {
   const top = 8, right = compact ? 92 : 112, left = 4, axisH = 20;
   const volumeH = Math.max(24, Math.round((height - top - axisH) * 0.15)), gap = 6;
   const plotW = width - left - right;
-  const plotH = height - top - axisH - volumeH - gap;
+  // LEFTOVERS 4 (Nov 29 2026): indicator panes (breadth, stretch, short vol %) under the volume pane, aligned to `full`
+  // by index and sliced with the same window, so they pan and zoom with the candles. Each pane keeps >= 70% of its
+  // nominal height and the price plot keeps >= 90 px.
+  const paneList = Array.isArray(opts.panes) ? opts.panes.filter((p) => p && Array.isArray(p.values)) : [];
+  let paneH = compact ? 40 : 54;
+  if (paneList.length) {
+    const room = height - top - axisH - volumeH - gap - 90;
+    paneH = Math.max(Math.round(paneH * 0.7), Math.min(paneH, Math.floor(room / paneList.length) - gap));
+  }
+  const panesH = paneList.length * (paneH + gap);
+  const plotH = height - top - axisH - volumeH - gap - panesH;
   const volumeTop = top + plotH + gap;
   const bottom = height - axisH;
 
@@ -330,6 +340,54 @@ export function chartSvg(allBars, opts = {}) {
     s += `<rect class="tvc-vol" x="${f(xAt(i) - bodyW / 2)}" y="${f(volumeTop + volumeH - h)}" width="${f(bodyW)}" height="${f(h)}" fill="${b.c >= b.o ? T.volUp : T.volDown}"/>`;
   });
 
+  // indicator panes (bars, never lines): signed = from zero, green >= 0 / red < 0; level = from the window's low;
+  // updown = values up (green) and values2 down (red) from a mid line; gold = 2-yr extreme fill; colors = per-bar override.
+  let py = volumeTop + volumeH + gap;
+  paneList.forEach((p, pi) => {
+    const win = (a) => (Array.isArray(a) ? a.slice(start, end).map(finite) : null);
+    const v = win(p.values), v2 = win(p.values2), cols = Array.isArray(p.colors) ? p.colors.slice(start, end) : null;
+    const gold = new Set(p.goldFill ? (p.gold || []).map((gi) => gi - start) : []), gf = p.goldFill; // caller's 2-yr extreme fill
+    const fmt = typeof p.fmt === 'function' ? p.fmt : (q) => String(Math.round(q * 100) / 100);
+    const ok = v.filter((q) => q != null).concat(v2 ? v2.filter((q) => q != null) : []);
+    let o = `<g class="tvc-pane" data-pane="${pi}"><rect x="${left}" y="${f(py)}" width="${plotW}" height="${paneH}" fill="#06080a"/>`;
+    const lab = (yy, txt) => `<text class="tvc-pane-ax" x="${axX}" y="${f(yy)}" fill="${T.textHi}" font-size="${compact ? 10 : 11}">${escAttr(txt)}</text>`;
+    if (ok.length) {
+      const bar = (i, y1, h1, fill) => `<rect class="tvc-pane-bar" x="${f(xAt(i) - bodyW / 2)}" y="${f(y1)}" width="${f(bodyW)}" height="${f(Math.max(0.8, h1))}" fill="${fill}"/>`;
+      if (p.mode === 'updown') {
+        const mx = Math.max(1, ...ok), mid = py + paneH / 2, sc = (paneH / 2 - 2) / mx;
+        o += `<line x1="${left}" x2="${left + plotW}" y1="${f(mid)}" y2="${f(mid)}" stroke="#464b52"/>`;
+        v.forEach((q, i) => { if (q != null && q > 0) o += bar(i, mid - q * sc, q * sc, gold.has(i) ? gf : T.up); });
+        (v2 || []).forEach((q, i) => { if (q != null && q > 0) o += bar(i, mid, q * sc, gold.has(i) ? gf : T.down); });
+        o += lab(py + 10, `${fmt(mx)} up`) + lab(py + paneH - 2, `${fmt(mx)} dn`);
+      } else {
+        const mn = Math.min(...ok), mx = Math.max(...ok);
+        const signed = p.mode !== 'level';
+        const lo2 = signed ? Math.min(0, mn) : mn - (mx - mn) * 0.15, hi2 = signed ? Math.max(0, mx) : mx, r = hi2 - lo2 || 1;
+        const YY = (q) => py + 2 + ((hi2 - q) / r) * (paneH - 4), base = signed ? YY(0) : py + paneH;
+        if (Array.isArray(p.band) && finite(p.band[0]) != null && finite(p.band[1]) != null) {
+          const b0 = YY(Math.min(hi2, Math.max(lo2, p.band[1]))), b1 = YY(Math.min(hi2, Math.max(lo2, p.band[0])));
+          o += `<rect class="tvc-pane-band" x="${left}" y="${f(b0)}" width="${plotW}" height="${f(Math.max(0, b1 - b0))}" fill="#3a3f46" opacity="0.45"/>`;
+        }
+        if (signed && lo2 < 0 && hi2 > 0) o += `<line x1="${left}" x2="${left + plotW}" y1="${f(base)}" y2="${f(base)}" stroke="#464b52"/>`;
+        v.forEach((q, i) => {
+          if (q == null) return;
+          const y1 = YY(q);
+          const fill = gold.has(i) ? gf : cols?.[i] || (signed ? (q >= 0 ? T.up : T.down) : '#8fb4e0');
+          o += bar(i, Math.min(base, y1), Math.abs(base - y1), fill);
+        });
+        o += lab(py + 10, fmt(hi2)) + lab(py + paneH - 2, fmt(lo2));
+        const rv = finite(p.ref);
+        if (rv != null && rv >= lo2 && rv <= hi2) {
+          o += `<line class="tvc-pane-ref" x1="${left}" x2="${left + plotW}" y1="${f(YY(rv))}" y2="${f(YY(rv))}" stroke="${T.textHi}" stroke-width="1" stroke-dasharray="4 3"/>`;
+          if (p.refLabel) o += `<text x="${left + plotW - 4}" y="${f(YY(rv) - 3)}" fill="${T.textHi}" font-size="10.5" text-anchor="end">${escAttr(p.refLabel)}</text>`;
+        }
+      }
+    }
+    o += `<text class="tvc-pane-label" x="${left + 4}" y="${f(py + 11)}" fill="${T.textHi}" font-size="${compact ? 10 : 11}">${escAttr(p.label || '')}</text></g>`;
+    s += o;
+    py += paneH + gap;
+  });
+
   // last price: solid line + badge on the axis
   const last = bars.at(-1);
   const lastCol = last.c >= last.o ? T.up : T.down;
@@ -410,10 +468,37 @@ function draw(host) {
   const width = Math.max(240, Math.floor(host.clientWidth || st.opts.width || 640));
   const height = Math.max(160, Math.floor(host.clientHeight || st.opts.height || 320));
   st.size = { width, height };
-  const out = chartSvg(st.bars, { tf: st.tf, width, height, view: st.view, levels: st.opts.levels, fills: st.opts.fills, ref: st.opts.ref, refName: st.opts.refName, ticker: st.opts.ticker, indicators: st.ind });
+  const out = chartSvg(st.bars, { tf: st.tf, width, height, view: st.view, levels: st.opts.levels, fills: st.opts.fills, ref: st.opts.ref, refName: st.opts.refName, ticker: st.opts.ticker, indicators: st.ind, panes: panesFor(st) });
   st.layout = out.layout;
   if (st.view.autoScale !== false) { st.view.low = out.low; st.view.high = out.high; }
   host.innerHTML = out.svg + toolbar(st);
+}
+
+// LEFTOVERS 4: opts.panes = [{ label, mode, fmt, dates: [session dates], values, values2?, gold?: [index into dates], goldFill? (the caller's colour),
+// colors?, ref?, refLabel?, band? }]. Daily measures: drawn on the D timeframe only, matched to the bars by date (a date
+// with no bar is dropped, a bar with no value stays empty). Cached per bars array.
+export function alignPanes(bars, panes) {
+  if (!Array.isArray(panes) || !panes.length || !bars?.length) return null;
+  const pos = new Map(bars.map((b, i) => [b.t, i]));
+  return panes.map((p) => {
+    const n = bars.length, values = new Array(n).fill(null), values2 = p.values2 ? new Array(n).fill(null) : null;
+    const colors = Array.isArray(p.colors) ? new Array(n).fill(null) : null, gold = [];
+    const goldSet = new Set(p.gold || []);
+    (p.dates || []).forEach((d, j) => {
+      const i = pos.get(toMs(d));
+      if (i == null) return;
+      values[i] = p.values?.[j] ?? null;
+      if (values2) values2[i] = p.values2?.[j] ?? null;
+      if (colors) colors[i] = p.colors[j] ?? null;
+      if (goldSet.has(j)) gold.push(i);
+    });
+    return { label: p.label, mode: p.mode, fmt: p.fmt, values, values2, colors, gold, goldFill: p.goldFill, ref: p.ref, refLabel: p.refLabel, band: p.band };
+  });
+}
+function panesFor(st) {
+  if (st.tf !== 'D' || !st.opts.panes?.length) return null;
+  if (st.paneCache?.bars !== st.bars) st.paneCache = { bars: st.bars, panes: alignPanes(st.bars, st.opts.panes) };
+  return st.paneCache.panes;
 }
 
 function toolbar(st) {

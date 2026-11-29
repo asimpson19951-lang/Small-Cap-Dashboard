@@ -879,6 +879,19 @@ h3 {
   letter-spacing:0;
   text-align: center;
 }
+/* LEFTOVERS 3 (Nov 29 2026): on the TI book the stale banner floated over the chart's 2m / 10m / 1h / D / reset chips.
+   On wide screens it now sits in the book's own header row, right side, and never floats over the list or the chart. */
+@media (min-width: 1024px) {
+  #tiBook > .section-stale-overlay > span {
+    position: absolute;
+    top: 5px;
+    right: 72px;
+    margin: 0;
+    padding: 4px 8px;
+    max-width: min(560px, calc(100% - 760px));
+    box-shadow: none;
+  }
+}
 .section-degraded { position: relative; }
 .section-stale-overlay.section-degraded-overlay {
   inset: 8px 8px auto auto;

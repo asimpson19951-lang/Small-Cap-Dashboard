@@ -1,4 +1,4 @@
-import { tvcAttr } from './chart-core.mjs?v=V2.23.1'; // node-safe: returns '' without a DOM
+import { tvcAttr } from './chart-core.mjs?v=V2.23.2'; // node-safe: returns '' without a DOM
 // RC2 C3a shared helpers for the Regime / Internals / Market additions. Pure (no DOM) except loadJson.
 // Display laws: no dim text, every number unit-marked, 12-hour MT times, candles for every price chart
 // (hollow green up / solid red down, black pane, EMA 8 orange, BB 20,2 purple), non-price series as bars.
@@ -175,9 +175,11 @@ export function candleChart(bars, { w = 900, h = 460, show = 60, title = '', pan
   for (const p of panes) s += barPane(p.values, p);
   const ticks = compact ? [0, Math.floor(n / 2), n - 1] : [0, Math.floor(n / 4), Math.floor(n / 2), Math.floor((3 * n) / 4), n - 1];
   ticks.forEach((i, k) => { s += T(X(i).toFixed(1), h - 4, esc(dLabel(D[i][0], false)), k === 0 ? 'start' : k === ticks.length - 1 ? 'end' : 'middle', '#e0e5e7', fs); });
-  // R38: a plain price chart (no breadth panes under it) is swapped in the page for the board's one shared interactive
-  // chart (chart-core.mjs); charts that carry measured panes keep this static drawing so the panes stay aligned.
-  const tvc = panes.length ? '' : tvcAttr(B, { tf: 'D', ticker, defaultCount: show });
+  // R38: every price chart is swapped in the page for the board's one shared interactive chart (chart-core.mjs).
+  // LEFTOVERS 4 (Nov 29 2026): charts with measured panes now hydrate too; the panes travel by session date, so they
+  // pan and zoom with the candles (D timeframe; the panes are daily measures and step aside on 2m / 10m / 1h).
+  const paneOpts = panes.length ? panes.map((p) => ({ ...p, goldFill: '#e4b76e', dates: D.map((b) => b[0]) })) : undefined;
+  const tvc = tvcAttr(B, { tf: 'D', ticker, defaultCount: show, panes: paneOpts });
   return `<svg${tvc} class="r2c" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(title)}, daily candles, ${n} sessions">${s}</svg>`;
 }
 

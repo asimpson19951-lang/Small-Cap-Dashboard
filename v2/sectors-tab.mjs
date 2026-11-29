@@ -28,7 +28,7 @@ const f1 = (v) => (finite(v) == null ? '—' : `${v.toFixed(1)}%`);
 export const cls = (v) => (finite(v) == null || v === 0 ? '' : v > 0 ? 'tt-up' : 'tt-down');
 
 import { marketSessionClock, previousTradingSession, tradingSessionGap } from './market-calendar.mjs';
-import { mtStamp12 } from './mr-map.mjs?v=V2.23.1';
+import { mtStamp12 } from './mr-map.mjs?v=V2.23.2';
 
 /** The most recent COMPLETED NYSE session at nowMs (today only after close + 15 min). */
 export function expectedBarSession(nowMs = Date.now()) {
@@ -215,12 +215,11 @@ export function splitSectorsInsight(html) {
 
 /**
  * SPY benchmark (BOARD_RULES R93, Austin Nov 24 2026: "For entire board, SPY should be the benchmark, some still are using IWM").
- * The live sector_board_runs rows carry today's move and a 20-session strip vs IWM only. This view recomputes every relative
- * number against the chosen benchmark from data already in the run: vs = ETF today % − benchmark today %; strip vs = the
- * same per session; normal swing = median |ETF % − benchmark %| over the strip's prior sessions (19: the strip holds 20
- * including today, so this is one session shorter than the producer's 20-session IWM swing); × swing = vs ÷ that swing;
- * rank = biggest |× swing| first. bench 'IWM' (the RS view's toggle) keeps the producer's stored IWM numbers unchanged.
- * Producer change for an exact 20-session SPY swing: run-sector-board should also write vs_spy_pct / swing_spy_pct / move_x_spy.
+ * Stored vs_spy_pct / swing_spy_pct / move_x_spy (run-sector-board v4, Nov 28 2026, exact 20-session swing) are used when
+ * present, each field independently; the strip recompute is the fallback for older runs: vs = ETF today % − benchmark today %;
+ * strip vs = the same per session; normal swing = median |ETF % − benchmark %| over the strip's prior 19 sessions (the strip
+ * holds 20 including today); x swing = vs / swing; rank = biggest |x swing| first (always recomputed). The per-session strip
+ * vs is always recomputed. bench 'IWM' (the RS view's toggle) keeps the producer's stored IWM numbers unchanged.
  */
 const median = (a) => { const s = a.filter((x) => finite(x) != null).sort((x, y) => x - y); const n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
 const r2 = (v) => (finite(v) == null ? null : Math.round(v * 100) / 100);
@@ -233,13 +232,18 @@ export function benchView(model, bench = 'SPY') {
   const bs = Array.isArray(b.spark) ? b.spark : [];
   const conv = (r) => {
     const t = finite(r.today_pct);
-    const vs = t == null ? null : r2(t - b.today_pct);
+    const stored = (v) => (finite(v) == null ? null : r2(v));
+    const vsStored = stored(r.vs_spy_pct);
+    const vs = vsStored != null ? vsStored : t == null ? null : r2(t - b.today_pct);
     const sp = Array.isArray(r.spark) ? r.spark : [];
     const off = bs.length - sp.length;
     const spark = sp.map((x, i) => { const y = bs[i + off]; const v = finite(x?.pct) != null && finite(y?.pct) != null ? r2(x.pct - y.pct) : null; return { ...x, vs: v }; });
-    const swing = spark.length >= 11 ? median(spark.slice(0, -1).map((x) => (x.vs == null ? null : Math.abs(x.vs)))) : null;
-    const mx = vs != null && swing ? r2(vs / swing) : null;
-    return { ...r, vs_pct: vs, spark, swing_pct: swing == null ? null : r2(swing), move_x: mx, move_x_iwm: r.move_x, swing_iwm_pct: r.swing_pct, rank_iwm: r.rank };
+    const swStored = stored(r.swing_spy_pct);
+    const swRaw = spark.length >= 11 ? median(spark.slice(0, -1).map((x) => (x.vs == null ? null : Math.abs(x.vs)))) : null;
+    const swing = swStored != null ? swStored : swRaw == null ? null : r2(swRaw);
+    const mxStored = stored(r.move_x_spy);
+    const mx = mxStored != null ? mxStored : vs != null && swing ? r2(vs / swing) : null;
+    return { ...r, vs_pct: vs, spark, swing_pct: swing, move_x: mx, move_x_iwm: r.move_x, swing_iwm_pct: r.swing_pct, rank_iwm: r.rank };
   };
   const rows = model.rows.map(conv);
   [...rows].sort((x, y) => (finite(y.move_x) == null ? -1 : Math.abs(y.move_x)) - (finite(x.move_x) == null ? -1 : Math.abs(x.move_x)) || (x.ticker < y.ticker ? -1 : 1))
@@ -307,7 +311,7 @@ export function renderSectorsFootnote(snap) {
   if (!snap?.windows) return '';
   const W = snap.windows;
   return `<details class="fold sec"><summary>Sources and definitions<span>board numbers, 2-yr primitives, pctile method</span></summary><p class="note">
-    <b>Board numbers</b> (today, rvol, 5D, 20D, members): the live <b>sector_board_runs</b> run, unchanged. <b>vs ${esc(snap.rsRule?.bench || 'SPY')}, × swing and the 20-session strip</b> are recomputed on the page against the benchmark from the same run (ETF % minus benchmark %; normal swing = median of the prior 19 sessions in the strip); the IWM switch shows the run's stored IWM numbers.
+    <b>Board numbers</b> (today, rvol, 5D, 20D, members): the live <b>sector_board_runs</b> run, unchanged. <b>vs ${esc(snap.rsRule?.bench || 'SPY')}, × swing and the 20-session strip</b> are read from the run against the benchmark (ETF % minus benchmark %). vs SPY numbers come from the run (20-session normal swing); older runs fall back to a 19-session recompute from the strip. The IWM switch shows the run's stored IWM numbers.
     ${snap.rsRule ? `<b>1M RS vs ${esc(snap.rsRule.bench)}</b> (and its 2-yr percentile): the ETF's ${snap.rsRule.sessions}-session % return minus ${esc(snap.rsRule.bench)}'s, in pp, the same rule and file as the relative-strength view at the top of this tab; the benchmark follows its SPY / IWM switch.
     <b>×ATR vs 8EMA</b> (and its pctile): computed offline from daily bars, ${snap.source.sessions} sessions ${esc(snap.source.first)} → ${esc(snap.source.last)}. ×ATR = (close − EMA8) ÷ Wilder ATR14.` : `<b>New primitives</b> (20D / 5D vs IWM, tails, ×ATR vs 8EMA, pctiles): computed offline from daily bars, ${snap.source.sessions} sessions ${esc(snap.source.first)} → ${esc(snap.source.last)}. Relative return = (ETF ÷ IWM) now vs N sessions ago. ×ATR = (close − EMA8) ÷ Wilder ATR14.`}
     <b>Pctile</b> = share of the last ${W.pctileSessions} sessions (about 2 years; ranked only against sessions up to the reading day) at or below the reading. EMA8 / ATR14 warm-up is ${W.warmupSessions}+ sessions deep before the window starts.

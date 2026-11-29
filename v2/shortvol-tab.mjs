@@ -1,9 +1,10 @@
 // Short-volume B2: pure exported render functions + optional browser self-wiring.
 // Use #shortvolRoot inside #view-shortvol. The SECTORS strip is an explicit export,
 // fetched/mounted by its host; this tab never fetches or renders that strip.
-import { foldHead } from './info-chip.mjs?v=V2.23.1';
+import { foldHead } from './info-chip.mjs?v=V2.23.2';
 import { isTradingSession, previousTradingSession, tradingSessionGap, fmtMT12Date } from './market-calendar.mjs';
-import { hm12, candleSpark } from './mr-map.mjs?v=V2.23.1';
+import { hm12, candleSpark } from './mr-map.mjs?v=V2.23.2';
+import { tvcAttr } from './chart-core.mjs?v=V2.23.2'; // node-safe: returns '' without a DOM
 
 export const LABEL = 'off-exchange short-sale volume, not short interest';
 export const FULL_HISTORY = 503;
@@ -107,7 +108,13 @@ export function renderNameChart(r, bars, { w = 560, state = 'ok' } = {}) {
   const withPrice = A.days.length >= 2;
   const rows = withPrice ? A.days : spark;
   if (!rows.some((p) => fin(p.ratio_pct))) return `<p class="note">${esc(r.t)}: no short-volume history to draw.</p>`;
-  let svg = `<svg class="sv-nc" viewBox="0 0 ${w} ${H}" role="img" aria-label="${esc(r.t)} daily candles over short volume % bars, ${rows.length} sessions"><rect width="${w}" height="${H}" fill="#000"/>`;
+  // LEFTOVERS 4 (Nov 29 2026): in the page this drawing is swapped for the board's shared interactive chart (pan, zoom,
+  // timeframes) with the short vol % pane under it, matched by session date; this static SVG stays the no-JS / node view.
+  const tvc = withPrice ? tvcAttr(A.days.map((d) => [d.date, Number(d.bar.o), Number(d.bar.h), Number(d.bar.l), Number(d.bar.c), d.bar.v ?? null]), {
+    tf: 'D', ticker: r.t, defaultCount: A.days.length,
+    panes: [{ label: 'Short vol % · FINRA off-exchange', mode: 'signed', dates: A.days.map((d) => d.date), values: A.days.map((d) => d.ratio_pct), colors: A.days.map((d) => barTone(d.ratio_pct, med)), ref: fin(med) ? med : null, refLabel: fin(med) ? `med ${pct(med)}` : '', band: r.band && fin(r.band.low_pct) && fin(r.band.high_pct) ? [r.band.low_pct, r.band.high_pct] : null, fmt: (v) => pct(v) }],
+  }) : '';
+  let svg = `<svg${tvc} class="sv-nc" viewBox="0 0 ${w} ${H}" role="img" aria-label="${esc(r.t)} daily candles over short volume % bars, ${rows.length} sessions"><rect width="${w}" height="${H}" fill="#000"/>`;
   if (withPrice) {
     const C = candleSpark(A.days.map((d) => ({ o: Number(d.bar.o), h: Number(d.bar.h), l: Number(d.bar.l), c: Number(d.bar.c) })), { w: plotW, h: priceH, padTop: 8, padBot: 6 });
     const hiP = Math.max(...A.days.map((d) => Number(d.bar.h ?? d.bar.c))), loP = Math.min(...A.days.map((d) => Number(d.bar.l ?? d.bar.c)));

@@ -24,6 +24,9 @@
 
 const PHONE_MAX = 768;
 const LOCK_MS = 650;
+// LEFTOVERS 2 (Nov 29 2026): a wheel event that arrives while a step is locked extends the lock by this much, so a trackpad
+// flick or a fast burst (10 x 20 px in ~0.7 s stepped two sections on every 3+ section tab) moves exactly one section.
+const QUIET_MS = 200;
 const GAP = 10; // px of air between the tab bar and a section's first block
 const DESCEND = new Set(['block', 'flow-root', 'contents']);
 
@@ -35,6 +38,12 @@ let lastPanel = null;
 let panelPad = null;
 let lockUntil = 0;
 let raf = 0;
+// LEFTOVERS 1 (Nov 29 2026): the section start the page is parked on ({ el, k, n }), kept across re-layouts. A module
+// re-render that briefly shrinks the page lets the browser clamp scrollY BEFORE layout() runs (Sectors parked on its
+// last section: 3,109 -> 2,937 px, exactly the shrunken page's max scroll); layout() returns to the parked section instead
+// of keeping the clamped scrollY.
+let parked = null;
+let parkTimer = 0;
 let dotsHost = null;
 let enabled = false;
 
@@ -116,20 +125,44 @@ export function layout() {
   const y0 = window.scrollY;
   const w0 = document.querySelector('[data-walk-current]');
   const walked = w0 && onView(w0) ? w0 : null;
-  // A page that sat on a section start stays on that section's start after the re-layout (the start may move).
-  let aligned = -1;
-  if (starts.length && lastPanel === activePanel()) {
-    const k = currentIndex();
-    if (starts[k]?.el?.isConnected && Math.abs(targetY(starts[k].el) - y0) <= 4) aligned = k;
-  }
+  // A page parked on a section start stays on that section after the re-layout (the start may move, and scrollY may
+  // already have been clamped by a page that shrank for a frame). Same panel only: a tab switch keeps its own scroll.
+  const samePanel = !!parked && lastPanel === activePanel();
+  const anchor = samePanel && parked.el.isConnected ? parked.el : null;
+  const parkedK = samePanel && !anchor ? parked.k : -1, parkedN = parked?.n ?? 0;
   try { doLayout(); } finally {
     if (pinH) body.style.minHeight = prevMin;
   }
   if (Date.now() < lockUntil) return; // a go() is in flight; its settle check re-aims it
-  const want = aligned >= 0 && starts[aligned] ? targetY(starts[aligned].el) : y0;
+  let want = y0;
+  if (anchor && starts.length) { const k = sectionOf(anchor); if (k >= 0 && starts[k]) want = targetY(starts[k].el); }
+  // The parked start was replaced by a re-render: same section index, if the tab still has the same number of sections.
+  else if (parkedK >= 0 && starts.length === parkedN && starts[parkedK]) want = targetY(starts[parkedK].el);
   if (Math.abs(window.scrollY - want) > 1) window.scrollTo({ top: want, behavior: 'instant' });
   // The walked row (list walk) stays on screen through a re-layout.
   if (walked && walked.isConnected && !onView(walked)) reveal(walked);
+  park();
+}
+
+/** Record the section start the page sits on (within 4 px), or none. Keeps the original anchor while it is still in that section. */
+function park() {
+  if (!enabled || !starts.length) { parked = null; return; }
+  const k = currentIndex(), s = starts[k];
+  if (!s?.el?.isConnected || Math.abs(targetY(s.el) - window.scrollY) > 4) { parked = null; return; }
+  const keep = parked?.el?.isConnected && sectionOf(parked.el) === k;
+  parked = { el: keep ? parked.el : s.el, k, n: starts.length };
+}
+
+/**
+ * Lock section stepping for ms; re-park once the lock ends (scroll events during a lock do not park). A move passes where
+ * it is going (`to`: a section index, or null = not a section start) so a re-layout right after the lock never pulls the
+ * page back to the section it just left. A burst extension passes nothing and keeps the current target.
+ */
+function lockFor(ms, to) {
+  if (to !== undefined) parked = to != null && starts[to]?.el ? { el: starts[to].el, k: to, n: starts.length } : null;
+  lockUntil = Math.max(lockUntil, Date.now() + ms);
+  clearTimeout(parkTimer);
+  parkTimer = setTimeout(() => { if (Date.now() >= lockUntil) park(); }, lockUntil - Date.now() + 40);
 }
 
 const onView = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > navH() && r.top < window.innerHeight; };
@@ -367,7 +400,7 @@ function go(i, behavior = 'smooth') {
   if (!starts.length) return;
   const k = Math.max(0, Math.min(starts.length - 1, i));
   window.__walkSettleCancel?.(); // a section move ends the list walk's follow-up (it must not pull the page back)
-  lockUntil = Date.now() + LOCK_MS;
+  lockFor(LOCK_MS, k);
   window.scrollTo({ top: targetY(starts[k].el), behavior });
   markDot(k);
   // REDTEAM_POLISH #2: a module re-render during the smooth scroll can move the target; land exactly on it.
@@ -408,7 +441,7 @@ export function reveal(el) {
     const span = k + 1 < starts.length ? sectionEnd(k) - top : document.documentElement.scrollHeight - window.innerHeight - top + screenH();
     if (span <= screenH() + 4) {
       if (Math.abs(window.scrollY - top) <= 4) return false;
-      lockUntil = Date.now() + 120;
+      lockFor(120, k);
       window.scrollTo({ top, behavior: 'instant' });
       markDot(k);
       return true;
@@ -424,7 +457,7 @@ export function reveal(el) {
   if (!starts.length) { el.scrollIntoView({ block: 'nearest', behavior: 'instant' }); return true; }
   const k = sectionOf(el);
   const top = targetY(starts[k].el), end = sectionEnd(k);
-  lockUntil = Date.now() + 120;
+  lockFor(120, null); // the scroll below may land inside a tall section; the lock-end park decides
   const span2 = k + 1 < starts.length ? end - top : document.documentElement.scrollHeight - window.innerHeight - top + screenH();
   if (span2 <= screenH() + 4) {
     window.scrollTo({ top, behavior: 'instant' });
@@ -476,7 +509,7 @@ function onWheel(e) {
   const dy = e.deltaY;
   if (!dy || canInnerScroll(t, dy)) return;
   e.preventDefault();
-  if (Date.now() < lockUntil) return;
+  if (Date.now() < lockUntil) { lockFor(QUIET_MS); return; } // LEFTOVERS 2: a burst keeps the lock until it goes quiet
   const i = currentIndex();
   const y = window.scrollY;
   const px = e.deltaMode === 1 ? dy * 40 : e.deltaMode === 2 ? dy * window.innerHeight : dy;
@@ -485,7 +518,7 @@ function onWheel(e) {
     if (end - y > 4 && end - y > 0 && i + 1 < starts.length && end - targetY(starts[i].el) > screenH() + 4) {
       // Tall section: scroll inside it until its last screen, then the next notch moves on.
       // One notch moves up to a screen (minus an overlap) so a slightly-tall section costs one extra notch, not ten.
-      lockUntil = Date.now() + LOCK_MS;
+      lockFor(LOCK_MS, null);
       window.scrollTo({ top: Math.min(end, y + Math.max(Math.abs(px), screenH() - 80)), behavior: 'smooth' });
       return;
     }
@@ -495,7 +528,7 @@ function onWheel(e) {
     const top = targetY(starts[i].el);
     if (y - top > 4) {
       const tall = sectionEnd(i) - top > screenH() + 4;
-      if (tall) { lockUntil = Date.now() + LOCK_MS; window.scrollTo({ top: Math.max(top, y - Math.max(Math.abs(px), screenH() - 80)), behavior: 'smooth' }); return; }
+      if (tall) { lockFor(LOCK_MS, null); window.scrollTo({ top: Math.max(top, y - Math.max(Math.abs(px), screenH() - 80)), behavior: 'smooth' }); return; }
       go(i);
       return;
     }
@@ -547,7 +580,7 @@ function markDot(i) {
 let scrollRaf = 0;
 function onScroll() {
   if (scrollRaf) return;
-  scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; if (Date.now() >= lockUntil) markDot(currentIndex()); });
+  scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; if (Date.now() >= lockUntil) { markDot(currentIndex()); park(); } });
 }
 
 export function init() {
