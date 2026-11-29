@@ -2,10 +2,10 @@
 // TR8 period pills on that table (YCharts), TR4 futures positioning by trader class (CFTC TFF / disaggregated),
 // TR5 event odds with 24h change + 24h volume (Polymarket / Kalshi). TR3 (n per horizon) lives in regime-tab.mjs.
 // Standalone: reads static feeds only (no Supabase), renders into #r2Regime above the V2.20.0 Regime surface.
-import { esc, finite, fPct, fX, fP, fPp, fUsd, fBig, fInt, ud, isExt, dLabel, mtTime, candleChart, stretchSeries, loadJson, mountHost, sortBy } from './rc2-t1-lib.mjs?v=V2.23.1';
-import * as SF from './spec-feeds.mjs?v=V2.23.1';
+import { esc, finite, fPct, fX, fP, fPp, fUsd, fBig, fInt, ud, isExt, dLabel, mtTime, candleChart, stretchSeries, loadJson, mountHost, sortBy } from './rc2-t1-lib.mjs?v=V2.23.2';
+import * as SF from './spec-feeds.mjs?v=V2.23.2';
 
-import { infoChip } from './info-chip.mjs?v=V2.23.1';
+import { infoChip } from './info-chip.mjs?v=V2.23.2';
 export const PERIODS = [['1d', '1D'], ['1w', '1W'], ['1m', '1M'], ['3m', '3M'], ['ytd', 'YTD']];
 export const MACRO_TOPICS = ['fomc-decision', 'cpi-inflation', 'jobs-payrolls', 'gdp-growth', 'pce-inflation'];
 const LS = 'rc2.regime';
@@ -33,7 +33,7 @@ export function renderCentreChart(D, sym) {
   const st = stretchSeries(b).slice(-60);
   const pane = { label: `${t} ×ATR from 8EMA (bars, green above / red below)`, values: st, mode: 'signed', fmt: (v) => fX(v, 1) };
   const ttl = `${t} · ${r.name} · daily · 60 sessions to ${dLabel(D.as_of)} · % scale vs the prior close`;
-  return `<div class="r2-chart-wd">${candleChart(b, { w: 980, h: 520, title: ttl, panes: [pane] })}</div><div class="r2-chart-ph">${candleChart(b, { w: 380, h: 380, title: `${t} · daily · 60 sessions`, panes: [pane], compact: true })}</div>
+  return `<div class="r2-chart-wd">${candleChart(b, { w: 980, h: 520, title: ttl, panes: [pane], ticker: t })}</div><div class="r2-chart-ph">${candleChart(b, { w: 380, h: 380, title: `${t} · daily · 60 sessions`, panes: [pane], compact: true, ticker: t })}</div>
   <p class="note">${esc(t)} ${fUsd(r.close)} · 1D ${fPct(r.ret['1d'])} · 1M ${fPct(r.ret['1m'])} · ${fX(r.x)} ATR from 8EMA (${fP(r.p)} 2-yr pctl). Daily bars carry no VWAP (VWAP is drawn on the 2-minute charts).</p>`;
 }
 

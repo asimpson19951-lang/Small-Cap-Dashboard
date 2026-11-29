@@ -1,9 +1,9 @@
 // RC2 C3a · INTERNALS tab additions: TI1 daily mover-count grid (Stockbee Market Monitor idea), TI3 breadth panes under
 // SPY candles (TrendSpider), TI6 put/call vs its own 50-day average (Index Indicators), TI9 new highs over 14 / 21 / 64
 // sessions (TrendSpider). Standalone: static feeds only; renders into #r2Internals above the V2.20.0 Internals surface.
-import { esc, finite, fPct, fX, fP, fInt, ud, isExt, dLabel, mtTime, candleChart, vsOwnAverage, loadJson, mountHost } from './rc2-t1-lib.mjs?v=V2.23.1';
+import { esc, finite, fPct, fX, fP, fInt, ud, isExt, dLabel, mtTime, candleChart, vsOwnAverage, loadJson, mountHost } from './rc2-t1-lib.mjs?v=V2.23.2';
 
-import { infoChip } from './info-chip.mjs?v=V2.23.1';
+import { infoChip } from './info-chip.mjs?v=V2.23.2';
 /** Values of a [{date,value}] series aligned to a date list (null where missing). Pure. */
 export function alignByDate(dates, series) { const m = new Map((series || []).filter((p) => p && p.date).map((p) => [p.date, finite(p.value)])); return dates.map((d) => (m.has(d) ? m.get(d) : null)); }
 
@@ -74,7 +74,7 @@ export function renderBreadthChart(D, ser) {
     { label: 'New 52-week highs − lows, stocks', values: alignByDate(dates, T.new_52w_highs_minus_lows?.spark), mode: 'signed', fmt: (v) => fInt(v) },
   ];
   return `<section class="panel"><h2>Breadth under the candles ${infoChip(`TrendSpider pattern: SPY daily candles, EMA 8 orange, BB 20,2 purple, volume, then four breadth panes as bars · 60 sessions to the ${esc(dLabel(D.as_of))} close`)}</h2>
-  <div class="r2-chart-wd">${candleChart(b, { w: 900, h: 700, title: 'SPY · daily · 60 sessions · % scale vs the prior close', panes })}</div><div class="r2-chart-ph">${candleChart(b, { w: 380, h: 560, title: 'SPY · daily · 60 sessions', panes, compact: true })}</div></section>`;
+  <div class="r2-chart-wd">${candleChart(b, { w: 900, h: 700, title: 'SPY · daily · 60 sessions · % scale vs the prior close', panes, ticker: 'SPY' })}</div><div class="r2-chart-ph">${candleChart(b, { w: 380, h: 560, title: 'SPY · daily · 60 sessions', panes, compact: true, ticker: 'SPY' })}</div></section>`;
 }
 
 export function renderInternalsRc2(D, ser) {

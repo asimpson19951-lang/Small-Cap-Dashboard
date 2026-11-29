@@ -7,8 +7,8 @@
 // Display laws: no dim text (text / text-2 only); every number unit-marked (% × $); red only for
 // negative moves; gold only for the open-row and active-sort accents; raw values, no scores.
 
-import { sectorExtremes, renderStretchWatch, splitSectorsInsight, renderPerfBars, rsLabel, rsVal, benchView, benchOf } from './sectors-tab.mjs?v=V2.23.1';
-import { infoChip } from './info-chip.mjs?v=V2.23.1';
+import { sectorExtremes, renderStretchWatch, splitSectorsInsight, renderPerfBars, rsLabel, rsVal, benchView, benchOf } from './sectors-tab.mjs?v=V2.23.2';
+import { infoChip } from './info-chip.mjs?v=V2.23.2';
 
 const finite = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : (typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : null));
 
@@ -17,7 +17,7 @@ export const SECTOR_COLUMNS = Object.freeze([
   { key: 'ticker', label: 'ETF', title: 'ETF — plain-English label · SECTOR (SPDR) or INDUSTRY' },
   { key: 'today_pct', label: 'Today', title: 'ETF % move vs the prior session close (live runs: 15-min delayed snapshot)' },
   { key: 'vs_pct', label: 'vs SPY', title: 'ETF today % minus SPY today % (the IWM switch in the RS view shows IWM)' },
-  { key: 'move_x', label: '× swing', title: 'vs SPY ÷ normal swing. Normal swing = median |daily % − SPY daily %| over the prior 19 sessions of the run\'s 20-session strip (shown underneath). Default order: largest |×| first' },
+  { key: 'move_x', label: '× swing', title: 'vs SPY ÷ normal swing. Normal swing = median |daily % − SPY daily %| over the prior 20 sessions, from the run (older runs fall back to the prior 19 sessions of the strip; strip shown underneath). Default order: largest |×| first' },
   { key: 'rvol', label: 'Rvol', title: 'Volume ÷ 20-session average volume. Intraday: time-of-day adjusted (standard U-shaped volume curve). Premarket: none' },
   { key: 'prev1d_pct', label: 'Prev 1D', title: 'The prior completed session\'s % move' },
   { key: 'r5d_pct', label: '5D', title: 'Close vs the close 5 sessions back, %' },
@@ -69,7 +69,7 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-import { mtStamp12 } from './mr-map.mjs?v=V2.23.1';
+import { mtStamp12 } from './mr-map.mjs?v=V2.23.2';
 const LABEL_TIME = { '0600': '6:00 AM MT premarket', '0930': '9:30 AM MT', '1130': '11:30 AM MT', '1330': '1:30 PM MT', '1430': '2:30 PM MT close', '1815': '6:15 PM MT final', backfill: 'backfill' };
 
 /** runRows: result of sector_board_runs?select=*,sector_board_rows(*)&ok=eq.true&order=id.desc&limit=1 */
@@ -302,7 +302,7 @@ export function renderSectorBoard(model0, opts = {}) {
   const optKeys = new Set(['rank', 'rvol', 'prev1d_pct', 'x20_pct', 'off_high_pct', 'above_low_pct', 'strip', 'breadth']);
   const thStyle = ' style="font:inherit;color:inherit;padding:0;width:auto;text-align:inherit"';
   const rsCol = snap?.rsRule || opts.rc2;
-  const benchCol = (c) => (c.key === 'vs_pct' ? { ...c, label: `vs ${B}`, title: c.title.replace(/SPY/g, B) } : c.key === 'move_x' || c.key === 'strip' ? { ...c, title: B === 'SPY' ? c.title : c.title.replace(/SPY/g, B).replace('the prior 19 sessions of the run\'s 20-session strip', 'the prior 20 sessions') } : c);
+  const benchCol = (c) => (c.key === 'vs_pct' ? { ...c, label: `vs ${B}`, title: c.title.replace(/SPY/g, B) } : c.key === 'move_x' || c.key === 'strip' ? { ...c, title: B === 'SPY' ? c.title : c.title.replace(/SPY/g, B).replace(' (older runs fall back to the prior 19 sessions of the strip; strip shown underneath)', ' (strip shown underneath)') } : c);
   const colLab = (c0) => { const c = benchCol(c0); return (!rsCol ? c : c.key === 'x20_pct' ? { ...c, label: rl, title: `ETF ${snap?.rsRule?.sessions ?? 21}-session % return minus ${rl.replace('1M RS vs ', '')}'s, in pp (the RS view's 1M rule and benchmark)` }
     : c.key === 'x20_pctile' ? { ...c, label: '1M RS pctile', title: `Where the ${rl} reading sits among the ETF's last 504 sessions. Gold row = at or beyond the 5th / 95th pctile` } : c); };
   const th = SECTOR_COLUMNS.map(colLab).map((c) => {
