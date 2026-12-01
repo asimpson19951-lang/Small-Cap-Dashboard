@@ -1,28 +1,28 @@
 {
  "meta": {
-  "generated_at_mt": "2026-11-27 21:45 MT",
+  "generated_at_mt": "2026-11-30 21:46 MT",
   "flows_week": {
-   "from": "2026-11-12",
-   "to": "2026-11-19",
-   "label": "Thu 2026-11-12 to Thu 2026-11-19"
+   "from": "2026-11-19",
+   "to": "2026-11-25",
+   "label": "Thu 2026-11-19 to Thu 2026-11-25"
   },
-  "flows_snapshot_date": "2026-11-27",
-  "feargreed_as_of": "2026-11-27",
+  "flows_snapshot_date": "2026-11-30",
+  "feargreed_as_of": "2026-11-30",
   "private": true,
   "sources": {
-   "flows.buckets": "2026-11-27 rotation.json",
-   "flows.total": "2026-11-27 rotation.json (all_buckets_total)",
-   "flows.top_inflows": "2026-11-27 etf-flows.json (summary.top_inflows)",
-   "flows.top_outflows": "2026-11-27 etf-flows.json (summary.top_outflows)",
-   "feargreed.components": "history/*.json via feargreed.mjs report(); 2026-11-27 feargreed.json",
+   "flows.buckets": "2026-11-30 rotation.json",
+   "flows.total": "2026-11-30 rotation.json (all_buckets_total)",
+   "flows.top_inflows": "2026-11-30 etf-flows.json (summary.top_inflows)",
+   "flows.top_outflows": "2026-11-30 etf-flows.json (summary.top_outflows)",
+   "feargreed.components": "history/*.json via feargreed.mjs report(); 2026-11-30 feargreed.json",
    "feargreed.skipped": "pc-missing.json + feargreed README skipped list",
    "superinvestors": "sbr/13f/diffs/<cik>.json transitions[to=2026-06-30]; filing date from 13f/<cik>/2026-06-30.json filings[]",
-   "insiders": "sbr/events/clusters/2026-11-25.json; suspect rules from builds/alerts ipoAllocationSuspect"
+   "insiders": "sbr/events/clusters/2026-11-27.json; suspect rules from builds/alerts ipoAllocationSuspect"
   },
-  "breadth_as_of": "2026-11-27",
+  "breadth_as_of": "2026-11-30",
   "page_name": "Market Internals",
   "superinvestors_quarter": "Q2 2026",
-  "insiders_as_of": "2026-11-25"
+  "insiders_as_of": "2026-11-27"
  },
  "flows": {
   "caveats": [
@@ -36,15 +36,14 @@
   ],
   "caveat_line": "Weekly, Thursday-to-Thursday, as of Thu. Flags are shown next to the number. No Vanguard flows are shown (monthly step-updated; flagged and excluded). SPY/IVV-type weekly numbers are noisy. Close is a NAV proxy. About 35% of ETFs have no shares value. Bucket names are heuristic (MOAT and VFLO land in unknown).",
   "total": {
-   "net_usd": 41886773258,
-   "pct_aum": 0.275,
-   "net_ex_suspect_usd": 22400376126,
-   "fund_count": 2748,
-   "stale_count": 736
+   "net_usd": 0,
+   "pct_aum": 0,
+   "net_ex_suspect_usd": 0,
+   "fund_count": 2979,
+   "stale_count": 1023
   },
   "universe_size": 2980,
   "history_weeks": [
-   "2026-08-27",
    "2026-09-03",
    "2026-09-10",
    "2026-09-17",
@@ -56,2284 +55,31 @@
    "2026-10-29",
    "2026-11-05",
    "2026-11-12",
-   "2026-11-19"
+   "2026-11-19",
+   "2026-11-25"
   ],
   "buckets": [
    {
-    "bucket": "style:large_broad",
-    "net_usd": 17994689119,
-    "pct_aum": 0.376,
-    "net_ex_suspect_usd": 9409885821,
-    "pct_aum_ex_suspect": 0.197,
-    "start_aum_usd": 4788854403423,
-    "fund_count": 284,
-    "stale_count": 72,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 28,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 7,
-     "reversal_suspect": 1
-    },
-    "net_4w_usd": 46320197101,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": -21748255309
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": -13081807570
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -33629647431
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": -9988839053
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 67048588366
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 11260906032
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": -12535213193
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 20080839782
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -5433995073
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 4452923590
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 12449215202
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 11423369190
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 17994689119
-     }
-    ]
-   },
-   {
-    "bucket": "style:growth",
-    "net_usd": 8173928385,
-    "pct_aum": 0.865,
-    "net_ex_suspect_usd": 988715635,
-    "pct_aum_ex_suspect": 0.105,
-    "start_aum_usd": 945334832606,
-    "fund_count": 127,
-    "stale_count": 22,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 12,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 2,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 9918709074,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 214599360
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": -327763058
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 726892711
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 3947928696
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -4416302456
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": -1395593265
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 3355114681
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": -1529402646
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -1173634159
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 1310036824
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 364314882
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 70428983
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 8173928385
-     }
-    ]
-   },
-   {
-    "bucket": "unknown",
-    "net_usd": 5392959543,
-    "pct_aum": 1.049,
-    "net_ex_suspect_usd": 796779654,
-    "pct_aum_ex_suspect": 0.158,
-    "start_aum_usd": 513954387698,
-    "fund_count": 277,
-    "stale_count": 109,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 32,
-     "no_data": 1
-    },
-    "flagged": {
-     "large_pct_aum": 7,
-     "reversal_suspect": 1
-    },
-    "net_4w_usd": 6307561245,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 1199885632
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 1384693733
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 1025844220
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 7735277778
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -4454233211
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 915239505
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 805167521
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 128567322
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 492113575
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 461960342
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 386969802
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 65671558
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 5392959543
-     }
-    ]
-   },
-   {
-    "bucket": "country",
-    "net_usd": 4290658460,
-    "pct_aum": 0.192,
-    "net_ex_suspect_usd": 3857439960,
-    "pct_aum_ex_suspect": 0.173,
-    "start_aum_usd": 2229946616461,
-    "fund_count": 423,
-    "stale_count": 180,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 42,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 8,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 12513388272,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 2751080267
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 2898638381
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 3194143156
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 2726457385
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 265137444
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 4886248840
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 4156757362
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 5358105893
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 2800262200
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 2004207749
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 3063921294
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 3154600769
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 4290658460
-     }
-    ]
-   },
-   {
-    "bucket": "style:dividend",
-    "net_usd": 3431893928,
-    "pct_aum": 0.423,
-    "net_ex_suspect_usd": 3442920588,
-    "pct_aum_ex_suspect": 0.424,
-    "start_aum_usd": 811121968041,
-    "fund_count": 174,
-    "stale_count": 49,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 12,
-     "no_data": 1
-    },
-    "flagged": {
-     "large_pct_aum": 1,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 12317319521,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 2998197821
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 2901888857
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 2181926982
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 5316183057
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -1267140017
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 2722738377
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 1491447598
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 274992900
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 494588921
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 3392733858
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 1046228410
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 4446463325
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 3431893928
-     }
-    ]
-   },
-   {
-    "bucket": "sector:technology",
-    "net_usd": 3306201222,
-    "pct_aum": 0.766,
-    "net_ex_suspect_usd": 920454723,
-    "pct_aum_ex_suspect": 0.219,
-    "start_aum_usd": 431845856350,
-    "fund_count": 87,
-    "stale_count": 24,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 9,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 8,
-     "reversal_suspect": 2
-    },
-    "net_4w_usd": 5130198277,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 91708725
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": -529486707
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -481099904
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 19976565
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 1360575903
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": -9455876
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 2529517882
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 773054363
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -1331208338
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 568369522
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -59308629
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 1314936162
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 3306201222
-     }
-    ]
-   },
-   {
-    "bucket": "leveraged_inverse",
-    "net_usd": 2368888865,
-    "pct_aum": 0.97,
-    "net_ex_suspect_usd": 889135600,
-    "pct_aum_ex_suspect": 0.398,
-    "start_aum_usd": 244333342083,
-    "fund_count": 222,
-    "stale_count": 38,
-    "excluded": {
-     "split": 3,
-     "split_suspect": 0,
-     "multi_week_step": 9,
-     "no_data": 4
-    },
-    "flagged": {
-     "large_pct_aum": 28,
-     "reversal_suspect": 7
-    },
-    "net_4w_usd": 3151460791,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 1696622115
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 433442844
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 1419211201
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 1835088804
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -2322347229
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 563911995
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 533355667
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 5411859656
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 4722012849
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 1972434793
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 1249308644
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -2439171511
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 2368888865
-     }
-    ]
-   },
-   {
-    "bucket": "style:value",
-    "net_usd": 1823829240,
-    "pct_aum": 0.174,
-    "net_ex_suspect_usd": 235613282,
-    "pct_aum_ex_suspect": 0.023,
-    "start_aum_usd": 1048309717626,
-    "fund_count": 141,
-    "stale_count": 26,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 9,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 2,
-     "reversal_suspect": 1
-    },
-    "net_4w_usd": 11465626107,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 3472438844
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 1595415494
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 1637315004
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 3096244443
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -1235924649
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 1643209976
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": -466131838
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 2984428296
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 1143968079
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 149607008
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 3413707473
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 6078482386
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 1823829240
-     }
-    ]
-   },
-   {
-    "bucket": "bonds:treasury",
-    "net_usd": 1249695742,
-    "pct_aum": 0.179,
-    "net_ex_suspect_usd": 3561289777,
-    "pct_aum_ex_suspect": 0.554,
-    "start_aum_usd": 698641259898,
-    "fund_count": 93,
-    "stale_count": 12,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 5,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 5,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 4438730012,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 2183533668
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 4396138130
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 3360593900
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 5080072205
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 535541960
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 9470178513
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 8951716964
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 426744750
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 207284100
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": -245604843
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 3778246953
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -343607840
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 1249695742
-     }
-    ]
-   },
-   {
-    "bucket": "bonds:broad",
-    "net_usd": 713654159,
-    "pct_aum": 0.081,
-    "net_ex_suspect_usd": -80268215,
-    "pct_aum_ex_suspect": -0.009,
-    "start_aum_usd": 883498957070,
-    "fund_count": 155,
-    "stale_count": 35,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 12,
-     "no_data": 1
-    },
-    "flagged": {
-     "large_pct_aum": 5,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 7534598776,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 2231580831
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 2929772920
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 1234259459
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 2219040659
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 5336777787
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 824040496
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 2778203054
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 951898805
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 362734660
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 3545046202
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 1351070047
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 1924828368
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 713654159
-     }
-    ]
-   },
-   {
-    "bucket": "sector:real_estate",
-    "net_usd": 639079750,
-    "pct_aum": 0.7,
-    "net_ex_suspect_usd": 704938626,
-    "pct_aum_ex_suspect": 0.775,
-    "start_aum_usd": 91274193846,
-    "fund_count": 38,
-    "stale_count": 10,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 4,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 2,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 714661256,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": -50119057
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": -63385336
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -42517948
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 433110415
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -213058050
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 267621503
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 43693715
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": -284739165
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -268237950
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 41227836
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -308540335
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 342894005
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 639079750
-     }
-    ]
-   },
-   {
-    "bucket": "style:small_cap",
-    "net_usd": 498710608,
-    "pct_aum": 0.134,
-    "net_ex_suspect_usd": 498710608,
-    "pct_aum_ex_suspect": 0.134,
-    "start_aum_usd": 372014585080,
-    "fund_count": 55,
-    "stale_count": 16,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 4,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 3513670708,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 1136587495
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": -1141058290
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -19985242
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 6511753076
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -5751643927
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 1326997846
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 779702752
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 1186874133
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -5436989385
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 1160558355
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 2433757325
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -579355580
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 498710608
-     }
-    ]
-   },
-   {
-    "bucket": "sector:communication",
-    "net_usd": 227786200,
-    "pct_aum": 0.749,
-    "net_ex_suspect_usd": 227786200,
-    "pct_aum_ex_suspect": 0.749,
-    "start_aum_usd": 30410945403,
-    "fund_count": 7,
-    "stale_count": 0,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 0,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": -1309612470,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": -96131250
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 154444500
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 66140000
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": -281674500
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 250303000
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 503643500
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 506571000
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": -38977500
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 79712423
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": -39088670
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -1053774500
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -444535500
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 227786200
-     }
-    ]
-   },
-   {
-    "bucket": "sector:industrials",
-    "net_usd": 139506627,
-    "pct_aum": 0.079,
-    "net_ex_suspect_usd": 160434027,
-    "pct_aum_ex_suspect": 0.09,
-    "start_aum_usd": 177450895229,
-    "fund_count": 39,
-    "stale_count": 10,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 5,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 1,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": -837628672,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 195524039
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 76612493
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -45770354
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 1463113298
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -145000411
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": -759254602
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 1497854720
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": -1340659787
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -669662046
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 490030483
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -260796550
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -1206369232
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 139506627
-     }
-    ]
-   },
-   {
-    "bucket": "currency",
-    "net_usd": 82064018,
-    "pct_aum": 0.615,
-    "net_ex_suspect_usd": 82064018,
-    "pct_aum_ex_suspect": 0.615,
-    "start_aum_usd": 13352153756,
-    "fund_count": 10,
-    "stale_count": 1,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 2,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 244596831,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 242542262
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 243184765
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 13544000
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": -21269350
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 13297000
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 115205608
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 60447800
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 64007200
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 111389900
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 35982800
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 10685013
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 115865000
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 82064018
-     }
-    ]
-   },
-   {
-    "bucket": "multi_asset",
-    "net_usd": 47379801,
-    "pct_aum": 0.148,
-    "net_ex_suspect_usd": 47379801,
-    "pct_aum_ex_suspect": 0.148,
-    "start_aum_usd": 32074308020,
-    "fund_count": 51,
-    "stale_count": 11,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 4,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 335056792,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 87005505
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 141125171
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 148542613
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 65354857
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 82641409
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": -107647058
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 54312461
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": -33081500
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -26348050
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 267482294
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -6156774
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 26351471
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 47379801
-     }
-    ]
-   },
-   {
-    "bucket": "sector:consumer",
-    "net_usd": 42591520,
-    "pct_aum": 0.065,
-    "net_ex_suspect_usd": 42591520,
-    "pct_aum_ex_suspect": 0.065,
-    "start_aum_usd": 65066278896,
-    "fund_count": 44,
-    "stale_count": 18,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 1,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 570182427,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": -449319980
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": -190468750
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -187010325
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 655387585
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 330400534
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": -536042250
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 395047832
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": -249691242
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -1192689805
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 312786651
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 618381363
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -403577107
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": 42591520
-     }
-    ]
-   },
-   {
-    "bucket": "commodity:oil_gas",
-    "net_usd": -7246250,
-    "pct_aum": -0.781,
-    "net_ex_suspect_usd": -7246250,
-    "pct_aum_ex_suspect": -0.781,
-    "start_aum_usd": 927811071,
-    "fund_count": 2,
-    "stale_count": 0,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 0,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 66654990,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 3094000
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 234250
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 11843500
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 8096443
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -5876000
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": -17293444
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": -19545500
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 1514000
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 3105000
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 12734938
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 42231302
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 18935000
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -7246250
-     }
-    ]
-   },
-   {
-    "bucket": "style:mid_cap",
-    "net_usd": -43790408,
-    "pct_aum": -0.012,
-    "net_ex_suspect_usd": -43790408,
-    "pct_aum_ex_suspect": -0.012,
-    "start_aum_usd": 373416941784,
-    "fund_count": 25,
-    "stale_count": 2,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 3,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 1773490369,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 1314693050
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 589592452
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 484265830
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 4587754450
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -3287691327
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 825574837
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 131402261
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 376544415
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 365930029
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 1245481196
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 912535362
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -340735781
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -43790408
-     }
-    ]
-   },
-   {
-    "bucket": "commodity:silver",
-    "net_usd": -107268200,
-    "pct_aum": -1.433,
-    "net_ex_suspect_usd": -107268200,
-    "pct_aum_ex_suspect": -1.433,
-    "start_aum_usd": 7485172428,
-    "fund_count": 4,
-    "stale_count": 1,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 0,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": -144615400,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": -82406600
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": -54541300
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -49599000
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": -88280200
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -12362906
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": -92538617
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": -55192800
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": -23044000
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 0
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 93570400
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -122851900
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -8065700
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -107268200
-     }
-    ]
-   },
-   {
-    "bucket": "commodity:gold",
-    "net_usd": -132209376,
-    "pct_aum": -0.336,
-    "net_ex_suspect_usd": -132209376,
-    "pct_aum_ex_suspect": -0.336,
-    "start_aum_usd": 39372543309,
-    "fund_count": 13,
-    "stale_count": 2,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 1,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": -57178117,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 147291500
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": -679663897
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -342130669
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": -381296390
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 70012500
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 149768000
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 114529955
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 394941500
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 208361000
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 100642145
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -67826486
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 42215600
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -132209376
-     }
-    ]
-   },
-   {
-    "bucket": "sector:utilities",
-    "net_usd": -132498500,
-    "pct_aum": -0.346,
-    "net_ex_suspect_usd": -132498500,
-    "pct_aum_ex_suspect": -0.346,
-    "start_aum_usd": 38273141523,
-    "fund_count": 9,
-    "stale_count": 1,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 1,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": -1062367060,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 84157300
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 162005784
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -66023150
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 30345110
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 355345000
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 1250198800
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 891880200
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 17277500
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -1236347000
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": -912386
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -363374724
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -565581450
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -132498500
-     }
-    ]
-   },
-   {
-    "bucket": "commodity:broad",
-    "net_usd": -216132841,
-    "pct_aum": -0.883,
-    "net_ex_suspect_usd": -216132841,
-    "pct_aum_ex_suspect": -0.883,
-    "start_aum_usd": 24465796612,
-    "fund_count": 21,
-    "stale_count": 3,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 1,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": -431306626,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 191112500
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 400961150
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 274342375
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 465127750
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 190074320
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 47024720
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 49844250
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 14446320
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 8024750
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 124467170
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -112883265
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -226757690
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -216132841
-     }
-    ]
-   },
-   {
-    "bucket": "volatility",
-    "net_usd": -241533070,
-    "pct_aum": -0.361,
-    "net_ex_suspect_usd": 252790930,
-    "pct_aum_ex_suspect": 0.398,
-    "start_aum_usd": 66997600991,
-    "fund_count": 39,
-    "stale_count": 10,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 2,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 2,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 362510235,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 134606675
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 88307022
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 157967505
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 234359590
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -85907520
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": -124874391
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": -207055795
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": -137869705
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 105979405
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 73255162
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -31983070
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 562771213
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -241533070
-     }
-    ]
-   },
-   {
-    "bucket": "bonds:high_yield",
-    "net_usd": -260171755,
-    "pct_aum": -0.757,
-    "net_ex_suspect_usd": -260171755,
-    "pct_aum_ex_suspect": -0.757,
-    "start_aum_usd": 34366879015,
-    "fund_count": 16,
-    "stale_count": 4,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 2,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 983956495,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 317351735
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 252689270
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 72532250
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": -103260000
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -50714750
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": -461031500
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": -468880000
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": -116297150
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -135443000
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 663891750
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 133476500
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 446760000
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -260171755
-     }
-    ]
-   },
-   {
-    "bucket": "sector:materials",
-    "net_usd": -306755650,
-    "pct_aum": -1.095,
-    "net_ex_suspect_usd": -306755650,
-    "pct_aum_ex_suspect": -1.095,
-    "start_aum_usd": 28016505487,
-    "fund_count": 24,
-    "stale_count": 8,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 1,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": -737596153,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 265197500
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 125979894
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -88691180
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": -387311770
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -170453100
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": -62674889
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 81791100
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": -217521800
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -179619000
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 258599345
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -308074712
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -381365136
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -306755650
-     }
-    ]
-   },
-   {
-    "bucket": "bonds:muni",
-    "net_usd": -345481610,
-    "pct_aum": -0.153,
-    "net_ex_suspect_usd": -345481610,
-    "pct_aum_ex_suspect": -0.153,
-    "start_aum_usd": 225587484884,
-    "fund_count": 79,
-    "stale_count": 6,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 1,
-     "no_data": 1
-    },
-    "flagged": {
-     "large_pct_aum": 0,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": 5254483740,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 656147058
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 456562682
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -200280187
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 461254180
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 1486504333
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 3032342198
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 2525429905
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 3238792515
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 2586556115
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 2327586310
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 2649505555
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": 622873485
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -345481610
-     }
-    ]
-   },
-   {
-    "bucket": "sector:biotech_health",
-    "net_usd": -395890201,
-    "pct_aum": -0.31,
-    "net_ex_suspect_usd": -388149821,
-    "pct_aum_ex_suspect": -0.304,
-    "start_aum_usd": 127642826764,
-    "fund_count": 43,
-    "stale_count": 11,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 1,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 2,
-     "reversal_suspect": 2
-    },
-    "net_4w_usd": 1374980749,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 302691676
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 300483597
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -358981213
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": 383289754
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": -48343339
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 144462892
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 42401147
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 792258848
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 378090106
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 479981982
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": 1432717916
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -141828948
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -395890201
-     }
-    ]
-   },
-   {
-    "bucket": "crypto",
-    "net_usd": -520800040,
-    "pct_aum": -0.699,
-    "net_ex_suspect_usd": -592772040,
-    "pct_aum_ex_suspect": -0.803,
-    "start_aum_usd": 74521221703,
-    "fund_count": 20,
-    "stale_count": 11,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 8,
-     "no_data": 1
-    },
-    "flagged": {
-     "large_pct_aum": 1,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": -2501636551,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 1450960676
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 411597315
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": 554712196
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": -256803388
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 1199328308
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 360368923
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 326580788
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": -136168000
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": -5416000
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": -1269116
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -936348545
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -1043218850
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -520800040
-     }
-    ]
-   },
-   {
-    "bucket": "sector:energy",
-    "net_usd": -620635949,
-    "pct_aum": -0.571,
-    "net_ex_suspect_usd": -1459960949,
-    "pct_aum_ex_suspect": -1.348,
-    "start_aum_usd": 108690333457,
-    "fund_count": 53,
-    "stale_count": 12,
-    "excluded": {
-     "split": 0,
-     "split_suspect": 0,
-     "multi_week_step": 0,
-     "no_data": 0
-    },
-    "flagged": {
-     "large_pct_aum": 1,
-     "reversal_suspect": 0
-    },
-    "net_4w_usd": -1104111066,
-    "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": -261305200
-     },
-     {
-      "as_of": "2026-09-03",
-      "net_usd": 350854281
-     },
-     {
-      "as_of": "2026-09-10",
-      "net_usd": -51177278
-     },
-     {
-      "as_of": "2026-09-17",
-      "net_usd": -379934419
-     },
-     {
-      "as_of": "2026-09-24",
-      "net_usd": 112716497
-     },
-     {
-      "as_of": "2026-10-01",
-      "net_usd": 30362377
-     },
-     {
-      "as_of": "2026-10-08",
-      "net_usd": 583785706
-     },
-     {
-      "as_of": "2026-10-15",
-      "net_usd": 957700347
-     },
-     {
-      "as_of": "2026-10-22",
-      "net_usd": 599427046
-     },
-     {
-      "as_of": "2026-10-29",
-      "net_usd": 117201293
-     },
-     {
-      "as_of": "2026-11-05",
-      "net_usd": -370253318
-     },
-     {
-      "as_of": "2026-11-12",
-      "net_usd": -230423092
-     },
-     {
-      "as_of": "2026-11-19",
-      "net_usd": -620635949
-     }
-    ]
-   },
-   {
     "bucket": "bonds:credit",
-    "net_usd": -669388460,
-    "pct_aum": -0.133,
-    "net_ex_suspect_usd": -983957910,
-    "pct_aum_ex_suspect": -0.196,
-    "start_aum_usd": 502392702602,
-    "fund_count": 138,
-    "stale_count": 26,
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 503562428160,
+    "fund_count": 144,
+    "stale_count": 42,
     "excluded": {
      "split": 0,
      "split_suspect": 0,
-     "multi_week_step": 6,
+     "multi_week_step": 0,
      "no_data": 0
     },
     "flagged": {
-     "large_pct_aum": 2,
+     "large_pct_aum": 0,
      "reversal_suspect": 0
     },
-    "net_4w_usd": 7364223399,
+    "net_4w_usd": 4939347481,
     "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": -322074372
-     },
      {
       "as_of": "2026-09-03",
       "net_usd": -1343906937
@@ -2381,34 +127,1909 @@
      {
       "as_of": "2026-11-19",
       "net_usd": -669388460
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "commodity:gold",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 34725545223,
+    "fund_count": 14,
+    "stale_count": 2,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": -157820262,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": -679663897
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -342130669
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": -381296390
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 70012500
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 149768000
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 114529955
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 394941500
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 208361000
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 100642145
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -67826486
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 42215600
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -132209376
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "unknown",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 504350560684,
+    "fund_count": 310,
+    "stale_count": 122,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 5846937778,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 1384693733
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 1025844220
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 7735277778
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -4454233211
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 915239505
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 805167521
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 128567322
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 492113575
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 461960342
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 386969802
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 67008433
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 5392959543
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "leveraged_inverse",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 230391496166,
+    "fund_count": 238,
+    "stale_count": 56,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 1154743098,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 433442844
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 1419211201
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 1835088804
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -2322347229
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 563911995
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 533355667
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 5411859656
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 4722012849
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 1972434793
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 1249308644
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -2463454411
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 2368888865
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "style:large_broad",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 4548767419779,
+    "fund_count": 312,
+    "stale_count": 92,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 41867273511,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": -13081807570
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -33629647431
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": -9988839053
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 67048588366
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 11260906032
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": -12535213193
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 20080839782
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -5433995073
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 4452923590
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 12449215202
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 11423369190
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 17994689119
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "country",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 2178263598434,
+    "fund_count": 465,
+    "stale_count": 225,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 10509180523,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 2898638381
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 3194143156
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 2726457385
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 265137444
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 4886248840
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 4156757362
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 5358105893
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 2800262200
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 2004207749
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 3063921294
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 3154600769
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 4290658460
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "style:small_cap",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 357940189765,
+    "fund_count": 59,
+    "stale_count": 23,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 2353112353,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": -1141058290
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -19985242
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 6511753076
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -5751643927
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 1326997846
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 779702752
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 1186874133
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -5436989385
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 1160558355
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 2433757325
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -579355580
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 498710608
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "style:value",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 1006269957419,
+    "fund_count": 150,
+    "stale_count": 49,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 11316019099,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 1595415494
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 1637315004
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 3096244443
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -1235924649
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 1643209976
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": -466131838
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 2984428296
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 1143968079
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 149607008
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 3413707473
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 6078482386
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 1823829240
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "style:dividend",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 817263408012,
+    "fund_count": 187,
+    "stale_count": 66,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 8924585663,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 2901888857
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 2181926982
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 5316183057
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -1267140017
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 2722738377
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 1491447598
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 274992900
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 494588921
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 3392733858
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 1046228410
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 4446463325
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 3431893928
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "style:growth",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 899226642984,
+    "fund_count": 139,
+    "stale_count": 51,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 8608672250,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": -327763058
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 726892711
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 3947928696
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -4416302456
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": -1395593265
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 3355114681
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": -1529402646
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -1173634159
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 1310036824
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 364314882
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 70428983
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 8173928385
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "bonds:broad",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 896206332953,
+    "fund_count": 168,
+    "stale_count": 56,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 3989552574,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 2929772920
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 1234259459
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 2219040659
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 5336777787
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 824040496
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 2778203054
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 951898805
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 362734660
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 3545046202
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 1351070047
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 1924828368
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 713654159
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "sector:energy",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 102125533544,
+    "fund_count": 53,
+    "stale_count": 16,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": -1221312359,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 350854281
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -51177278
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": -379934419
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 112716497
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 30362377
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 583785706
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 957700347
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 599427046
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 117201293
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -370253318
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -230423092
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -620635949
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "volatility",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 65115917739,
+    "fund_count": 41,
+    "stale_count": 13,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 289255073,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 88307022
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 157967505
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 234359590
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -85907520
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": -124874391
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": -207055795
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": -137869705
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 105979405
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 73255162
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -31983070
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 562771213
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -241533070
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "commodity:silver",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 6265171719,
+    "fund_count": 4,
+    "stale_count": 1,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": -238185800,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": -54541300
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -49599000
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": -88280200
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -12362906
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": -92538617
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": -55192800
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": -23044000
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 0
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 93570400
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -122851900
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -8065700
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -107268200
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "bonds:treasury",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 702406443567,
+    "fund_count": 98,
+    "stale_count": 23,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 4684334855,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 4396138130
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 3360593900
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 5080072205
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 535541960
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 9470178513
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 8951716964
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 426744750
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 207284100
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": -245604843
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 3778246953
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -343607840
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 1249695742
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "sector:technology",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 413039934542,
+    "fund_count": 96,
+    "stale_count": 31,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 4561828755,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": -529486707
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -481099904
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 19976565
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 1360575903
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": -9455876
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 2529517882
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 773054363
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -1331208338
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 568369522
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -59308629
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 1314936162
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 3306201222
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "sector:industrials",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 170672366225,
+    "fund_count": 44,
+    "stale_count": 13,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": -1327659155,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 76612493
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -45770354
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 1463113298
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -145000411
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": -759254602
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 1497854720
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": -1340659787
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -669662046
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 490030483
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -260796550
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -1206369232
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 139506627
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "style:mid_cap",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 357609009692,
+    "fund_count": 28,
+    "stale_count": 7,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 528009173,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 589592452
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 484265830
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 4587754450
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -3287691327
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 825574837
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 131402261
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 376544415
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 365930029
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 1245481196
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 912535362
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -340735781
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -43790408
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "bonds:high_yield",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 33973509246,
+    "fund_count": 18,
+    "stale_count": 5,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 320064745,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 252689270
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 72532250
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": -103260000
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -50714750
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": -461031500
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": -468880000
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": -116297150
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -135443000
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 663891750
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 133476500
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 446760000
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -260171755
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "bonds:muni",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 223643508184,
+    "fund_count": 80,
+    "stale_count": 17,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 1
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 2926897430,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 456562682
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -200280187
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 461254180
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 1486504333
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 3032342198
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 2525429905
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 3238792515
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 2586556115
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 2327586310
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 2649505555
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 622873485
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -345481610
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "crypto",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 67220800139,
+    "fund_count": 29,
+    "stale_count": 11,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": -2515836135,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 411597315
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 554712196
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": -256803388
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 1199328308
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 360368923
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 326580788
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": -136168000
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -5416000
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": -1269116
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -936348545
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -1058687550
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -520800040
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "sector:biotech_health",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 120657639866,
+    "fund_count": 44,
+    "stale_count": 14,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 894998767,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 300483597
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -358981213
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 383289754
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -48343339
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 144462892
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 42401147
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 792258848
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 378090106
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 479981982
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 1432717916
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -141828948
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -395890201
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "multi_asset",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 32217228993,
+    "fund_count": 55,
+    "stale_count": 17,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 67574498,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 141125171
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 148542613
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 65354857
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 82641409
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": -107647058
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 54312461
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": -33081500
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -26348050
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 267482294
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -6156774
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 26351471
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 47379801
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "sector:real_estate",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 91690910997,
+    "fund_count": 42,
+    "stale_count": 17,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 673433420,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": -63385336
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -42517948
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 433110415
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -213058050
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 267621503
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 43693715
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": -284739165
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -268237950
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 41227836
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -308540335
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 342894005
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 639079750
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "commodity:broad",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 23363119569,
+    "fund_count": 22,
+    "stale_count": 7,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": -555773796,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 400961150
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 274342375
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 465127750
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 190074320
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 47024720
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 49844250
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 14446320
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 8024750
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 124467170
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -112883265
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -226757690
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -216132841
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "sector:consumer",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 63385931631,
+    "fund_count": 45,
+    "stale_count": 22,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 257395776,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": -190468750
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -187010325
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 655387585
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 330400534
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": -536042250
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 395047832
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": -249691242
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -1192689805
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 312786651
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 618381363
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -403577107
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 42591520
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
      }
     ]
    },
    {
     "bucket": "sector:financials",
-    "net_usd": -870666568,
-    "pct_aum": -0.864,
-    "net_ex_suspect_usd": -327383568,
-    "pct_aum_ex_suspect": -0.341,
-    "start_aum_usd": 100792639402,
-    "fund_count": 26,
-    "stale_count": 6,
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 96630341241,
+    "fund_count": 29,
+    "stale_count": 8,
     "excluded": {
      "split": 0,
      "split_suspect": 0,
-     "multi_week_step": 3,
+     "multi_week_step": 0,
      "no_data": 0
     },
     "flagged": {
-     "large_pct_aum": 2,
+     "large_pct_aum": 0,
      "reversal_suspect": 0
     },
-    "net_4w_usd": -679087187,
+    "net_4w_usd": -806074242,
     "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": -1203861567
-     },
      {
       "as_of": "2026-09-03",
       "net_usd": -209910745
@@ -2456,16 +2077,95 @@
      {
       "as_of": "2026-11-19",
       "net_usd": -870666568
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "currency",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 17917944114,
+    "fund_count": 12,
+    "stale_count": 3,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 208614031,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 243184765
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 13544000
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": -21269350
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 13297000
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 115205608
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 60447800
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 64007200
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 111389900
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 35982800
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 10685013
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 115865000
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 82064018
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
      }
     ]
    },
    {
     "bucket": "sector:semiconductors",
-    "net_usd": -3666275051,
-    "pct_aum": -3.105,
-    "net_ex_suspect_usd": 1665492449,
-    "pct_aum_ex_suspect": 2.271,
-    "start_aum_usd": 118075859782,
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 101585597994,
     "fund_count": 9,
     "stale_count": 0,
     "excluded": {
@@ -2475,15 +2175,11 @@
      "no_data": 0
     },
     "flagged": {
-     "large_pct_aum": 1,
+     "large_pct_aum": 0,
      "reversal_suspect": 0
     },
-    "net_4w_usd": -1593486051,
+    "net_4w_usd": -3512690701,
     "history": [
-     {
-      "as_of": "2026-08-27",
-      "net_usd": 2828811600
-     },
      {
       "as_of": "2026-09-03",
       "net_usd": -442002500
@@ -2531,208 +2227,513 @@
      {
       "as_of": "2026-11-19",
       "net_usd": -3666275051
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "sector:materials",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 25302302811,
+    "fund_count": 25,
+    "stale_count": 10,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": -996195498,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 125979894
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -88691180
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": -387311770
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -170453100
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": -62674889
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 81791100
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": -217521800
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -179619000
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 258599345
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -308074712
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -381365136
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -306755650
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "commodity:oil_gas",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 870772015,
+    "fund_count": 2,
+    "stale_count": 0,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": 53920052,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 234250
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 11843500
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 8096443
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": -5876000
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": -17293444
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": -19545500
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 1514000
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 3105000
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": 12734938
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": 42231302
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": 18935000
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -7246250
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "sector:communication",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 29253028639,
+    "fund_count": 7,
+    "stale_count": 1,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": -1270523800,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 154444500
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": 66140000
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": -281674500
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 250303000
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 503643500
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 506571000
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": -38977500
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": 79712423
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": -39088670
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -1053774500
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -444535500
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": 227786200
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
+     }
+    ]
+   },
+   {
+    "bucket": "sector:utilities",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "net_ex_suspect_usd": 0,
+    "pct_aum_ex_suspect": 0,
+    "start_aum_usd": 37406823594,
+    "fund_count": 10,
+    "stale_count": 3,
+    "excluded": {
+     "split": 0,
+     "split_suspect": 0,
+     "multi_week_step": 0,
+     "no_data": 0
+    },
+    "flagged": {
+     "large_pct_aum": 0,
+     "reversal_suspect": 0
+    },
+    "net_4w_usd": -1061454674,
+    "history": [
+     {
+      "as_of": "2026-09-03",
+      "net_usd": 162005784
+     },
+     {
+      "as_of": "2026-09-10",
+      "net_usd": -66023150
+     },
+     {
+      "as_of": "2026-09-17",
+      "net_usd": 30345110
+     },
+     {
+      "as_of": "2026-09-24",
+      "net_usd": 355345000
+     },
+     {
+      "as_of": "2026-10-01",
+      "net_usd": 1250198800
+     },
+     {
+      "as_of": "2026-10-08",
+      "net_usd": 891880200
+     },
+     {
+      "as_of": "2026-10-15",
+      "net_usd": 17277500
+     },
+     {
+      "as_of": "2026-10-22",
+      "net_usd": -1236347000
+     },
+     {
+      "as_of": "2026-10-29",
+      "net_usd": -912386
+     },
+     {
+      "as_of": "2026-11-05",
+      "net_usd": -363374724
+     },
+     {
+      "as_of": "2026-11-12",
+      "net_usd": -565581450
+     },
+     {
+      "as_of": "2026-11-19",
+      "net_usd": -132498500
+     },
+     {
+      "as_of": "2026-11-25",
+      "net_usd": 0
      }
     ]
    }
   ],
   "top_inflows": [
    {
-    "ticker": "ARKK",
-    "name": "ARK Innovation ETF",
-    "bucket": "style:growth",
-    "net_usd": 7120469000,
-    "pct_aum": 130.265,
-    "aum_usd": 12586618000,
+    "ticker": "AAA",
+    "name": "Alternative Access First Priority CLO Bond ETF",
+    "bucket": "bonds:credit",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 72263650,
     "flags": [
-     "large_pct_aum"
+     "stale_no_update"
     ]
    },
    {
-    "ticker": "QQQ",
-    "name": "Invesco QQQ Trust, Series 1",
-    "bucket": "style:large_broad",
-    "net_usd": 5676352000,
-    "pct_aum": 1.282,
-    "aum_usd": 448464060000,
-    "flags": []
-   },
-   {
-    "ticker": "CNEQ",
-    "name": "Alger Concentrated Equity ETF",
-    "bucket": "style:large_broad",
-    "net_usd": 5342332500,
-    "pct_aum": 107.748,
-    "aum_usd": 10300492500,
+    "ticker": "AAAU",
+    "name": "Goldman Sachs Physical Gold ETF Shares",
+    "bucket": "commodity:gold",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 2169488836,
     "flags": [
-     "large_pct_aum",
-     "reversal_suspect"
+     "stale_no_update"
     ]
    },
    {
-    "ticker": "THRO",
-    "name": "iShares U.S. Thematic Rotation Active ETF",
+    "ticker": "AADR",
+    "name": "AdvisorShares Dorsey Wright ADR ETF",
     "bucket": "unknown",
-    "net_usd": 3633114000,
-    "pct_aum": 52.385,
-    "aum_usd": 10568472000,
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 31529008,
     "flags": [
-     "large_pct_aum"
+     "stale_no_update"
     ]
    },
    {
-    "ticker": "TCAF",
-    "name": "T. Rowe Price Capital Appreciation Equity ETF",
-    "bucket": "style:large_broad",
-    "net_usd": 3146482500,
-    "pct_aum": 39.684,
-    "aum_usd": 11075290000,
-    "flags": [
-     "large_pct_aum"
-    ]
-   },
-   {
-    "ticker": "SOXL",
-    "name": "Direxion Daily Semiconductor Bull 3X ETF",
+    "ticker": "AAPB",
+    "name": "GraniteShares ETF Trust GraniteShares 2x Long AAPL Daily ETF",
     "bucket": "leveraged_inverse",
-    "net_usd": 2219700000,
-    "pct_aum": 18.229,
-    "aum_usd": 14396342718,
-    "flags": [
-     "large_pct_aum"
-    ]
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 17006374,
+    "flags": []
    },
    {
-    "ticker": "IVV",
-    "name": "iShares Core S&P 500 ETF",
+    "ticker": "AAPD",
+    "name": "Direxion Shares ETF Trust Direxion Daily AAPL Bear 1X ETF",
+    "bucket": "leveraged_inverse",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 29915010,
+    "flags": []
+   },
+   {
+    "ticker": "AAPR",
+    "name": "Innovator Equity Defined Protection ETF - 2 Yr to April 2028",
     "bucket": "style:large_broad",
-    "net_usd": 2121197500,
-    "pct_aum": 0.255,
-    "aum_usd": 833378950000,
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 65325040,
     "flags": []
    },
    {
-    "ticker": "TLH",
-    "name": "iShares 10-20 Year Treasury Bond ETF",
-    "bucket": "bonds:treasury",
-    "net_usd": 2069769000,
-    "pct_aum": 17.123,
-    "aum_usd": 14157598000,
+    "ticker": "AAPU",
+    "name": "Direxion Shares ETF Trust Direxion Daily AAPL Bull 2X ETF",
+    "bucket": "leveraged_inverse",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 117325049,
+    "flags": []
+   },
+   {
+    "ticker": "AAPX",
+    "name": "T-Rex 2X Long Apple Daily Target ETF",
+    "bucket": "leveraged_inverse",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 8477800,
+    "flags": []
+   },
+   {
+    "ticker": "AAVM",
+    "name": "EA Series Trust Alpha Architect Global Factor Equity ETF",
+    "bucket": "country",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 25352800,
+    "flags": []
+   },
+   {
+    "ticker": "AAXJ",
+    "name": "iShares MSCI All Country Asia ex Japan ETF",
+    "bucket": "country",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 3304460000,
     "flags": [
-     "large_pct_aum"
+     "stale_no_update"
     ]
-   },
-   {
-    "ticker": "SGOV",
-    "name": "iShares 0-3 Month Treasury Bond ETF",
-    "bucket": "bonds:treasury",
-    "net_usd": 1831102000,
-    "pct_aum": 1.562,
-    "aum_usd": 119036721500,
-    "flags": []
-   },
-   {
-    "ticker": "SPYM",
-    "name": "State Street SPDR Portfolio S&P 500 ETF",
-    "bucket": "style:large_broad",
-    "net_usd": 1693626000,
-    "pct_aum": 0.966,
-    "aum_usd": 177051325000,
-    "flags": []
    }
   ],
   "top_outflows": [
    {
-    "ticker": "SOXX",
-    "name": "iShares Semiconductor ETF",
-    "bucket": "sector:semiconductors",
-    "net_usd": -5331767500,
-    "pct_aum": -13.388,
-    "aum_usd": 34494397500,
-    "flags": [
-     "large_pct_aum"
-    ]
-   },
-   {
-    "ticker": "GOVT",
-    "name": "iShares U.S. Treasury Bond ETF",
-    "bucket": "bonds:treasury",
-    "net_usd": -4551112500,
-    "pct_aum": -10.583,
-    "aum_usd": 38453250000,
-    "flags": [
-     "large_pct_aum"
-    ]
-   },
-   {
-    "ticker": "SPY",
-    "name": "State Street SPDR S&P 500 ETF Trust",
-    "bucket": "style:large_broad",
-    "net_usd": -2899273500,
-    "pct_aum": -0.382,
-    "aum_usd": 756339645881,
+    "ticker": "ZVOL",
+    "name": "Volatility Premium Plus ETF",
+    "bucket": "volatility",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 19323000,
     "flags": []
    },
    {
-    "ticker": "IVE",
-    "name": "iShares S&P 500 Value ETF",
-    "bucket": "style:value",
-    "net_usd": -1286157000,
-    "pct_aum": -2.595,
-    "aum_usd": 48283029000,
-    "flags": []
-   },
-   {
-    "ticker": "HYG",
-    "name": "iShares iBoxx $ High Yield Corporate Bond ETF",
+    "ticker": "ZTWO",
+    "name": "F/m 2-Year Investment Grade Corporate Bond ETF",
     "bucket": "bonds:credit",
-    "net_usd": -1270398000,
-    "pct_aum": -7.043,
-    "aum_usd": 16767723000,
-    "flags": []
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 17892000,
+    "flags": [
+     "stale_no_update"
+    ]
    },
    {
-    "ticker": "SHY",
-    "name": "iShares 1-3 Year Treasury Bond ETF",
+    "ticker": "ZTRE",
+    "name": "F/m 3-Year Investment Grade Corporate Bond ETF",
+    "bucket": "bonds:credit",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 41857200,
+    "flags": [
+     "stale_no_update"
+    ]
+   },
+   {
+    "ticker": "ZTEN",
+    "name": "F/m 10-Year Investment Grade Corporate Bond ETF",
+    "bucket": "bonds:credit",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 28933440,
+    "flags": [
+     "stale_no_update"
+    ]
+   },
+   {
+    "ticker": "ZROZ",
+    "name": "PIMCO 25+ Year Zero Coupon U.S. Treasury Index Exchange-Traded Fund",
     "bucket": "bonds:treasury",
-    "net_usd": -1220700000,
-    "pct_aum": -4.372,
-    "aum_usd": 26700778000,
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 1935265200,
     "flags": []
    },
    {
-    "ticker": "XLE",
-    "name": "State Street Energy Select Sector SPDR ETF",
-    "bucket": "sector:energy",
-    "net_usd": -1205622000,
-    "pct_aum": -3.018,
-    "aum_usd": 38741165076,
+    "ticker": "ZJUL",
+    "name": "Innovtor Equity Defined Protection ETF - 1 Yr July",
+    "bucket": "style:large_broad",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 191872000,
     "flags": []
    },
    {
-    "ticker": "IUSB",
-    "name": "iShares Trust iShares Core Universal USD Bond ETF",
-    "bucket": "bonds:broad",
-    "net_usd": -952300000,
-    "pct_aum": -1.897,
-    "aum_usd": 49248150000,
+    "ticker": "ZIG",
+    "name": "The Acquirers Fund",
+    "bucket": "unknown",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 31920000,
+    "flags": [
+     "stale_no_update"
+    ]
+   },
+   {
+    "ticker": "ZHOG",
+    "name": "F/m Opportunistic Income ETF",
+    "bucket": "style:dividend",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 44843975,
     "flags": []
    },
    {
-    "ticker": "EFG",
-    "name": "iShares MSCI EAFE Growth ETF",
-    "bucket": "country",
-    "net_usd": -925288000,
-    "pct_aum": -6.479,
-    "aum_usd": 13356980000,
-    "flags": []
+    "ticker": "ZHDG",
+    "name": "Zega Buy & Hedge ETF",
+    "bucket": "multi_asset",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 29485820,
+    "flags": [
+     "stale_no_update"
+    ]
    },
    {
-    "ticker": "MUB",
-    "name": "iShares National Muni Bond ETF",
-    "bucket": "bonds:muni",
-    "net_usd": -721700000,
-    "pct_aum": -1.335,
-    "aum_usd": 53333630000,
+    "ticker": "ZECP",
+    "name": "Zacks Earnings Consistent Portfolio ETF",
+    "bucket": "unknown",
+    "net_usd": 0,
+    "pct_aum": 0,
+    "aum_usd": 395110695,
     "flags": []
    }
   ]
@@ -2745,18 +2746,14 @@
    {
     "id": "pct_above_50dma",
     "label": "Stocks above 50-day MA",
-    "value": 46.4,
+    "value": 45,
     "unit": "%",
-    "as_of": "2026-11-27",
-    "percentile_pct": 34.6,
-    "history_n": 501,
-    "window_from": "2024-11-27",
-    "eligible_n": 2994,
+    "as_of": "2026-11-30",
+    "percentile_pct": 32.3,
+    "history_n": 500,
+    "window_from": "2024-12-02",
+    "eligible_n": 2993,
     "spark": [
-     {
-      "date": "2026-09-03",
-      "value": 49.2
-     },
      {
       "date": "2026-09-04",
       "value": 49.6
@@ -2992,6 +2989,10 @@
      {
       "date": "2026-11-27",
       "value": 46.4
+     },
+     {
+      "date": "2026-11-30",
+      "value": 45
      }
     ],
     "source": "feargreed/history/pct_above_50dma.json"
@@ -2999,18 +3000,14 @@
    {
     "id": "pct_above_200dma",
     "label": "Stocks above 200-day MA",
-    "value": 45.8,
+    "value": 44.9,
     "unit": "%",
-    "as_of": "2026-11-27",
-    "percentile_pct": 21,
-    "history_n": 501,
-    "window_from": "2024-11-27",
-    "eligible_n": 2849,
+    "as_of": "2026-11-30",
+    "percentile_pct": 19.6,
+    "history_n": 500,
+    "window_from": "2024-12-02",
+    "eligible_n": 2847,
     "spark": [
-     {
-      "date": "2026-09-03",
-      "value": 61.5
-     },
      {
       "date": "2026-09-04",
       "value": 61.6
@@ -3246,6 +3243,10 @@
      {
       "date": "2026-11-27",
       "value": 45.8
+     },
+     {
+      "date": "2026-11-30",
+      "value": 44.9
      }
     ],
     "source": "feargreed/history/pct_above_200dma.json"
@@ -3253,18 +3254,14 @@
    {
     "id": "new_52w_highs",
     "label": "New 52-week highs",
-    "value": 66,
+    "value": 68,
     "unit": "tickers",
-    "as_of": "2026-11-27",
-    "percentile_pct": 31.5,
-    "history_n": 501,
-    "window_from": "2024-11-27",
-    "eligible_n": 2870,
+    "as_of": "2026-11-30",
+    "percentile_pct": 33.7,
+    "history_n": 500,
+    "window_from": "2024-12-02",
+    "eligible_n": 2869,
     "spark": [
-     {
-      "date": "2026-09-03",
-      "value": 86
-     },
      {
       "date": "2026-09-04",
       "value": 43
@@ -3500,6 +3497,10 @@
      {
       "date": "2026-11-27",
       "value": 66
+     },
+     {
+      "date": "2026-11-30",
+      "value": 68
      }
     ],
     "source": "feargreed/history/new_52w_highs.json"
@@ -3507,18 +3508,14 @@
    {
     "id": "new_52w_lows",
     "label": "New 52-week lows",
-    "value": 8,
+    "value": 22,
     "unit": "tickers",
-    "as_of": "2026-11-27",
-    "percentile_pct": 2,
-    "history_n": 501,
-    "window_from": "2024-11-27",
-    "eligible_n": 2870,
+    "as_of": "2026-11-30",
+    "percentile_pct": 16,
+    "history_n": 500,
+    "window_from": "2024-12-02",
+    "eligible_n": 2869,
     "spark": [
-     {
-      "date": "2026-09-03",
-      "value": 32
-     },
      {
       "date": "2026-09-04",
       "value": 29
@@ -3754,6 +3751,10 @@
      {
       "date": "2026-11-27",
       "value": 8
+     },
+     {
+      "date": "2026-11-30",
+      "value": 22
      }
     ],
     "source": "feargreed/history/new_52w_lows.json"
@@ -3761,18 +3762,14 @@
    {
     "id": "new_52w_highs_minus_lows",
     "label": "New highs minus new lows",
-    "value": 58,
+    "value": 46,
     "unit": "tickers",
-    "as_of": "2026-11-27",
-    "percentile_pct": 54.1,
-    "history_n": 501,
-    "window_from": "2024-11-27",
-    "eligible_n": 2870,
+    "as_of": "2026-11-30",
+    "percentile_pct": 48.4,
+    "history_n": 500,
+    "window_from": "2024-12-02",
+    "eligible_n": 2869,
     "spark": [
-     {
-      "date": "2026-09-03",
-      "value": 54
-     },
      {
       "date": "2026-09-04",
       "value": 14
@@ -4008,6 +4005,10 @@
      {
       "date": "2026-11-27",
       "value": 58
+     },
+     {
+      "date": "2026-11-30",
+      "value": 46
      }
     ],
     "source": "feargreed/history/new_52w_highs_minus_lows.json"
@@ -4021,322 +4022,322 @@
    {
     "id": "vix",
     "label": "VIX",
-    "value": 23.81,
+    "value": 21.96,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 88.1,
-    "window_n": 517,
-    "history_n": 517,
+    "as_of": "2026-11-30",
+    "percentile_pct": 84.2,
+    "window_n": 515,
+    "history_n": 515,
     "window_min": 12.77,
-    "window_median": 17.21,
+    "window_median": 17.24,
     "window_max": 52.33,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/vix.json"
    },
    {
     "id": "vix3m",
     "label": "VIX3M",
-    "value": 23.82,
+    "value": 22.63,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 86.7,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 83.7,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 16.24,
-    "window_median": 19.75,
+    "window_median": 19.76,
     "window_max": 41.5,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/vix3m.json"
    },
    {
     "id": "vix9d",
     "label": "VIX9D",
-    "value": 24.1,
+    "value": 22.89,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 87.7,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 85.1,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 9.17,
-    "window_median": 15.51,
+    "window_median": 15.585,
     "window_max": 67.63,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/vix9d.json"
    },
    {
     "id": "vix_over_vix3m",
     "label": "VIX / VIX3M",
-    "value": 0.9996,
+    "value": 0.9704,
     "unit": "×",
     "unit_note": "ratio (x); <1 = contango",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 90.1,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 84.6,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 0.758,
-    "window_median": 0.8729,
+    "window_median": 0.8734,
     "window_max": 1.2739,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/vix_over_vix3m.json"
    },
    {
     "id": "vix9d_over_vix",
     "label": "VIX9D / VIX",
-    "value": 1.0122,
+    "value": 1.0423,
     "unit": "×",
     "unit_note": "ratio (x); >1 = short-term stress",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 86.5,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 90.7,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 0.6808,
-    "window_median": 0.9083,
+    "window_median": 0.9091,
     "window_max": 1.3321,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/vix9d_over_vix.json"
    },
    {
     "id": "cboe_put_call_total",
     "label": "Cboe put/call, total",
-    "value": 0.83,
+    "value": 0.89,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 31.1,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 59.8,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 0.64,
     "window_median": 0.87,
     "window_max": 1.23,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/cboe_put_call_total.json"
    },
    {
     "id": "cboe_put_call_equity",
     "label": "Cboe put/call, equity",
-    "value": 0.58,
+    "value": 0.57,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 54.2,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 47.9,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 0.38,
     "window_median": 0.57,
     "window_max": 1.02,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/cboe_put_call_equity.json"
    },
    {
     "id": "cboe_put_call_index",
     "label": "Cboe put/call, index",
-    "value": 1.08,
+    "value": 1.06,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 63.9,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 56.5,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 0.7,
     "window_median": 1.04,
     "window_max": 1.58,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/cboe_put_call_index.json"
    },
    {
     "id": "hyg_ief_ratio",
     "label": "HYG / IEF price ratio",
-    "value": 0.8358,
+    "value": 0.8362,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 26.2,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 27.1,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 0.7949,
     "window_median": 0.8429,
     "window_max": 0.8684,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/hyg_ief_ratio.json"
    },
    {
     "id": "hyg_ief_ratio_change_20d",
     "label": "HYG / IEF, 20-session change",
-    "value": -1.694,
+    "value": -0.901,
     "unit": "%",
     "unit_note": "% (20 sessions)",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 10,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 22.9,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": -5.56,
-    "window_median": 0.154,
+    "window_median": 0.1195,
     "window_max": 4.479,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/hyg_ief_ratio_change_20d.json"
    },
    {
     "id": "lqd_ief_ratio",
     "label": "LQD / IEF price ratio",
-    "value": 1.1346,
+    "value": 1.1347,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 7.2,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 7.5,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 1.1093,
-    "window_median": 1.1471,
+    "window_median": 1.147,
     "window_max": 1.1636,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/lqd_ief_ratio.json"
    },
    {
     "id": "lqd_ief_ratio_change_20d",
     "label": "LQD / IEF, 20-session change",
-    "value": -0.657,
+    "value": -0.141,
     "unit": "%",
     "unit_note": "% (20 sessions)",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 21,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 41.9,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": -2.702,
     "window_median": 0,
     "window_max": 1.695,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/lqd_ief_ratio_change_20d.json"
    },
    {
     "id": "spy_tlt_20d_return_spread",
     "label": "SPY minus TLT, 20-day return spread",
-    "value": -5.064,
+    "value": -2.614,
     "unit": "pts",
     "unit_note": "pct pts (SPY 20d ret minus TLT 20d ret)",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 7.5,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 16.7,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": -15.306,
-    "window_median": 1.284,
+    "window_median": 1.2265,
     "window_max": 17.566,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/spy_tlt_20d_return_spread.json"
    },
    {
     "id": "pct_above_50dma",
     "label": "Stocks above 50-day MA",
-    "value": 46.4,
+    "value": 45,
     "unit": "%",
     "unit_note": "% of universe",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 34.6,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 32.3,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 4.2,
-    "window_median": 53.7,
+    "window_median": 53.65,
     "window_max": 79.2,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/pct_above_50dma.json"
    },
    {
     "id": "pct_above_200dma",
     "label": "Stocks above 200-day MA",
-    "value": 45.8,
+    "value": 44.9,
     "unit": "%",
     "unit_note": "% of universe",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 21,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 19.6,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 12.7,
     "window_median": 55.6,
     "window_max": 68,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/pct_above_200dma.json"
    },
    {
     "id": "new_52w_highs",
     "label": "New 52-week highs",
-    "value": 66,
+    "value": 68,
     "unit": "tickers",
     "unit_note": "count of tickers",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 31.5,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 33.7,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 0,
-    "window_median": 96,
+    "window_median": 95,
     "window_max": 391,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/new_52w_highs.json"
    },
    {
     "id": "new_52w_lows",
     "label": "New 52-week lows",
-    "value": 8,
+    "value": 22,
     "unit": "tickers",
     "unit_note": "count of tickers",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 2,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 16,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": 5,
     "window_median": 49,
     "window_max": 1031,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/new_52w_lows.json"
    },
    {
     "id": "new_52w_highs_minus_lows",
     "label": "New highs minus new lows",
-    "value": 58,
+    "value": 46,
     "unit": "tickers",
     "unit_note": "count of tickers (NH minus NL)",
     "frequency": "daily",
-    "as_of": "2026-11-27",
-    "percentile_pct": 54.1,
-    "window_n": 501,
-    "history_n": 501,
+    "as_of": "2026-11-30",
+    "percentile_pct": 48.4,
+    "window_n": 500,
+    "history_n": 500,
     "window_min": -1019,
-    "window_median": 51,
+    "window_median": 50.5,
     "window_max": 375,
-    "window_from": "2024-11-27",
+    "window_from": "2024-12-02",
     "source": "feargreed/history/new_52w_highs_minus_lows.json"
    },
    {
     "id": "cot_sp500_emini_noncomm_net",
     "label": "COT S&P 500 E-mini, non-commercial net",
-    "value": -93966,
+    "value": -52246,
     "unit": "contracts",
     "unit_note": "contracts (non-commercial long minus short)",
     "frequency": "weekly (Tuesday as-of)",
-    "as_of": "2026-11-17",
-    "percentile_pct": 58.7,
-    "window_n": 103,
-    "history_n": 103,
+    "as_of": "2026-11-24",
+    "percentile_pct": 78.4,
+    "window_n": 104,
+    "history_n": 104,
     "window_min": -225074,
-    "window_median": -108610,
+    "window_median": -107349,
     "window_max": 80613,
     "window_from": "2024-12-03",
     "source": "feargreed/history/cot_sp500_emini_noncomm_net.json"
@@ -4344,16 +4345,16 @@
    {
     "id": "cot_vix_futures_noncomm_net",
     "label": "COT VIX futures, non-commercial net",
-    "value": -42924,
+    "value": -33674,
     "unit": "contracts",
     "unit_note": "contracts (non-commercial long minus short)",
     "frequency": "weekly (Tuesday as-of)",
-    "as_of": "2026-11-17",
-    "percentile_pct": 67.5,
-    "window_n": 103,
-    "history_n": 103,
+    "as_of": "2026-11-24",
+    "percentile_pct": 71.6,
+    "window_n": 104,
+    "history_n": 104,
     "window_min": -120434,
-    "window_median": -61109,
+    "window_median": -60052,
     "window_max": 10943,
     "window_from": "2024-12-03",
     "source": "feargreed/history/cot_vix_futures_noncomm_net.json"
@@ -5594,48 +5595,11 @@
   "source": "sbr/13f/diffs/<cik>.json transitions[to=2026-06-30]; filing date from 13f/<cik>/2026-06-30.json filings[]"
  },
  "insiders": {
-  "as_of": "2026-11-25",
+  "as_of": "2026-11-27",
   "window_days": 10,
   "recent_days": 10,
-  "clusters_in_file": 136,
+  "clusters_in_file": 121,
   "clusters": [
-   {
-    "ticker": "FUN",
-    "issuer_name": "Six Flags Entertainment Corporation/NEW",
-    "n_insiders": 3,
-    "n_buys": 9,
-    "total_usd": 26951570,
-    "window_start": "2026-11-06",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-09",
-    "last_filed": "2026-11-18",
-    "market_cap": 1145869995.1999998,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "JAFFER REHAN",
-      "role": "director",
-      "shares": 2500000,
-      "avg_price": 10.73,
-      "value_usd": 26814250
-     },
-     {
-      "name": "HADDRILL RICHARD M",
-      "role": "officer, director, Executive Chair",
-      "shares": 9000,
-      "avg_price": 10.08,
-      "value_usd": 90720
-     },
-     {
-      "name": "Bennett Christopher Lawrence",
-      "role": "officer, Chief Legal Officer",
-      "shares": 5000,
-      "avg_price": 9.32,
-      "value_usd": 46600
-     }
-    ]
-   },
    {
     "ticker": "CTEV",
     "issuer_name": "Claritev Corp",
@@ -5723,36 +5687,6 @@
       "shares": 60000,
       "avg_price": 15.85,
       "value_usd": 950988
-     }
-    ]
-   },
-   {
-    "ticker": "STUB",
-    "issuer_name": "StubHub Holdings, Inc.",
-    "n_insiders": 2,
-    "n_buys": 3,
-    "total_usd": 3547771,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-17",
-    "last_filed": "2026-11-17",
-    "market_cap": 1744933685.22,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Raab Andrew John",
-      "role": "director",
-      "shares": 400000,
-      "avg_price": 5.12,
-      "value_usd": 2048600
-     },
-     {
-      "name": "Bhargava Sameer",
-      "role": "director",
-      "shares": 282500,
-      "avg_price": 5.31,
-      "value_usd": 1499171
      }
     ]
    },
@@ -5975,36 +5909,6 @@
     ]
    },
    {
-    "ticker": "MX",
-    "issuer_name": "MAGNACHIP SEMICONDUCTOR Corp",
-    "n_insiders": 2,
-    "n_buys": 11,
-    "total_usd": 1744989.03,
-    "window_start": "2026-11-06",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-10",
-    "last_filed": "2026-11-16",
-    "market_cap": 82951570.22,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Amoruso Cristiano",
-      "role": "director",
-      "shares": 568009,
-      "avg_price": 2.41,
-      "value_usd": 1371146.03
-     },
-     {
-      "name": "LEE CHAE",
-      "role": "officer, director, Chief Executive Officer",
-      "shares": 160000,
-      "avg_price": 2.34,
-      "value_usd": 373843
-     }
-    ]
-   },
-   {
     "ticker": "HMH",
     "issuer_name": "HMH Holding Inc",
     "n_insiders": 2,
@@ -6139,43 +6043,6 @@
     ]
    },
    {
-    "ticker": "NSLR",
-    "issuer_name": "Neostellar Capital Corp.",
-    "n_insiders": 3,
-    "n_buys": 5,
-    "total_usd": 1139700,
-    "window_start": "2026-11-06",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-09",
-    "last_filed": "2026-11-16",
-    "market_cap": 142955398.8,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Klein Mark D",
-      "role": "officer, director, Chairman, CEO and President",
-      "shares": 165000,
-      "avg_price": 6.02,
-      "value_usd": 994000
-     },
-     {
-      "name": "Potter Leonard",
-      "role": "director",
-      "shares": 20000,
-      "avg_price": 5.76,
-      "value_usd": 115200
-     },
-     {
-      "name": "Mazur Marc",
-      "role": "director",
-      "shares": 5000,
-      "avg_price": 6.1,
-      "value_usd": 30500
-     }
-    ]
-   },
-   {
     "ticker": "HPP",
     "issuer_name": "Hudson Pacific Properties, Inc.",
     "n_insiders": 3,
@@ -6209,64 +6076,6 @@
       "shares": 5000,
       "avg_price": 8.73,
       "value_usd": 43650
-     }
-    ]
-   },
-   {
-    "ticker": "BW",
-    "issuer_name": "Babcock & Wilcox Enterprises, Inc.",
-    "n_insiders": 6,
-    "n_buys": 10,
-    "total_usd": 1016974.02,
-    "window_start": "2026-11-11",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-12",
-    "last_filed": "2026-11-17",
-    "market_cap": 637053488.76,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "BRC Group Holdings, Inc.",
-      "role": "10% owner",
-      "shares": 180000,
-      "avg_price": 4.78,
-      "value_usd": 859592.5
-     },
-     {
-      "name": "Tato Joseph A",
-      "role": "director",
-      "shares": 10000,
-      "avg_price": 5.27,
-      "value_usd": 52691.52
-     },
-     {
-      "name": "Young Kenneth M",
-      "role": "officer, director, Chief Executive Officer",
-      "shares": 10000,
-      "avg_price": 4.35,
-      "value_usd": 43500
-     },
-     {
-      "name": "Frymyer Cameron M",
-      "role": "officer, Chief Financial Officer",
-      "shares": 10000,
-      "avg_price": 4.21,
-      "value_usd": 42100
-     },
-     {
-      "name": "Moeller Philip D",
-      "role": "director",
-      "shares": 3000,
-      "avg_price": 4.65,
-      "value_usd": 13950
-     },
-     {
-      "name": "Howe Alan B",
-      "role": "director",
-      "shares": 1000,
-      "avg_price": 5.14,
-      "value_usd": 5140
      }
     ]
    },
@@ -6383,6 +6192,36 @@
       "shares": 20000,
       "avg_price": 0.86,
       "value_usd": 17100
+     }
+    ]
+   },
+   {
+    "ticker": "TMC",
+    "issuer_name": "TMC the metals Co Inc.",
+    "n_insiders": 2,
+    "n_buys": 2,
+    "total_usd": 838400,
+    "window_start": "2026-11-24",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-25",
+    "last_filed": "2026-11-27",
+    "market_cap": 931125115.64,
+    "cap_tag": "small",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Karkar Andrei",
+      "role": "director, 10% owner",
+      "shares": 500000,
+      "avg_price": 1.61,
+      "value_usd": 805000
+     },
+     {
+      "name": "Barron Gerard",
+      "role": "officer, director, Chairman & CEO",
+      "shares": 20000,
+      "avg_price": 1.67,
+      "value_usd": 33400
      }
     ]
    },
@@ -6887,43 +6726,6 @@
     ]
    },
    {
-    "ticker": "CVV",
-    "issuer_name": "CVD EQUIPMENT CORP",
-    "n_insiders": 3,
-    "n_buys": 6,
-    "total_usd": 496052.45,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-17",
-    "last_filed": "2026-11-17",
-    "market_cap": 28917004.48,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "AFRICK ANDREW",
-      "role": "director, 10% owner",
-      "shares": 108573,
-      "avg_price": 4.33,
-      "value_usd": 470502.45
-     },
-     {
-      "name": "Catalano Richard Andrew",
-      "role": "officer, EVP & Chief Financial Officer",
-      "shares": 5000,
-      "avg_price": 4.29,
-      "value_usd": 21450
-     },
-     {
-      "name": "Cheesman Warren David",
-      "role": "officer, Acting Chief Executive Officer",
-      "shares": 1000,
-      "avg_price": 4.1,
-      "value_usd": 4100
-     }
-    ]
-   },
-   {
     "ticker": "VANI",
     "issuer_name": "Vivani Medical, Inc.",
     "n_insiders": 2,
@@ -7200,85 +7002,6 @@
       "shares": 7300,
       "avg_price": 16.14,
       "value_usd": 117793
-     }
-    ]
-   },
-   {
-    "ticker": "LRMR",
-    "issuer_name": "Larimar Therapeutics, Inc.",
-    "n_insiders": 9,
-    "n_buys": 9,
-    "total_usd": 402142.94,
-    "window_start": "2026-11-11",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-12",
-    "last_filed": "2026-11-18",
-    "market_cap": 337446646.27500004,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Hamilton Thomas Edward",
-      "role": "director",
-      "shares": 70000,
-      "avg_price": 2.67,
-      "value_usd": 187082
-     },
-     {
-      "name": "Celano Michael",
-      "role": "officer, Chief Financial Officer",
-      "shares": 18460,
-      "avg_price": 2.71,
-      "value_usd": 49991.53
-     },
-     {
-      "name": "BEN-MAIMON CAROLE",
-      "role": "officer, director, President and CEO",
-      "shares": 18050,
-      "avg_price": 2.77,
-      "value_usd": 49953.38
-     },
-     {
-      "name": "Harlow John B. Jr.",
-      "role": "officer, President and COO",
-      "shares": 17800,
-      "avg_price": 2.8,
-      "value_usd": 49918.32
-     },
-     {
-      "name": "THOMAS FRANK E",
-      "role": "director",
-      "shares": 8000,
-      "avg_price": 2.73,
-      "value_usd": 21800
-     },
-     {
-      "name": "Shankar Gopi",
-      "role": "officer, Chief Development Officer",
-      "shares": 5000,
-      "avg_price": 2.71,
-      "value_usd": 13549
-     },
-     {
-      "name": "SHERMAN JEFFREY W",
-      "role": "director",
-      "shares": 3289.4736,
-      "avg_price": 3.06,
-      "value_usd": 10057.89
-     },
-     {
-      "name": "Clayton Russell",
-      "role": "officer, Chief Medical Officer",
-      "shares": 3322,
-      "avg_price": 3.01,
-      "value_usd": 9999.22
-     },
-     {
-      "name": "Truitt Joseph",
-      "role": "director",
-      "shares": 3500,
-      "avg_price": 2.8,
-      "value_usd": 9791.6
      }
     ]
    },
@@ -7598,87 +7321,6 @@
       "shares": 500,
       "avg_price": 61.25,
       "value_usd": 30625
-     }
-    ]
-   },
-   {
-    "ticker": "ATEC",
-    "issuer_name": "Alphatec Holdings, Inc.",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 341696.02,
-    "window_start": "2026-11-10",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-10",
-    "last_filed": "2026-11-17",
-    "market_cap": 1064122858.5600001,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Valentine Keith",
-      "role": "director",
-      "shares": 35000,
-      "avg_price": 6.93,
-      "value_usd": 242550
-     },
-     {
-      "name": "Koning John Todd",
-      "role": "officer, CHIEF FINANCIAL OFFICER",
-      "shares": 14601.7699,
-      "avg_price": 6.79,
-      "value_usd": 99146.02
-     }
-    ]
-   },
-   {
-    "ticker": "ADIG",
-    "issuer_name": "ADI GLOBAL DISTRIBUTION INC.",
-    "n_insiders": 5,
-    "n_buys": 5,
-    "total_usd": 325602.92,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-16",
-    "market_cap": 706820041.5,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Aarnes Robert B",
-      "role": "officer, director, President and CEO",
-      "shares": 10073,
-      "avg_price": 9.93,
-      "value_usd": 100024.89
-     },
-     {
-      "name": "Carlet Michael",
-      "role": "officer, Executive VP, CFO",
-      "shares": 10288,
-      "avg_price": 9.71,
-      "value_usd": 99896.48
-     },
-     {
-      "name": "Copeland Alicia Crispin",
-      "role": "officer, Executive VP and COO",
-      "shares": 5000,
-      "avg_price": 10.11,
-      "value_usd": 50550
-     },
-     {
-      "name": "Lane Jeannine J",
-      "role": "officer, Exec. VP, GC, Corp. Sec. & CCO",
-      "shares": 5241,
-      "avg_price": 9.55,
-      "value_usd": 50051.55
-     },
-     {
-      "name": "Cardazzi Marco",
-      "role": "officer, Executive VP and CMO",
-      "shares": 2508,
-      "avg_price": 10,
-      "value_usd": 25080
      }
     ]
    },
@@ -8236,73 +7878,6 @@
       "shares": 2300,
       "avg_price": 29.9,
       "value_usd": 68770
-     }
-    ]
-   },
-   {
-    "ticker": "MAIA",
-    "issuer_name": "MAIA Biotechnology, Inc.",
-    "n_insiders": 2,
-    "n_buys": 4,
-    "total_usd": 200000,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-17",
-    "last_filed": "2026-11-17",
-    "market_cap": 77187885,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Vitoc Vlad",
-      "role": "officer, director, 10% owner, Chief Executive Officer",
-      "shares": 100000,
-      "avg_price": 1,
-      "value_usd": 100000
-     },
-     {
-      "name": "Smith Stan",
-      "role": "director",
-      "shares": 100000,
-      "avg_price": 1,
-      "value_usd": 100000
-     }
-    ]
-   },
-   {
-    "ticker": "NGS",
-    "issuer_name": "NATURAL GAS SERVICES GROUP INC",
-    "n_insiders": 3,
-    "n_buys": 4,
-    "total_usd": 192961.79,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-13",
-    "last_filed": "2026-11-17",
-    "market_cap": 362645898.8,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Jacobs Justin",
-      "role": "officer, Chief Executive Officer",
-      "shares": 3000,
-      "avg_price": 28.6,
-      "value_usd": 85806
-     },
-     {
-      "name": "JACKSON JOHN EARL",
-      "role": "director",
-      "shares": 2000,
-      "avg_price": 28.9,
-      "value_usd": 57790
-     },
-     {
-      "name": "TRINGALI DONALD J",
-      "role": "director",
-      "shares": 1700,
-      "avg_price": 29.04,
-      "value_usd": 49365.79
      }
     ]
    },
@@ -9186,57 +8761,6 @@
     ]
    },
    {
-    "ticker": "FISN",
-    "issuer_name": "DEEP FISSION, INC.",
-    "n_insiders": 5,
-    "n_buys": 6,
-    "total_usd": 79387.5,
-    "window_start": "2026-11-11",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-17",
-    "market_cap": 159055887.60000002,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Muller Richard",
-      "role": "officer, Chief Technology Officer",
-      "shares": 15000,
-      "avg_price": 2.11,
-      "value_usd": 31696.5
-     },
-     {
-      "name": "Muller Elizabeth",
-      "role": "officer, director, 10% owner, CEO, President",
-      "shares": 10000,
-      "avg_price": 2.16,
-      "value_usd": 21612
-     },
-     {
-      "name": "JANOVER BLAKE",
-      "role": "director",
-      "shares": 5000,
-      "avg_price": 2.22,
-      "value_usd": 11079
-     },
-     {
-      "name": "Goldman Tepper Leslie",
-      "role": "director",
-      "shares": 5127.6714,
-      "avg_price": 1.95,
-      "value_usd": 10000
-     },
-     {
-      "name": "Peres Mark Wayne",
-      "role": "officer, Chief Nuclear Officer",
-      "shares": 2525.252,
-      "avg_price": 1.98,
-      "value_usd": 5000
-     }
-    ]
-   },
-   {
     "ticker": "BOTJ",
     "issuer_name": "BANK OF THE JAMES FINANCIAL GROUP INC",
     "n_insiders": 4,
@@ -9438,36 +8962,6 @@
     ]
    },
    {
-    "ticker": "GERN",
-    "issuer_name": "GERON CORP",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 62105,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-16",
-    "market_cap": 606808581.2921,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Semerjian Harout",
-      "role": "officer, director, President & CEO",
-      "shares": 53500,
-      "avg_price": 0.95,
-      "value_usd": 50825
-     },
-     {
-      "name": "Williams Timothy",
-      "role": "officer, EVP and Chief Legal Officer",
-      "shares": 12000,
-      "avg_price": 0.94,
-      "value_usd": 11280
-     }
-    ]
-   },
-   {
     "ticker": "AEON",
     "issuer_name": "AEON Biopharma, Inc.",
     "n_insiders": 3,
@@ -9538,36 +9032,6 @@
       "shares": 2000,
       "avg_price": 3.71,
       "value_usd": 7410
-     }
-    ]
-   },
-   {
-    "ticker": "RWAY",
-    "issuer_name": "Runway Growth Finance Corp.",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 56395,
-    "window_start": "2026-11-11",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-12",
-    "last_filed": "2026-11-18",
-    "market_cap": 255348159.4,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Rovner Michael",
-      "role": "officer, Co-CEO",
-      "shares": 7500,
-      "avg_price": 6.63,
-      "value_usd": 49725
-     },
-     {
-      "name": "Thomson Carmela",
-      "role": "officer, CFO, Treasurer and Secretary",
-      "shares": 1000,
-      "avg_price": 6.67,
-      "value_usd": 6670
      }
     ]
    },
@@ -9706,32 +9170,39 @@
     ]
    },
    {
-    "ticker": "CTM",
-    "issuer_name": "Castellum, Inc.",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 44119.28,
-    "window_start": "2026-11-10",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-10",
-    "last_filed": "2026-11-17",
-    "market_cap": 39472886.9354,
+    "ticker": "PCYO",
+    "issuer_name": "PURE CYCLE CORP",
+    "n_insiders": 3,
+    "n_buys": 5,
+    "total_usd": 44230,
+    "window_start": "2026-11-23",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-23",
+    "last_filed": "2026-11-27",
+    "market_cap": 247329855.5,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "Bell David T",
-      "role": "officer, other, Chief Financial Officer",
-      "shares": 51886,
-      "avg_price": 0.43,
-      "value_usd": 22264.28
+      "name": "Fink Christopher",
+      "role": "director",
+      "shares": 2500,
+      "avg_price": 10.01,
+      "value_usd": 25025
      },
      {
-      "name": "Merriman Andrew",
-      "role": "officer, Chief Operating Officer",
-      "shares": 50000,
-      "avg_price": 0.44,
-      "value_usd": 21855
+      "name": "HARDING MARK W",
+      "role": "officer, director, CHIEF EXECUTIVE OFFICER",
+      "shares": 1000,
+      "avg_price": 9.62,
+      "value_usd": 9620
+     },
+     {
+      "name": "Spezialy Marc Stephen",
+      "role": "officer, Chief Financial Officer",
+      "shares": 1000,
+      "avg_price": 9.59,
+      "value_usd": 9585
      }
     ]
    },
@@ -9796,32 +9267,62 @@
     ]
    },
    {
-    "ticker": "NTWK",
-    "issuer_name": "NETSOL TECHNOLOGIES INC",
+    "ticker": "GRNT",
+    "issuer_name": "Granite Ridge Resources, Inc.",
     "n_insiders": 2,
     "n_buys": 2,
-    "total_usd": 38670,
-    "window_start": "2026-11-16",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-16",
-    "market_cap": 52030566.01,
+    "total_usd": 38590,
+    "window_start": "2026-11-23",
+    "window_end": "2026-11-24",
+    "first_filed": "2026-11-24",
+    "last_filed": "2026-11-27",
+    "market_cap": 761347132.1099999,
+    "cap_tag": "small",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Kettler Ronald Kyle",
+      "role": "officer, Chief Financial Officer",
+      "shares": 5000,
+      "avg_price": 5.49,
+      "value_usd": 27450
+     },
+     {
+      "name": "MCCARTNEY JOHN",
+      "role": "director",
+      "shares": 2000,
+      "avg_price": 5.57,
+      "value_usd": 11140
+     }
+    ]
+   },
+   {
+    "ticker": "PRFX",
+    "issuer_name": "PRF Technologies Ltd.",
+    "n_insiders": 2,
+    "n_buys": 3,
+    "total_usd": 38279.3,
+    "window_start": "2026-11-24",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-27",
+    "last_filed": "2026-11-27",
+    "market_cap": 3349380.6368,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "GHAURI NAJEEB",
-      "role": "officer, director, CEO",
-      "shares": 5000,
-      "avg_price": 4.31,
-      "value_usd": 21550
+      "name": "Shavit Asaf",
+      "role": "director",
+      "shares": 37879,
+      "avg_price": 0.7,
+      "value_usd": 26515.3
      },
      {
-      "name": "GHAURI NAEEM",
-      "role": "officer, President",
-      "shares": 4000,
-      "avg_price": 4.28,
-      "value_usd": 17120
+      "name": "Cohen-Arazi Efraim",
+      "role": "officer, director, Interim CEO",
+      "shares": 16000,
+      "avg_price": 0.74,
+      "value_usd": 11764
      }
     ]
    },
@@ -10235,36 +9736,6 @@
     ]
    },
    {
-    "ticker": "PCYO",
-    "issuer_name": "PURE CYCLE CORP",
-    "n_insiders": 2,
-    "n_buys": 4,
-    "total_usd": 19205,
-    "window_start": "2026-11-23",
-    "window_end": "2026-11-24",
-    "first_filed": "2026-11-23",
-    "last_filed": "2026-11-24",
-    "market_cap": 233817199.98,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "HARDING MARK W",
-      "role": "officer, director, CHIEF EXECUTIVE OFFICER",
-      "shares": 1000,
-      "avg_price": 9.62,
-      "value_usd": 9620
-     },
-     {
-      "name": "Spezialy Marc Stephen",
-      "role": "officer, Chief Financial Officer",
-      "shares": 1000,
-      "avg_price": 9.59,
-      "value_usd": 9585
-     }
-    ]
-   },
-   {
     "ticker": "ACON",
     "issuer_name": "Aclarion, Inc.",
     "n_insiders": 2,
@@ -10570,51 +10041,12 @@
       "value_usd": 3184.5
      }
     ]
-   },
-   {
-    "ticker": "TRST",
-    "issuer_name": "TRUSTCO BANK CORP N Y",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 6659.06,
-    "window_start": "2026-11-16",
-    "window_end": "2026-11-16",
-    "first_filed": "2026-11-17",
-    "last_filed": "2026-11-17",
-    "market_cap": 929354820.1999999,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Kieper-Fusco Patricia Ann",
-      "role": "director",
-      "shares": 86,
-      "avg_price": 57.31,
-      "value_usd": 4928.66
-     },
-     {
-      "name": "Silverman Frank B",
-      "role": "director",
-      "shares": 30,
-      "avg_price": 57.68,
-      "value_usd": 1730.4
-     }
-    ]
    }
   ],
-  "excluded_ipo_suspects": [
-   {
-    "ticker": "WWB",
-    "total_usd": 49750007,
-    "n_insiders": 2,
-    "rules": [
-     "code_c_same_filing_with_shared_price"
-    ]
-   }
-  ],
-  "latest_event_day": "2026-11-25",
-  "built_from_mt": "2026-11-27 21:45 MT",
+  "excluded_ipo_suspects": [],
+  "latest_event_day": "2026-11-27",
+  "built_from_mt": "2026-11-30 21:46 MT",
   "rule": "2 or more distinct insiders with open-market Form 4 code P buys of the same ticker, each link within 10 days; latest buy within 10 days of the as-of date. IPO/SPAC-allocation suspects removed (first daily bar within 30 days before the first buy, or a code C conversion in the same filing with a shared price).",
-  "source": "sbr/events/clusters/2026-11-25.json; suspect rules from builds/alerts ipoAllocationSuspect"
+  "source": "sbr/events/clusters/2026-11-27.json; suspect rules from builds/alerts ipoAllocationSuspect"
  }
 }
