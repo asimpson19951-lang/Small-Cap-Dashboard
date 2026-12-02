@@ -1,28 +1,28 @@
 {
  "meta": {
-  "generated_at_mt": "2026-11-30 21:46 MT",
+  "generated_at_mt": "2026-12-01 21:34 MT",
   "flows_week": {
    "from": "2026-11-19",
    "to": "2026-11-25",
    "label": "Thu 2026-11-19 to Thu 2026-11-25"
   },
-  "flows_snapshot_date": "2026-11-30",
-  "feargreed_as_of": "2026-11-30",
+  "flows_snapshot_date": "2026-12-01",
+  "feargreed_as_of": "2026-12-01",
   "private": true,
   "sources": {
-   "flows.buckets": "2026-11-30 rotation.json",
-   "flows.total": "2026-11-30 rotation.json (all_buckets_total)",
-   "flows.top_inflows": "2026-11-30 etf-flows.json (summary.top_inflows)",
-   "flows.top_outflows": "2026-11-30 etf-flows.json (summary.top_outflows)",
-   "feargreed.components": "history/*.json via feargreed.mjs report(); 2026-11-30 feargreed.json",
+   "flows.buckets": "2026-12-01 rotation.json",
+   "flows.total": "2026-12-01 rotation.json (all_buckets_total)",
+   "flows.top_inflows": "2026-12-01 etf-flows.json (summary.top_inflows)",
+   "flows.top_outflows": "2026-12-01 etf-flows.json (summary.top_outflows)",
+   "feargreed.components": "history/*.json via feargreed.mjs report(); 2026-12-01 feargreed.json",
    "feargreed.skipped": "pc-missing.json + feargreed README skipped list",
    "superinvestors": "sbr/13f/diffs/<cik>.json transitions[to=2026-06-30]; filing date from 13f/<cik>/2026-06-30.json filings[]",
-   "insiders": "sbr/events/clusters/2026-11-27.json; suspect rules from builds/alerts ipoAllocationSuspect"
+   "insiders": "sbr/events/clusters/2026-11-30.json; suspect rules from builds/alerts ipoAllocationSuspect"
   },
-  "breadth_as_of": "2026-11-30",
+  "breadth_as_of": "2026-12-01",
   "page_name": "Market Internals",
   "superinvestors_quarter": "Q2 2026",
-  "insiders_as_of": "2026-11-27"
+  "insiders_as_of": "2026-11-30"
  },
  "flows": {
   "caveats": [
@@ -39,7 +39,7 @@
    "net_usd": 0,
    "pct_aum": 0,
    "net_ex_suspect_usd": 0,
-   "fund_count": 2979,
+   "fund_count": 2978,
    "stale_count": 1023
   },
   "universe_size": 2980,
@@ -222,13 +222,13 @@
      "split": 0,
      "split_suspect": 0,
      "multi_week_step": 0,
-     "no_data": 0
+     "no_data": 1
     },
     "flagged": {
      "large_pct_aum": 0,
      "reversal_suspect": 0
     },
-    "net_4w_usd": 5846937778,
+    "net_4w_usd": 5845600903,
     "history": [
      {
       "as_of": "2026-09-03",
@@ -272,7 +272,7 @@
      },
      {
       "as_of": "2026-11-12",
-      "net_usd": 67008433
+      "net_usd": 65671558
      },
      {
       "as_of": "2026-11-19",
@@ -815,8 +815,8 @@
     "pct_aum": 0,
     "net_ex_suspect_usd": 0,
     "pct_aum_ex_suspect": 0,
-    "start_aum_usd": 896206332953,
-    "fund_count": 168,
+    "start_aum_usd": 896105948365,
+    "fund_count": 167,
     "stale_count": 56,
     "excluded": {
      "split": 0,
@@ -828,7 +828,7 @@
      "large_pct_aum": 0,
      "reversal_suspect": 0
     },
-    "net_4w_usd": 3989552574,
+    "net_4w_usd": 3975173300,
     "history": [
      {
       "as_of": "2026-09-03",
@@ -852,7 +852,7 @@
      },
      {
       "as_of": "2026-10-08",
-      "net_usd": 2778203054
+      "net_usd": 2777584054
      },
      {
       "as_of": "2026-10-15",
@@ -876,7 +876,7 @@
      },
      {
       "as_of": "2026-11-19",
-      "net_usd": 713654159
+      "net_usd": 699274885
      },
      {
       "as_of": "2026-11-25",
@@ -2746,18 +2746,14 @@
    {
     "id": "pct_above_50dma",
     "label": "Stocks above 50-day MA",
-    "value": 45,
+    "value": 45.5,
     "unit": "%",
-    "as_of": "2026-11-30",
-    "percentile_pct": 32.3,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 33.6,
+    "history_n": 501,
     "window_from": "2024-12-02",
-    "eligible_n": 2993,
+    "eligible_n": 2992,
     "spark": [
-     {
-      "date": "2026-09-04",
-      "value": 49.6
-     },
      {
       "date": "2026-09-08",
       "value": 45.5
@@ -2993,6 +2989,10 @@
      {
       "date": "2026-11-30",
       "value": 45
+     },
+     {
+      "date": "2026-12-01",
+      "value": 45.5
      }
     ],
     "source": "feargreed/history/pct_above_50dma.json"
@@ -3000,18 +3000,14 @@
    {
     "id": "pct_above_200dma",
     "label": "Stocks above 200-day MA",
-    "value": 44.9,
+    "value": 44.7,
     "unit": "%",
-    "as_of": "2026-11-30",
-    "percentile_pct": 19.6,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 19.4,
+    "history_n": 501,
     "window_from": "2024-12-02",
-    "eligible_n": 2847,
+    "eligible_n": 2848,
     "spark": [
-     {
-      "date": "2026-09-04",
-      "value": 61.6
-     },
      {
       "date": "2026-09-08",
       "value": 59.9
@@ -3247,6 +3243,10 @@
      {
       "date": "2026-11-30",
       "value": 44.9
+     },
+     {
+      "date": "2026-12-01",
+      "value": 44.7
      }
     ],
     "source": "feargreed/history/pct_above_200dma.json"
@@ -3254,18 +3254,14 @@
    {
     "id": "new_52w_highs",
     "label": "New 52-week highs",
-    "value": 68,
+    "value": 49,
     "unit": "tickers",
-    "as_of": "2026-11-30",
-    "percentile_pct": 33.7,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 19.5,
+    "history_n": 501,
     "window_from": "2024-12-02",
     "eligible_n": 2869,
     "spark": [
-     {
-      "date": "2026-09-04",
-      "value": 43
-     },
      {
       "date": "2026-09-08",
       "value": 38
@@ -3501,6 +3497,10 @@
      {
       "date": "2026-11-30",
       "value": 68
+     },
+     {
+      "date": "2026-12-01",
+      "value": 49
      }
     ],
     "source": "feargreed/history/new_52w_highs.json"
@@ -3508,18 +3508,14 @@
    {
     "id": "new_52w_lows",
     "label": "New 52-week lows",
-    "value": 22,
+    "value": 25,
     "unit": "tickers",
-    "as_of": "2026-11-30",
-    "percentile_pct": 16,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 20,
+    "history_n": 501,
     "window_from": "2024-12-02",
     "eligible_n": 2869,
     "spark": [
-     {
-      "date": "2026-09-04",
-      "value": 29
-     },
      {
       "date": "2026-09-08",
       "value": 36
@@ -3755,6 +3751,10 @@
      {
       "date": "2026-11-30",
       "value": 22
+     },
+     {
+      "date": "2026-12-01",
+      "value": 25
      }
     ],
     "source": "feargreed/history/new_52w_lows.json"
@@ -3762,18 +3762,14 @@
    {
     "id": "new_52w_highs_minus_lows",
     "label": "New highs minus new lows",
-    "value": 46,
+    "value": 24,
     "unit": "tickers",
-    "as_of": "2026-11-30",
-    "percentile_pct": 48.4,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 40.4,
+    "history_n": 501,
     "window_from": "2024-12-02",
     "eligible_n": 2869,
     "spark": [
-     {
-      "date": "2026-09-04",
-      "value": 14
-     },
      {
       "date": "2026-09-08",
       "value": 2
@@ -4009,6 +4005,10 @@
      {
       "date": "2026-11-30",
       "value": 46
+     },
+     {
+      "date": "2026-12-01",
+      "value": 24
      }
     ],
     "source": "feargreed/history/new_52w_highs_minus_lows.json"
@@ -4022,14 +4022,14 @@
    {
     "id": "vix",
     "label": "VIX",
-    "value": 21.96,
+    "value": 19.26,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 84.2,
-    "window_n": 515,
-    "history_n": 515,
+    "as_of": "2026-12-01",
+    "percentile_pct": 71.8,
+    "window_n": 516,
+    "history_n": 516,
     "window_min": 12.77,
     "window_median": 17.24,
     "window_max": 52.33,
@@ -4039,14 +4039,14 @@
    {
     "id": "vix3m",
     "label": "VIX3M",
-    "value": 22.63,
+    "value": 20.78,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 83.7,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 67.8,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 16.24,
     "window_median": 19.76,
     "window_max": 41.5,
@@ -4056,16 +4056,16 @@
    {
     "id": "vix9d",
     "label": "VIX9D",
-    "value": 22.89,
+    "value": 19.41,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 85.1,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 76.5,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 9.17,
-    "window_median": 15.585,
+    "window_median": 15.59,
     "window_max": 67.63,
     "window_from": "2024-12-02",
     "source": "feargreed/history/vix9d.json"
@@ -4073,16 +4073,16 @@
    {
     "id": "vix_over_vix3m",
     "label": "VIX / VIX3M",
-    "value": 0.9704,
+    "value": 0.9269,
     "unit": "×",
     "unit_note": "ratio (x); <1 = contango",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 84.6,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 73,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 0.758,
-    "window_median": 0.8734,
+    "window_median": 0.8736,
     "window_max": 1.2739,
     "window_from": "2024-12-02",
     "source": "feargreed/history/vix_over_vix3m.json"
@@ -4090,16 +4090,16 @@
    {
     "id": "vix9d_over_vix",
     "label": "VIX9D / VIX",
-    "value": 1.0423,
+    "value": 1.0078,
     "unit": "×",
     "unit_note": "ratio (x); >1 = short-term stress",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 90.7,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 84.9,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 0.6808,
-    "window_median": 0.9091,
+    "window_median": 0.9095,
     "window_max": 1.3321,
     "window_from": "2024-12-02",
     "source": "feargreed/history/vix9d_over_vix.json"
@@ -4107,14 +4107,14 @@
    {
     "id": "cboe_put_call_total",
     "label": "Cboe put/call, total",
-    "value": 0.89,
+    "value": 0.88,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 59.8,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 55.5,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 0.64,
     "window_median": 0.87,
     "window_max": 1.23,
@@ -4124,14 +4124,14 @@
    {
     "id": "cboe_put_call_equity",
     "label": "Cboe put/call, equity",
-    "value": 0.57,
+    "value": 0.56,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 47.9,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 42.5,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 0.38,
     "window_median": 0.57,
     "window_max": 1.02,
@@ -4141,14 +4141,14 @@
    {
     "id": "cboe_put_call_index",
     "label": "Cboe put/call, index",
-    "value": 1.06,
+    "value": 1.1,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 56.5,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 69.5,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 0.7,
     "window_median": 1.04,
     "window_max": 1.58,
@@ -4158,14 +4158,14 @@
    {
     "id": "hyg_ief_ratio",
     "label": "HYG / IEF price ratio",
-    "value": 0.8362,
+    "value": 0.8422,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 27.1,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 47.2,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 0.7949,
     "window_median": 0.8429,
     "window_max": 0.8684,
@@ -4175,16 +4175,16 @@
    {
     "id": "hyg_ief_ratio_change_20d",
     "label": "HYG / IEF, 20-session change",
-    "value": -0.901,
+    "value": 0.226,
     "unit": "%",
     "unit_note": "% (20 sessions)",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 22.9,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 52.4,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": -5.56,
-    "window_median": 0.1195,
+    "window_median": 0.12,
     "window_max": 4.479,
     "window_from": "2024-12-02",
     "source": "feargreed/history/hyg_ief_ratio_change_20d.json"
@@ -4192,14 +4192,14 @@
    {
     "id": "lqd_ief_ratio",
     "label": "LQD / IEF price ratio",
-    "value": 1.1347,
+    "value": 1.1362,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 7.5,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 8.3,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 1.1093,
     "window_median": 1.147,
     "window_max": 1.1636,
@@ -4209,14 +4209,14 @@
    {
     "id": "lqd_ief_ratio_change_20d",
     "label": "LQD / IEF, 20-session change",
-    "value": -0.141,
+    "value": 0.247,
     "unit": "%",
     "unit_note": "% (20 sessions)",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 41.9,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 67.4,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": -2.702,
     "window_median": 0,
     "window_max": 1.695,
@@ -4226,16 +4226,16 @@
    {
     "id": "spy_tlt_20d_return_spread",
     "label": "SPY minus TLT, 20-day return spread",
-    "value": -2.614,
+    "value": 0.528,
     "unit": "pts",
     "unit_note": "pct pts (SPY 20d ret minus TLT 20d ret)",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 16.7,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 42.4,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": -15.306,
-    "window_median": 1.2265,
+    "window_median": 1.212,
     "window_max": 17.566,
     "window_from": "2024-12-02",
     "source": "feargreed/history/spy_tlt_20d_return_spread.json"
@@ -4243,16 +4243,16 @@
    {
     "id": "pct_above_50dma",
     "label": "Stocks above 50-day MA",
-    "value": 45,
+    "value": 45.5,
     "unit": "%",
     "unit_note": "% of universe",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 32.3,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 33.6,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 4.2,
-    "window_median": 53.65,
+    "window_median": 53.6,
     "window_max": 79.2,
     "window_from": "2024-12-02",
     "source": "feargreed/history/pct_above_50dma.json"
@@ -4260,14 +4260,14 @@
    {
     "id": "pct_above_200dma",
     "label": "Stocks above 200-day MA",
-    "value": 44.9,
+    "value": 44.7,
     "unit": "%",
     "unit_note": "% of universe",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 19.6,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 19.4,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 12.7,
     "window_median": 55.6,
     "window_max": 68,
@@ -4277,14 +4277,14 @@
    {
     "id": "new_52w_highs",
     "label": "New 52-week highs",
-    "value": 68,
+    "value": 49,
     "unit": "tickers",
     "unit_note": "count of tickers",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 33.7,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 19.5,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 0,
     "window_median": 95,
     "window_max": 391,
@@ -4294,14 +4294,14 @@
    {
     "id": "new_52w_lows",
     "label": "New 52-week lows",
-    "value": 22,
+    "value": 25,
     "unit": "tickers",
     "unit_note": "count of tickers",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 16,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 20,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": 5,
     "window_median": 49,
     "window_max": 1031,
@@ -4311,16 +4311,16 @@
    {
     "id": "new_52w_highs_minus_lows",
     "label": "New highs minus new lows",
-    "value": 46,
+    "value": 24,
     "unit": "tickers",
     "unit_note": "count of tickers (NH minus NL)",
     "frequency": "daily",
-    "as_of": "2026-11-30",
-    "percentile_pct": 48.4,
-    "window_n": 500,
-    "history_n": 500,
+    "as_of": "2026-12-01",
+    "percentile_pct": 40.4,
+    "window_n": 501,
+    "history_n": 501,
     "window_min": -1019,
-    "window_median": 50.5,
+    "window_median": 50,
     "window_max": 375,
     "window_from": "2024-12-02",
     "source": "feargreed/history/new_52w_highs_minus_lows.json"
@@ -5595,10 +5595,10 @@
   "source": "sbr/13f/diffs/<cik>.json transitions[to=2026-06-30]; filing date from 13f/<cik>/2026-06-30.json filings[]"
  },
  "insiders": {
-  "as_of": "2026-11-27",
+  "as_of": "2026-11-30",
   "window_days": 10,
   "recent_days": 10,
-  "clusters_in_file": 121,
+  "clusters_in_file": 93,
   "clusters": [
    {
     "ticker": "CTEV",
@@ -5721,122 +5721,6 @@
     ]
    },
    {
-    "ticker": "UPBD",
-    "issuer_name": "UPBOUND GROUP, INC.",
-    "n_insiders": 10,
-    "n_buys": 13,
-    "total_usd": 2288583.17,
-    "window_start": "2026-10-27",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-10-29",
-    "last_filed": "2026-11-20",
-    "market_cap": 1483212547.2,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "BROWN JEFFREY J",
-      "role": "director",
-      "shares": 20409,
-      "avg_price": 21.9,
-      "value_usd": 447027.79
-     },
-     {
-      "name": "Karam Fahmi",
-      "role": "officer, director, Chief Executive Officer",
-      "shares": 16572,
-      "avg_price": 24.14,
-      "value_usd": 400071.87
-     },
-     {
-      "name": "LEWIS HAROLD G",
-      "role": "director",
-      "shares": 15300,
-      "avg_price": 26.05,
-      "value_usd": 398565
-     },
-     {
-      "name": "MARINO GLENN P",
-      "role": "director",
-      "shares": 17400,
-      "avg_price": 22.61,
-      "value_usd": 393414
-     },
-     {
-      "name": "Khouri Halim",
-      "role": "officer, EVP, Chief Financial Officer",
-      "shares": 11000,
-      "avg_price": 22.78,
-      "value_usd": 250580
-     },
-     {
-      "name": "Young Scott A.",
-      "role": "officer, EVP, Chief Operating Officer",
-      "shares": 6015,
-      "avg_price": 24.95,
-      "value_usd": 150074.25
-     },
-     {
-      "name": "Wooters Rebecca",
-      "role": "officer, EVP, Chief Growth Officer",
-      "shares": 4325,
-      "avg_price": 23,
-      "value_usd": 99475
-     },
-     {
-      "name": "Kumar Balaji",
-      "role": "officer, EVP, Chief Technology Officer",
-      "shares": 2200,
-      "avg_price": 22.77,
-      "value_usd": 50094
-     },
-     {
-      "name": "LANGENSTEIN MOLLY",
-      "role": "director",
-      "shares": 2186,
-      "avg_price": 22.91,
-      "value_usd": 50081.26
-     },
-     {
-      "name": "Jain Charu",
-      "role": "director",
-      "shares": 2000,
-      "avg_price": 24.6,
-      "value_usd": 49200
-     }
-    ]
-   },
-   {
-    "ticker": "EFC",
-    "issuer_name": "Ellington Financial Inc.",
-    "n_insiders": 2,
-    "n_buys": 3,
-    "total_usd": 2181884,
-    "window_start": "2026-11-17",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-18",
-    "last_filed": "2026-11-19",
-    "market_cap": 1418655415.2,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Vranos Michael W",
-      "role": "officer, Co-Chief Investment Officer",
-      "shares": 192000,
-      "avg_price": 10.81,
-      "value_usd": 2075344
-     },
-     {
-      "name": "Penn Laurence",
-      "role": "officer, director, CEO and President",
-      "shares": 10000,
-      "avg_price": 10.65,
-      "value_usd": 106540
-     }
-    ]
-   },
-   {
     "ticker": "RMIX",
     "issuer_name": "Suncrete, Inc.",
     "n_insiders": 8,
@@ -5905,36 +5789,6 @@
       "shares": 165,
       "avg_price": 6.03,
       "value_usd": 994.95
-     }
-    ]
-   },
-   {
-    "ticker": "HMH",
-    "issuer_name": "HMH Holding Inc",
-    "n_insiders": 2,
-    "n_buys": 3,
-    "total_usd": 1736052,
-    "window_start": "2026-11-17",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-19",
-    "last_filed": "2026-11-19",
-    "market_cap": 136656811.2,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "McGee Thomas W.",
-      "role": "officer, Chief Financial Officer",
-      "shares": 140000,
-      "avg_price": 11.77,
-      "value_usd": 1647972
-     },
-     {
-      "name": "Bergsvik Eirik",
-      "role": "officer, Chief Executive Officer",
-      "shares": 8000,
-      "avg_price": 11.01,
-      "value_usd": 88080
      }
     ]
    },
@@ -6082,14 +5936,14 @@
    {
     "ticker": "DTI",
     "issuer_name": "Drilling Tools International Corp",
-    "n_insiders": 7,
-    "n_buys": 19,
-    "total_usd": 876928.89,
+    "n_insiders": 8,
+    "n_buys": 20,
+    "total_usd": 896248.89,
     "window_start": "2026-11-09",
-    "window_end": "2026-11-20",
+    "window_end": "2026-11-25",
     "first_filed": "2026-11-10",
-    "last_filed": "2026-11-23",
-    "market_cap": 57510025.12,
+    "last_filed": "2026-11-30",
+    "market_cap": 63860825.440000005,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
@@ -6141,6 +5995,13 @@
       "shares": 30000,
       "avg_price": 1.62,
       "value_usd": 48501
+     },
+     {
+      "name": "Kimes Daniel Jeffrey",
+      "role": "director",
+      "shares": 12000,
+      "avg_price": 1.61,
+      "value_usd": 19320
      }
     ]
    },
@@ -6148,22 +6009,22 @@
     "ticker": "LCTX",
     "issuer_name": "Lineage Cell Therapeutics, Inc.",
     "n_insiders": 5,
-    "n_buys": 6,
-    "total_usd": 870998,
+    "n_buys": 8,
+    "total_usd": 874663.1,
     "window_start": "2026-11-16",
-    "window_end": "2026-11-17",
+    "window_end": "2026-11-25",
     "first_filed": "2026-11-16",
-    "last_filed": "2026-11-19",
-    "market_cap": 207422906.48,
+    "last_filed": "2026-11-30",
+    "market_cap": 200871378.0924,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
       "name": "BROADWOOD PARTNERS, L.P.",
       "role": "director, 10% owner",
-      "shares": 1000000,
+      "shares": 1004750,
       "avg_price": 0.77,
-      "value_usd": 770700
+      "value_usd": 774365.1
      },
      {
       "name": "Culley Brian M",
@@ -6226,57 +6087,6 @@
     ]
    },
    {
-    "ticker": "OFRM",
-    "issuer_name": "Once Upon a Farm, PBC",
-    "n_insiders": 5,
-    "n_buys": 7,
-    "total_usd": 815515.88,
-    "window_start": "2026-11-16",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-18",
-    "last_filed": "2026-11-20",
-    "market_cap": 514216028.35,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "PEIROS LARRY",
-      "role": "director",
-      "shares": 27624,
-      "avg_price": 10.9,
-      "value_usd": 301101.6
-     },
-     {
-      "name": "Morris Scott James",
-      "role": "director",
-      "shares": 20500,
-      "avg_price": 11.81,
-      "value_usd": 242105
-     },
-     {
-      "name": "Garner Jennifer Anne",
-      "role": "director",
-      "shares": 10000,
-      "avg_price": 11.8,
-      "value_usd": 118011.2
-     },
-     {
-      "name": "Foraker John M.",
-      "role": "officer, See Remarks",
-      "shares": 10000,
-      "avg_price": 10.43,
-      "value_usd": 104300
-     },
-     {
-      "name": "ROBB WALTER E IV",
-      "role": "director",
-      "shares": 4664,
-      "avg_price": 10.72,
-      "value_usd": 49998.08
-     }
-    ]
-   },
-   {
     "ticker": "MPB",
     "issuer_name": "MID PENN BANCORP INC",
     "n_insiders": 2,
@@ -6303,36 +6113,6 @@
       "shares": 2000,
       "avg_price": 34.03,
       "value_usd": 68058
-     }
-    ]
-   },
-   {
-    "ticker": "DDD",
-    "issuer_name": "3D SYSTEMS CORP",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 735200,
-    "window_start": "2026-11-16",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-18",
-    "last_filed": "2026-11-20",
-    "market_cap": 244737262.35000002,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "KEVER JIM D",
-      "role": "director",
-      "shares": 400000,
-      "avg_price": 1.43,
-      "value_usd": 572000
-     },
-     {
-      "name": "ERICKSON THOMAS W",
-      "role": "director",
-      "shares": 120000,
-      "avg_price": 1.36,
-      "value_usd": 163200
      }
     ]
    },
@@ -6381,46 +6161,16 @@
     ]
    },
    {
-    "ticker": "AFCG",
-    "issuer_name": "Advanced Flower Capital Inc.",
-    "n_insiders": 2,
-    "n_buys": 5,
-    "total_usd": 662170.95,
-    "window_start": "2026-11-17",
-    "window_end": "2026-11-24",
-    "first_filed": "2026-11-19",
-    "last_filed": "2026-11-25",
-    "market_cap": 79981501.74,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "TANNENBAUM LEONARD M",
-      "role": "director, 10% owner",
-      "shares": 190355,
-      "avg_price": 3.44,
-      "value_usd": 655290.95
-     },
-     {
-      "name": "Tannenbaum Robyn",
-      "role": "officer, President and CIO",
-      "shares": 2000,
-      "avg_price": 3.44,
-      "value_usd": 6880
-     }
-    ]
-   },
-   {
     "ticker": "GNL",
     "issuer_name": "Global Net Lease, Inc.",
-    "n_insiders": 7,
-    "n_buys": 7,
-    "total_usd": 636281.17,
+    "n_insiders": 8,
+    "n_buys": 8,
+    "total_usd": 701271.17,
     "window_start": "2026-11-19",
-    "window_end": "2026-11-20",
+    "window_end": "2026-11-27",
     "first_filed": "2026-11-23",
-    "last_filed": "2026-11-23",
-    "market_cap": 1401663096.8,
+    "last_filed": "2026-11-30",
+    "market_cap": 1439545883.2,
     "cap_tag": "small",
     "identical_lots_flag": false,
     "insiders": [
@@ -6444,6 +6194,13 @@
       "shares": 16000,
       "avg_price": 6.01,
       "value_usd": 96158.4
+     },
+     {
+      "name": "Monahan Michael J. U.",
+      "role": "director",
+      "shares": 10000,
+      "avg_price": 6.5,
+      "value_usd": 64990
      },
      {
       "name": "Kabnick Lisa",
@@ -6476,46 +6233,32 @@
     ]
    },
    {
-    "ticker": "CRMD",
-    "issuer_name": "CorMedix Inc.",
-    "n_insiders": 4,
-    "n_buys": 4,
-    "total_usd": 588195,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-20",
-    "market_cap": 419163289.02,
-    "cap_tag": "small",
+    "ticker": "AFCG",
+    "issuer_name": "Advanced Flower Capital Inc.",
+    "n_insiders": 2,
+    "n_buys": 5,
+    "total_usd": 662170.95,
+    "window_start": "2026-11-17",
+    "window_end": "2026-11-24",
+    "first_filed": "2026-11-19",
+    "last_filed": "2026-11-25",
+    "market_cap": 79981501.74,
+    "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "Todisco Joseph",
-      "role": "officer, director, Chief Executive Officer",
-      "shares": 80000,
-      "avg_price": 4.89,
-      "value_usd": 391200
+      "name": "TANNENBAUM LEONARD M",
+      "role": "director, 10% owner",
+      "shares": 190355,
+      "avg_price": 3.44,
+      "value_usd": 655290.95
      },
      {
-      "name": "Kaplan Myron",
-      "role": "director",
-      "shares": 25000,
-      "avg_price": 4.88,
-      "value_usd": 122000
-     },
-     {
-      "name": "Lefkowitz Steven W",
-      "role": "director",
-      "shares": 11500,
-      "avg_price": 4.53,
-      "value_usd": 52095
-     },
-     {
-      "name": "Blum Susan",
-      "role": "officer, Chief Financial Officer",
-      "shares": 5000,
-      "avg_price": 4.58,
-      "value_usd": 22900
+      "name": "Tannenbaum Robyn",
+      "role": "officer, President and CIO",
+      "shares": 2000,
+      "avg_price": 3.44,
+      "value_usd": 6880
      }
     ]
    },
@@ -6583,43 +6326,6 @@
       "shares": 55000,
       "avg_price": 1.61,
       "value_usd": 88550
-     }
-    ]
-   },
-   {
-    "ticker": "PICS",
-    "issuer_name": "PicS N.V.",
-    "n_insiders": 3,
-    "n_buys": 3,
-    "total_usd": 556660.38,
-    "window_start": "2026-11-18",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-20",
-    "last_filed": "2026-11-20",
-    "market_cap": 650529465.8599999,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Teixeira Linares Marcio Antonio",
-      "role": "director",
-      "shares": 60000,
-      "avg_price": 4.99,
-      "value_usd": 299400
-     },
-     {
-      "name": "Pruett William Rodney",
-      "role": "director",
-      "shares": 50000,
-      "avg_price": 4.65,
-      "value_usd": 232500
-     },
-     {
-      "name": "Costa de Moura Mauricio",
-      "role": "director",
-      "shares": 4962,
-      "avg_price": 4.99,
-      "value_usd": 24760.38
      }
     ]
    },
@@ -6735,7 +6441,7 @@
     "window_end": "2026-11-20",
     "first_filed": "2026-11-13",
     "last_filed": "2026-11-24",
-    "market_cap": 127768646.24000001,
+    "market_cap": 132536133.03999999,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
@@ -6752,94 +6458,6 @@
       "shares": 20000,
       "avg_price": 0.98,
       "value_usd": 19645
-     }
-    ]
-   },
-   {
-    "ticker": "CTGO",
-    "issuer_name": "Contango Silver & Gold Inc.",
-    "n_insiders": 3,
-    "n_buys": 4,
-    "total_usd": 472626.51,
-    "window_start": "2026-11-17",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-19",
-    "last_filed": "2026-11-20",
-    "market_cap": 318640822.17,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "JUNEAU JOHN B",
-      "role": "director",
-      "shares": 28005,
-      "avg_price": 10.57,
-      "value_usd": 296079.15
-     },
-     {
-      "name": "Van Nieuwenhuyse Rick",
-      "role": "officer, director, CEO",
-      "shares": 9258,
-      "avg_price": 10.92,
-      "value_usd": 101097.36
-     },
-     {
-      "name": "Nauman Clynton R.",
-      "role": "director",
-      "shares": 7500,
-      "avg_price": 10.06,
-      "value_usd": 75450
-     }
-    ]
-   },
-   {
-    "ticker": "NSPR",
-    "issuer_name": "InspireMD, Inc.",
-    "n_insiders": 5,
-    "n_buys": 6,
-    "total_usd": 472400.65,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-17",
-    "first_filed": "2026-11-17",
-    "last_filed": "2026-11-19",
-    "market_cap": 33586075.899500005,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Stuka Paul",
-      "role": "director",
-      "shares": 337693,
-      "avg_price": 0.64,
-      "value_usd": 217400.45
-     },
-     {
-      "name": "ROUBIN GARY S",
-      "role": "director",
-      "shares": 153846,
-      "avg_price": 0.65,
-      "value_usd": 99999.9
-     },
-     {
-      "name": "Lawless Michael A",
-      "role": "officer, Chief Financial Officer",
-      "shares": 115385,
-      "avg_price": 0.65,
-      "value_usd": 75000.25
-     },
-     {
-      "name": "BERMAN MICHAEL",
-      "role": "director",
-      "shares": 76923,
-      "avg_price": 0.65,
-      "value_usd": 49999.95
-     },
-     {
-      "name": "Slosman Marvin",
-      "role": "officer, director, CEO and President",
-      "shares": 46154,
-      "avg_price": 0.65,
-      "value_usd": 30000.1
      }
     ]
    },
@@ -6870,6 +6488,50 @@
       "shares": 47605,
       "avg_price": 1.84,
       "value_usd": 87813.59
+     }
+    ]
+   },
+   {
+    "ticker": "FLNA",
+    "issuer_name": "FILANA THERAPEUTICS, INC.",
+    "n_insiders": 4,
+    "n_buys": 10,
+    "total_usd": 446297.37,
+    "window_start": "2026-11-16",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-18",
+    "last_filed": "2026-11-30",
+    "market_cap": 42252000,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Barry Richard",
+      "role": "officer, director, President & CEO",
+      "shares": 740980,
+      "avg_price": 0.5,
+      "value_usd": 372092.87
+     },
+     {
+      "name": "Cook Robert Christopher",
+      "role": "officer, Chief Operating& Legal Officer",
+      "shares": 121575,
+      "avg_price": 0.46,
+      "value_usd": 55924.5
+     },
+     {
+      "name": "Anderson Robert Eugene Jr",
+      "role": "director",
+      "shares": 19000,
+      "avg_price": 0.52,
+      "value_usd": 9880
+     },
+     {
+      "name": "Schoen Eric",
+      "role": "officer, Chief Financial Officer",
+      "shares": 20000,
+      "avg_price": 0.42,
+      "value_usd": 8400
      }
     ]
    },
@@ -6928,80 +6590,6 @@
       "shares": 3400,
       "avg_price": 2.52,
       "value_usd": 8568
-     }
-    ]
-   },
-   {
-    "ticker": "FLNA",
-    "issuer_name": "FILANA THERAPEUTICS, INC.",
-    "n_insiders": 4,
-    "n_buys": 9,
-    "total_usd": 430997.37,
-    "window_start": "2026-11-16",
-    "window_end": "2026-11-23",
-    "first_filed": "2026-11-18",
-    "last_filed": "2026-11-25",
-    "market_cap": 40743000,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Barry Richard",
-      "role": "officer, director, President & CEO",
-      "shares": 720580,
-      "avg_price": 0.5,
-      "value_usd": 356792.87
-     },
-     {
-      "name": "Cook Robert Christopher",
-      "role": "officer, Chief Operating& Legal Officer",
-      "shares": 121575,
-      "avg_price": 0.46,
-      "value_usd": 55924.5
-     },
-     {
-      "name": "Anderson Robert Eugene Jr",
-      "role": "director",
-      "shares": 19000,
-      "avg_price": 0.52,
-      "value_usd": 9880
-     },
-     {
-      "name": "Schoen Eric",
-      "role": "officer, Chief Financial Officer",
-      "shares": 20000,
-      "avg_price": 0.42,
-      "value_usd": 8400
-     }
-    ]
-   },
-   {
-    "ticker": "NXRT",
-    "issuer_name": "NexPoint Residential Trust, Inc.",
-    "n_insiders": 2,
-    "n_buys": 7,
-    "total_usd": 416989.26,
-    "window_start": "2026-11-05",
-    "window_end": "2026-11-17",
-    "first_filed": "2026-11-09",
-    "last_filed": "2026-11-19",
-    "market_cap": 368428303.46,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "McGraner Matt",
-      "role": "officer, See Remarks",
-      "shares": 18357,
-      "avg_price": 16.3,
-      "value_usd": 299196.26
-     },
-     {
-      "name": "Richards Paul",
-      "role": "officer, See Remarks",
-      "shares": 7300,
-      "avg_price": 16.14,
-      "value_usd": 117793
      }
     ]
    },
@@ -7113,36 +6701,6 @@
       "shares": 30000,
       "avg_price": 6.57,
       "value_usd": 197100
-     }
-    ]
-   },
-   {
-    "ticker": "SUNS",
-    "issuer_name": "Sunrise Realty Trust, Inc.",
-    "n_insiders": 2,
-    "n_buys": 3,
-    "total_usd": 389444.68,
-    "window_start": "2026-11-12",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-23",
-    "market_cap": 144414039.96,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "TANNENBAUM LEONARD M",
-      "role": "officer, director, 10% owner, Executive Chairman",
-      "shares": 51601,
-      "avg_price": 6.88,
-      "value_usd": 355194.68
-     },
-     {
-      "name": "Tannenbaum Robyn",
-      "role": "officer, President",
-      "shares": 5000,
-      "avg_price": 6.85,
-      "value_usd": 34250
      }
     ]
    },
@@ -7295,6 +6853,73 @@
     ]
    },
    {
+    "ticker": "INR",
+    "issuer_name": "INFINITY NATURAL RESOURCES, INC.",
+    "n_insiders": 2,
+    "n_buys": 3,
+    "total_usd": 363388.17,
+    "window_start": "2026-11-25",
+    "window_end": "2026-11-27",
+    "first_filed": "2026-11-30",
+    "last_filed": "2026-11-30",
+    "market_cap": 748393712.8000001,
+    "cap_tag": "small",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "GRAY STEVEN D",
+      "role": "director",
+      "shares": 21091,
+      "avg_price": 11.15,
+      "value_usd": 235198.82
+     },
+     {
+      "name": "Cobb Steven Barrow",
+      "role": "director",
+      "shares": 11500,
+      "avg_price": 11.15,
+      "value_usd": 128189.35
+     }
+    ]
+   },
+   {
+    "ticker": "SRTS",
+    "issuer_name": "Sensus Healthcare, Inc.",
+    "n_insiders": 3,
+    "n_buys": 4,
+    "total_usd": 349880.34,
+    "window_start": "2026-11-16",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-17",
+    "last_filed": "2026-11-30",
+    "market_cap": 36381150.39,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Sachetta Eric",
+      "role": "director",
+      "shares": 125847,
+      "avg_price": 2.17,
+      "value_usd": 272756.34
+     },
+     {
+      "name": "Sardano Joseph C",
+      "role": "officer, director, CHIEF EXECUTIVE OFFICER",
+      "shares": 30000,
+      "avg_price": 2.4,
+      "value_usd": 72108
+     },
+     {
+      "name": "Cornish Megan",
+      "role": "director",
+      "shares": 2200,
+      "avg_price": 2.28,
+      "value_usd": 5016
+     }
+    ]
+   },
+   {
     "ticker": "HBCP",
     "issuer_name": "HOME BANCORP, INC.",
     "n_insiders": 2,
@@ -7321,6 +6946,50 @@
       "shares": 500,
       "avg_price": 61.25,
       "value_usd": 30625
+     }
+    ]
+   },
+   {
+    "ticker": "OPAL",
+    "issuer_name": "OPAL Fuels Inc.",
+    "n_insiders": 4,
+    "n_buys": 11,
+    "total_usd": 330138.84,
+    "window_start": "2026-11-13",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-16",
+    "last_filed": "2026-11-30",
+    "market_cap": 22868295.882400002,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Dols Scott V.",
+      "role": "director",
+      "shares": 100000,
+      "avg_price": 1.36,
+      "value_usd": 136497.68
+     },
+     {
+      "name": "Nisar Nadeem",
+      "role": "director",
+      "shares": 75000,
+      "avg_price": 0.94,
+      "value_usd": 70700
+     },
+     {
+      "name": "Sutton Scott McDougald",
+      "role": "director",
+      "shares": 50000,
+      "avg_price": 1.23,
+      "value_usd": 61500
+     },
+     {
+      "name": "Comora Adam",
+      "role": "officer, Co-Chief Executive Officer",
+      "shares": 50000,
+      "avg_price": 1.23,
+      "value_usd": 61441.16
      }
     ]
    },
@@ -7355,60 +7024,16 @@
     ]
    },
    {
-    "ticker": "OPAL",
-    "issuer_name": "OPAL Fuels Inc.",
-    "n_insiders": 4,
-    "n_buys": 10,
-    "total_usd": 314888.84,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-24",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-25",
-    "market_cap": 20054577.84,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Dols Scott V.",
-      "role": "director",
-      "shares": 100000,
-      "avg_price": 1.36,
-      "value_usd": 136497.68
-     },
-     {
-      "name": "Sutton Scott McDougald",
-      "role": "director",
-      "shares": 50000,
-      "avg_price": 1.23,
-      "value_usd": 61500
-     },
-     {
-      "name": "Comora Adam",
-      "role": "officer, Co-Chief Executive Officer",
-      "shares": 50000,
-      "avg_price": 1.23,
-      "value_usd": 61441.16
-     },
-     {
-      "name": "Nisar Nadeem",
-      "role": "director",
-      "shares": 50000,
-      "avg_price": 1.11,
-      "value_usd": 55450
-     }
-    ]
-   },
-   {
     "ticker": "SSII",
     "issuer_name": "SS Innovations International, Inc.",
     "n_insiders": 2,
-    "n_buys": 4,
-    "total_usd": 311040,
+    "n_buys": 5,
+    "total_usd": 317157.6,
     "window_start": "2026-11-17",
-    "window_end": "2026-11-24",
+    "window_end": "2026-11-25",
     "first_filed": "2026-11-17",
-    "last_filed": "2026-11-24",
-    "market_cap": 246833931.39,
+    "last_filed": "2026-11-30",
+    "market_cap": 276935630.34,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
@@ -7422,9 +7047,9 @@
      {
       "name": "Adams Timothy P.",
       "role": "director",
-      "shares": 9000,
-      "avg_price": 1.23,
-      "value_usd": 11040
+      "shares": 14098,
+      "avg_price": 1.22,
+      "value_usd": 17157.6
      }
     ]
    },
@@ -7489,36 +7114,6 @@
     ]
    },
    {
-    "ticker": "FRPH",
-    "issuer_name": "FRP HOLDINGS, INC.",
-    "n_insiders": 2,
-    "n_buys": 7,
-    "total_usd": 299851.68,
-    "window_start": "2026-11-10",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-12",
-    "last_filed": "2026-11-18",
-    "market_cap": 348466587.15,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "BAKER JOHN D II",
-      "role": "director, 10% owner",
-      "shares": 10938,
-      "avg_price": 18.26,
-      "value_usd": 199780.4
-     },
-     {
-      "name": "Baker John D. III",
-      "role": "officer, director, CEO",
-      "shares": 5313,
-      "avg_price": 18.84,
-      "value_usd": 100071.28
-     }
-    ]
-   },
-   {
     "ticker": "TROX",
     "issuer_name": "Tronox Holdings plc",
     "n_insiders": 5,
@@ -7570,110 +7165,6 @@
     ]
    },
    {
-    "ticker": "ENOV",
-    "issuer_name": "Enovis CORP",
-    "n_insiders": 3,
-    "n_buys": 10,
-    "total_usd": 298035.39,
-    "window_start": "2026-11-06",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-10",
-    "last_filed": "2026-11-23",
-    "market_cap": 1540451320.2,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Wienbar Sharon L",
-      "role": "director",
-      "shares": 3605,
-      "avg_price": 27.67,
-      "value_usd": 99749.19
-     },
-     {
-      "name": "Lalor Angela S",
-      "role": "director",
-      "shares": 3511,
-      "avg_price": 28.36,
-      "value_usd": 99578.7
-     },
-     {
-      "name": "Kelly Liam",
-      "role": "director",
-      "shares": 3690,
-      "avg_price": 26.75,
-      "value_usd": 98707.5
-     }
-    ]
-   },
-   {
-    "ticker": "TLSI",
-    "issuer_name": "TriSalus Life Sciences, Inc.",
-    "n_insiders": 3,
-    "n_buys": 4,
-    "total_usd": 294205.36,
-    "window_start": "2026-11-12",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-19",
-    "market_cap": 134195398.94999999,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Szela Mary T",
-      "role": "officer, director, CEO and President",
-      "shares": 65192,
-      "avg_price": 2.46,
-      "value_usd": 160205.36
-     },
-     {
-      "name": "Wahlstrom Mats",
-      "role": "director",
-      "shares": 50000,
-      "avg_price": 2.24,
-      "value_usd": 112000
-     },
-     {
-      "name": "Gordon Gary B.",
-      "role": "director",
-      "shares": 10000,
-      "avg_price": 2.2,
-      "value_usd": 22000
-     }
-    ]
-   },
-   {
-    "ticker": "OBK",
-    "issuer_name": "Origin Bancorp, Inc.",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 278350,
-    "window_start": "2026-11-18",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-18",
-    "last_filed": "2026-11-19",
-    "market_cap": 1577787234.54,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Jones Cecil W.",
-      "role": "director",
-      "shares": 3800,
-      "avg_price": 52.55,
-      "value_usd": 199690
-     },
-     {
-      "name": "Jones Michael Aubrey",
-      "role": "director",
-      "shares": 1500,
-      "avg_price": 52.44,
-      "value_usd": 78660
-     }
-    ]
-   },
-   {
     "ticker": "NANO",
     "issuer_name": "Forge Nano Holdings, Inc.",
     "n_insiders": 2,
@@ -7700,73 +7191,6 @@
       "shares": 9200,
       "avg_price": 2.61,
       "value_usd": 24012
-     }
-    ]
-   },
-   {
-    "ticker": "SRTS",
-    "issuer_name": "Sensus Healthcare, Inc.",
-    "n_insiders": 3,
-    "n_buys": 3,
-    "total_usd": 260096.72,
-    "window_start": "2026-11-16",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-17",
-    "last_filed": "2026-11-19",
-    "market_cap": 38850459.239999995,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Sachetta Eric",
-      "role": "director",
-      "shares": 81575,
-      "avg_price": 2.24,
-      "value_usd": 182972.72
-     },
-     {
-      "name": "Sardano Joseph C",
-      "role": "officer, director, CHIEF EXECUTIVE OFFICER",
-      "shares": 30000,
-      "avg_price": 2.4,
-      "value_usd": 72108
-     },
-     {
-      "name": "Cornish Megan",
-      "role": "director",
-      "shares": 2200,
-      "avg_price": 2.28,
-      "value_usd": 5016
-     }
-    ]
-   },
-   {
-    "ticker": "TISI",
-    "issuer_name": "TEAM INC",
-    "n_insiders": 2,
-    "n_buys": 3,
-    "total_usd": 257791,
-    "window_start": "2026-11-16",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-18",
-    "last_filed": "2026-11-20",
-    "market_cap": 118612752.73,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Hill Gary L.",
-      "role": "officer, Chief Executive Officer",
-      "shares": 10200,
-      "avg_price": 24.13,
-      "value_usd": 246096
-     },
-     {
-      "name": "Lederman Evan S.",
-      "role": "director",
-      "shares": 500,
-      "avg_price": 23.39,
-      "value_usd": 11695
      }
     ]
    },
@@ -7801,57 +7225,6 @@
     ]
    },
    {
-    "ticker": "AOMR",
-    "issuer_name": "Angel Oak Mortgage REIT, Inc.",
-    "n_insiders": 5,
-    "n_buys": 6,
-    "total_usd": 222951.87,
-    "window_start": "2026-11-05",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-05",
-    "last_filed": "2026-11-19",
-    "market_cap": 127975430.78,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Morgan Jonathan",
-      "role": "director",
-      "shares": 10000,
-      "avg_price": 5.54,
-      "value_usd": 55400
-     },
-     {
-      "name": "MINAMI W D",
-      "role": "director",
-      "shares": 9119,
-      "avg_price": 5.84,
-      "value_usd": 53254.96
-     },
-     {
-      "name": "Parsons Landon",
-      "role": "director",
-      "shares": 7400,
-      "avg_price": 6.28,
-      "value_usd": 46472
-     },
-     {
-      "name": "Savarese Noelle",
-      "role": "director",
-      "shares": 6561,
-      "avg_price": 5.81,
-      "value_usd": 38119.41
-     },
-     {
-      "name": "JONES CRAIG B",
-      "role": "director",
-      "shares": 5000,
-      "avg_price": 5.94,
-      "value_usd": 29705.5
-     }
-    ]
-   },
-   {
     "ticker": "BCML",
     "issuer_name": "BayCom Corp",
     "n_insiders": 2,
@@ -7878,6 +7251,36 @@
       "shares": 2300,
       "avg_price": 29.9,
       "value_usd": 68770
+     }
+    ]
+   },
+   {
+    "ticker": "AVX",
+    "issuer_name": "AVAX ONE TECHNOLOGY LTD.",
+    "n_insiders": 2,
+    "n_buys": 8,
+    "total_usd": 193717.14,
+    "window_start": "2026-11-19",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-23",
+    "last_filed": "2026-11-30",
+    "market_cap": 30718401.12,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Wlezien Alexander M.",
+      "role": "10% owner",
+      "shares": 46444,
+      "avg_price": 3.09,
+      "value_usd": 143566.45
+     },
+     {
+      "name": "Press Philip H",
+      "role": "10% owner",
+      "shares": 16810,
+      "avg_price": 2.98,
+      "value_usd": 50150.69
      }
     ]
    },
@@ -7926,62 +7329,69 @@
     ]
    },
    {
-    "ticker": "AVX",
-    "issuer_name": "AVAX ONE TECHNOLOGY LTD.",
-    "n_insiders": 2,
-    "n_buys": 6,
-    "total_usd": 176610.66,
-    "window_start": "2026-11-19",
-    "window_end": "2026-11-20",
-    "first_filed": "2026-11-23",
-    "last_filed": "2026-11-23",
-    "market_cap": 27305245.439999998,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Wlezien Alexander M.",
-      "role": "10% owner",
-      "shares": 45266,
-      "avg_price": 3.1,
-      "value_usd": 140315.17
-     },
-     {
-      "name": "Press Philip H",
-      "role": "10% owner",
-      "shares": 11790,
-      "avg_price": 3.08,
-      "value_usd": 36295.49
-     }
-    ]
-   },
-   {
-    "ticker": "LAC",
-    "issuer_name": "LITHIUM AMERICAS CORP.",
+    "ticker": "MOBI",
+    "issuer_name": "Mobia Medical, Inc.",
     "n_insiders": 2,
     "n_buys": 4,
-    "total_usd": 176173.36,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-17",
-    "last_filed": "2026-11-20",
-    "market_cap": 479215131.23,
+    "total_usd": 182840.7,
+    "window_start": "2026-11-20",
+    "window_end": "2026-11-30",
+    "first_filed": "2026-11-24",
+    "last_filed": "2026-11-30",
+    "market_cap": 481722159.12,
     "cap_tag": "small",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "CROWLEY TIMOTHY AMBROSE",
-      "role": "officer, SVP, Gov & External Affairs",
-      "shares": 118497,
-      "avg_price": 1.47,
-      "value_usd": 174653.36
+      "name": "Ellison Douglas T",
+      "role": "officer, Chief Commercial Officer",
+      "shares": 10000,
+      "avg_price": 13.94,
+      "value_usd": 139440
      },
      {
-      "name": "BROWN MICHAEL JOHN",
+      "name": "Foust Richard J.",
+      "role": "officer, director, President & CEO",
+      "shares": 3500,
+      "avg_price": 12.4,
+      "value_usd": 43400.7
+     }
+    ]
+   },
+   {
+    "ticker": "WKHS",
+    "issuer_name": "Workhorse Group Inc.",
+    "n_insiders": 3,
+    "n_buys": 11,
+    "total_usd": 178804.23,
+    "window_start": "2026-11-23",
+    "window_end": "2026-11-27",
+    "first_filed": "2026-11-24",
+    "last_filed": "2026-11-30",
+    "market_cap": 32020754.05,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "MAGNESS GARY D",
+      "role": "10% owner",
+      "shares": 75120,
+      "avg_price": 1.99,
+      "value_usd": 149779.23
+     },
+     {
+      "name": "O'Leary Matthew C.",
       "role": "director",
-      "shares": 1000,
-      "avg_price": 1.52,
-      "value_usd": 1520
+      "shares": 10000,
+      "avg_price": 1.89,
+      "value_usd": 18900
+     },
+     {
+      "name": "Savoie Paul Timothy",
+      "role": "director",
+      "shares": 5000,
+      "avg_price": 2.03,
+      "value_usd": 10125
      }
     ]
    },
@@ -8016,129 +7426,6 @@
     ]
    },
    {
-    "ticker": "CATX",
-    "issuer_name": "Perspective Therapeutics, Inc.",
-    "n_insiders": 5,
-    "n_buys": 10,
-    "total_usd": 175385.87,
-    "window_start": "2026-11-11",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-12",
-    "last_filed": "2026-11-19",
-    "market_cap": 94674910.96000001,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Williamson Robert F III",
-      "role": "director",
-      "shares": 64898,
-      "avg_price": 0.83,
-      "value_usd": 53855.52
-     },
-     {
-      "name": "Spoor Johan M.",
-      "role": "officer, director, Chief Executive Officer",
-      "shares": 47000,
-      "avg_price": 0.81,
-      "value_usd": 37943.1
-     },
-     {
-      "name": "Puhlmann Markus",
-      "role": "officer, Chief Medical Officer",
-      "shares": 41000,
-      "avg_price": 0.84,
-      "value_usd": 34544.5
-     },
-     {
-      "name": "Morich Frank",
-      "role": "director",
-      "shares": 30000,
-      "avg_price": 0.97,
-      "value_usd": 29002.5
-     },
-     {
-      "name": "Woods Lori A",
-      "role": "director",
-      "shares": 23750,
-      "avg_price": 0.84,
-      "value_usd": 20040.25
-     }
-    ]
-   },
-   {
-    "ticker": "HAWK",
-    "issuer_name": "HawkEye 360, Inc.",
-    "n_insiders": 8,
-    "n_buys": 8,
-    "total_usd": 173404.55,
-    "window_start": "2026-11-16",
-    "window_end": "2026-11-17",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-18",
-    "market_cap": 1824459352.1000001,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Shames Jonathan",
-      "role": "director",
-      "shares": 2672,
-      "avg_price": 18.67,
-      "value_usd": 49886.24
-     },
-     {
-      "name": "Finelli Francis Alphonse",
-      "role": "director",
-      "shares": 2700,
-      "avg_price": 18.22,
-      "value_usd": 49194
-     },
-     {
-      "name": "Serafini John Sheldon",
-      "role": "officer, director, President and CEO",
-      "shares": 1383,
-      "avg_price": 17.8,
-      "value_usd": 24619.75
-     },
-     {
-      "name": "Probert Todd",
-      "role": "officer, Chief Operating Officer",
-      "shares": 811,
-      "avg_price": 18.45,
-      "value_usd": 14962.95
-     },
-     {
-      "name": "Searle Craig Chih-Meng",
-      "role": "officer, Chief Financial Officer",
-      "shares": 548,
-      "avg_price": 18.25,
-      "value_usd": 10001
-     },
-     {
-      "name": "Fox Alex J",
-      "role": "officer, Pres, HawkEye 360 Int'l",
-      "shares": 540,
-      "avg_price": 18.41,
-      "value_usd": 9941.4
-     },
-     {
-      "name": "Sweeney Janine Virginia",
-      "role": "officer, Chief Human Resources Officer",
-      "shares": 541,
-      "avg_price": 18.21,
-      "value_usd": 9851.61
-     },
-     {
-      "name": "Zeitouni Patrick Elie",
-      "role": "officer, Chief Strategy Officer",
-      "shares": 266,
-      "avg_price": 18.6,
-      "value_usd": 4947.6
-     }
-    ]
-   },
-   {
     "ticker": "OXSQ",
     "issuer_name": "Oxford Square Capital Corp.",
     "n_insiders": 2,
@@ -8169,46 +7456,32 @@
     ]
    },
    {
-    "ticker": "KEEL",
-    "issuer_name": "Keel Infrastructure Corp.",
-    "n_insiders": 4,
-    "n_buys": 5,
-    "total_usd": 161439.66,
-    "window_start": "2026-11-09",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-10",
-    "last_filed": "2026-11-20",
-    "market_cap": 849590336.375,
-    "cap_tag": "small",
+    "ticker": "CLW",
+    "issuer_name": "Clearwater Paper Corp",
+    "n_insiders": 2,
+    "n_buys": 3,
+    "total_usd": 155688.11,
+    "window_start": "2026-11-24",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-25",
+    "last_filed": "2026-11-30",
+    "market_cap": 293456415.06,
+    "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "Freedman Amy",
+      "name": "TOELDTE ALEXANDER",
       "role": "director",
-      "shares": 40000,
-      "avg_price": 1.9,
-      "value_usd": 76100
+      "shares": 7617,
+      "avg_price": 16.5,
+      "value_usd": 125688.12
      },
      {
-      "name": "WILSON LIAM DANIEL",
-      "role": "officer, Chief Operating Officer",
-      "shares": 28942,
-      "avg_price": 1.73,
-      "value_usd": 50069.66
-     },
-     {
-      "name": "Hofmeister Edith",
-      "role": "director",
-      "shares": 15000,
-      "avg_price": 1.89,
-      "value_usd": 28350
-     },
-     {
-      "name": "Philip Fanny",
-      "role": "director",
-      "shares": 4000,
-      "avg_price": 1.73,
-      "value_usd": 6920
+      "name": "Passarello Mathew D",
+      "role": "officer, Sr. V.P. CFO",
+      "shares": 1784.649,
+      "avg_price": 16.81,
+      "value_usd": 29999.99
      }
     ]
    },
@@ -8310,99 +7583,76 @@
     ]
    },
    {
-    "ticker": "STXS",
-    "issuer_name": "Stereotaxis, Inc.",
-    "n_insiders": 3,
-    "n_buys": 4,
-    "total_usd": 135753.92,
-    "window_start": "2026-11-16",
-    "window_end": "2026-11-17",
-    "first_filed": "2026-11-18",
-    "last_filed": "2026-11-18",
-    "market_cap": 95419608.0452,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Menawat Arun Swarup",
-      "role": "director",
-      "shares": 121561,
-      "avg_price": 0.82,
-      "value_usd": 99983.92
-     },
-     {
-      "name": "Benfer David",
-      "role": "director",
-      "shares": 30000,
-      "avg_price": 0.83,
-      "value_usd": 24870
-     },
-     {
-      "name": "Isaac Paul J",
-      "role": "director",
-      "shares": 13300,
-      "avg_price": 0.82,
-      "value_usd": 10900
-     }
-    ]
-   },
-   {
-    "ticker": "REI",
-    "issuer_name": "RING ENERGY, INC.",
+    "ticker": "NRGV",
+    "issuer_name": "Energy Vault Holdings, Inc.",
     "n_insiders": 2,
     "n_buys": 3,
-    "total_usd": 123586.83,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-20",
-    "market_cap": 270961191.28000003,
-    "cap_tag": "micro",
+    "total_usd": 120553.5,
+    "window_start": "2026-11-23",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-24",
+    "last_filed": "2026-11-30",
+    "market_cap": 608620867.8,
+    "cap_tag": "small",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "Johl Sundip Singh",
-      "role": "officer, EVP, Chief Financial Officer",
-      "shares": 57923,
-      "avg_price": 1.21,
-      "value_usd": 70086.83
+      "name": "Piconi Robert",
+      "role": "officer, director, 10% owner, Chief Executive Officer",
+      "shares": 40000,
+      "avg_price": 2.5,
+      "value_usd": 99868.5
      },
      {
-      "name": "Tharp Carla Todd",
-      "role": "director",
-      "shares": 50000,
-      "avg_price": 1.07,
-      "value_usd": 53500
+      "name": "Ladwa Akshay",
+      "role": "officer, Chief Operations Officer",
+      "shares": 7000,
+      "avg_price": 2.96,
+      "value_usd": 20685
      }
     ]
    },
    {
-    "ticker": "DAIO",
-    "issuer_name": "DATA I/O CORP",
-    "n_insiders": 2,
-    "n_buys": 7,
-    "total_usd": 116843.48,
-    "window_start": "2026-11-12",
-    "window_end": "2026-11-17",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-19",
-    "market_cap": 32432484.48,
+    "ticker": "DRIO",
+    "issuer_name": "DarioHealth Corp.",
+    "n_insiders": 4,
+    "n_buys": 13,
+    "total_usd": 119741.92,
+    "window_start": "2026-11-23",
+    "window_end": "2026-11-30",
+    "first_filed": "2026-11-25",
+    "last_filed": "2026-11-30",
+    "market_cap": 19300807.62,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "Red Oak Partners, LLC",
-      "role": "10% owner",
-      "shares": 26515,
-      "avg_price": 2.49,
-      "value_usd": 66045.48
+      "name": "Matheis Dennis",
+      "role": "director",
+      "shares": 25000,
+      "avg_price": 1.61,
+      "value_usd": 40297
      },
      {
-      "name": "Wentworth William O.",
-      "role": "officer, director, President",
-      "shares": 20000,
-      "avg_price": 2.54,
-      "value_usd": 50798
+      "name": "Raphael Erez",
+      "role": "officer, director, Chief Executive Officer",
+      "shares": 26000,
+      "avg_price": 1.48,
+      "value_usd": 38410
+     },
+     {
+      "name": "PALUMBO JOHN R",
+      "role": "director",
+      "shares": 16123,
+      "avg_price": 1.55,
+      "value_usd": 24999.92
+     },
+     {
+      "name": "MCGRATH DENNIS M",
+      "role": "director",
+      "shares": 9000,
+      "avg_price": 1.78,
+      "value_usd": 16035
      }
     ]
    },
@@ -8569,6 +7819,43 @@
     ]
    },
    {
+    "ticker": "PRFX",
+    "issuer_name": "PRF Technologies Ltd.",
+    "n_insiders": 3,
+    "n_buys": 5,
+    "total_usd": 103879.3,
+    "window_start": "2026-11-24",
+    "window_end": "2026-11-30",
+    "first_filed": "2026-11-27",
+    "last_filed": "2026-11-30",
+    "market_cap": 3405366.9408,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "GELLER EHUD",
+      "role": "officer, director, Exec Chairman of the Board",
+      "shares": 70000,
+      "avg_price": 0.94,
+      "value_usd": 65600
+     },
+     {
+      "name": "Shavit Asaf",
+      "role": "director",
+      "shares": 37879,
+      "avg_price": 0.7,
+      "value_usd": 26515.3
+     },
+     {
+      "name": "Cohen-Arazi Efraim",
+      "role": "officer, director, Interim CEO",
+      "shares": 16000,
+      "avg_price": 0.74,
+      "value_usd": 11764
+     }
+    ]
+   },
+   {
     "ticker": "TGEN",
     "issuer_name": "TECOGEN INC.",
     "n_insiders": 6,
@@ -8660,13 +7947,13 @@
     "ticker": "XTIA",
     "issuer_name": "XTI Aerospace, Inc.",
     "n_insiders": 2,
-    "n_buys": 3,
-    "total_usd": 94774.39,
+    "n_buys": 4,
+    "total_usd": 98374.39,
     "window_start": "2026-11-17",
-    "window_end": "2026-11-20",
+    "window_end": "2026-11-25",
     "first_filed": "2026-11-18",
-    "last_filed": "2026-11-23",
-    "market_cap": 32425232.7903,
+    "last_filed": "2026-11-30",
+    "market_cap": 33756273.9865,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
@@ -8680,9 +7967,46 @@
      {
       "name": "ORNSTEIN JONATHAN G",
       "role": "director",
-      "shares": 10000,
-      "avg_price": 0.79,
-      "value_usd": 7900
+      "shares": 15000,
+      "avg_price": 0.77,
+      "value_usd": 11500
+     }
+    ]
+   },
+   {
+    "ticker": "LFT",
+    "issuer_name": "Lument Finance Trust, Inc.",
+    "n_insiders": 3,
+    "n_buys": 12,
+    "total_usd": 92499.2,
+    "window_start": "2026-11-17",
+    "window_end": "2026-11-27",
+    "first_filed": "2026-11-19",
+    "last_filed": "2026-11-30",
+    "market_cap": 19921619.56,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Hunt James Christopher",
+      "role": "director",
+      "shares": 19144,
+      "avg_price": 3.4,
+      "value_usd": 65162.58
+     },
+     {
+      "name": "Flynn James Peter",
+      "role": "officer, CEO",
+      "shares": 5625,
+      "avg_price": 3.54,
+      "value_usd": 19926.62
+     },
+     {
+      "name": "HOULIHAN WILLIAM A",
+      "role": "director",
+      "shares": 2000,
+      "avg_price": 3.71,
+      "value_usd": 7410
      }
     ]
    },
@@ -8724,6 +8048,43 @@
     ]
    },
    {
+    "ticker": "NMAD",
+    "issuer_name": "NOMAD POWER SOLUTIONS, INC.",
+    "n_insiders": 3,
+    "n_buys": 8,
+    "total_usd": 88650,
+    "window_start": "2026-11-18",
+    "window_end": "2026-11-26",
+    "first_filed": "2026-11-19",
+    "last_filed": "2026-11-30",
+    "market_cap": 55627288.64,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Holloway Michael Andrew",
+      "role": "director",
+      "shares": 25000,
+      "avg_price": 2.68,
+      "value_usd": 67100
+     },
+     {
+      "name": "Travaglini John Francis",
+      "role": "director",
+      "shares": 5000,
+      "avg_price": 2.85,
+      "value_usd": 14270
+     },
+     {
+      "name": "Hilmer Michael Anthony",
+      "role": "officer, director, CEO and Chairman of the Board",
+      "shares": 3000,
+      "avg_price": 2.43,
+      "value_usd": 7280
+     }
+    ]
+   },
+   {
     "ticker": "TRIN",
     "issuer_name": "Trinity Capital Inc.",
     "n_insiders": 3,
@@ -8761,46 +8122,32 @@
     ]
    },
    {
-    "ticker": "BOTJ",
-    "issuer_name": "BANK OF THE JAMES FINANCIAL GROUP INC",
-    "n_insiders": 4,
-    "n_buys": 4,
-    "total_usd": 72811.76,
-    "window_start": "2026-11-05",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-09",
-    "last_filed": "2026-11-20",
-    "market_cap": 112084148.46000001,
+    "ticker": "PDYN",
+    "issuer_name": "Palladyne AI Corp.",
+    "n_insiders": 2,
+    "n_buys": 3,
+    "total_usd": 83433.7,
+    "window_start": "2026-11-18",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-20",
+    "last_filed": "2026-11-30",
+    "market_cap": 170316000,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "FOSTER WATT R JR",
-      "role": "director",
-      "shares": 2000,
-      "avg_price": 25.15,
-      "value_usd": 50300
+      "name": "Wolff Benjamin G",
+      "role": "officer, director, PRESIDENT & CEO",
+      "shares": 20000,
+      "avg_price": 2.8,
+      "value_usd": 56000.5
      },
      {
-      "name": "BRYANT WILLIAM C III",
+      "name": "Young Michael T.",
       "role": "director",
-      "shares": 707,
-      "avg_price": 24,
-      "value_usd": 16968
-     },
-     {
-      "name": "SYREK MICHAEL A",
-      "role": "officer, President - Bank of the James",
-      "shares": 150,
-      "avg_price": 24,
-      "value_usd": 3600
-     },
-     {
-      "name": "ADDISON LEWIS C",
-      "role": "director",
-      "shares": 78,
-      "avg_price": 24.92,
-      "value_usd": 1943.76
+      "shares": 12000,
+      "avg_price": 2.29,
+      "value_usd": 27433.2
      }
     ]
    },
@@ -8835,32 +8182,32 @@
     ]
    },
    {
-    "ticker": "ECOR",
-    "issuer_name": "electroCore, Inc.",
+    "ticker": "BMR",
+    "issuer_name": "Beamr Imaging Ltd.",
     "n_insiders": 2,
     "n_buys": 2,
-    "total_usd": 67516,
-    "window_start": "2026-11-12",
-    "window_end": "2026-11-17",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-19",
-    "market_cap": 44746129.099999994,
+    "total_usd": 67647.5,
+    "window_start": "2026-11-23",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-24",
+    "last_filed": "2026-11-30",
+    "market_cap": 15995749.620000001,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "Errico Thomas J.",
+      "name": "Barnoach Tal",
       "role": "director",
-      "shares": 10000,
-      "avg_price": 5.44,
-      "value_usd": 54400
+      "shares": 50000,
+      "avg_price": 0.9,
+      "value_usd": 45000
      },
      {
-      "name": "Fox Michael",
-      "role": "officer, See Remarks",
-      "shares": 2500,
-      "avg_price": 5.25,
-      "value_usd": 13116
+      "name": "Carmel Sharon",
+      "role": "officer, director, 10% owner, Chief Executive Officer",
+      "shares": 25000,
+      "avg_price": 0.91,
+      "value_usd": 22647.5
      }
     ]
    },
@@ -8891,43 +8238,6 @@
       "shares": 4000,
       "avg_price": 2.27,
       "value_usd": 9083.05
-     }
-    ]
-   },
-   {
-    "ticker": "NMAD",
-    "issuer_name": "NOMAD POWER SOLUTIONS, INC.",
-    "n_insiders": 3,
-    "n_buys": 7,
-    "total_usd": 63850,
-    "window_start": "2026-11-18",
-    "window_end": "2026-11-20",
-    "first_filed": "2026-11-19",
-    "last_filed": "2026-11-24",
-    "market_cap": 55074699.68000001,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Holloway Michael Andrew",
-      "role": "director",
-      "shares": 15000,
-      "avg_price": 2.82,
-      "value_usd": 42300
-     },
-     {
-      "name": "Travaglini John Francis",
-      "role": "director",
-      "shares": 5000,
-      "avg_price": 2.85,
-      "value_usd": 14270
-     },
-     {
-      "name": "Hilmer Michael Anthony",
-      "role": "officer, director, CEO and Chairman of the Board",
-      "shares": 3000,
-      "avg_price": 2.43,
-      "value_usd": 7280
      }
     ]
    },
@@ -8999,43 +8309,6 @@
     ]
    },
    {
-    "ticker": "LFT",
-    "issuer_name": "Lument Finance Trust, Inc.",
-    "n_insiders": 3,
-    "n_buys": 8,
-    "total_usd": 59860.21,
-    "window_start": "2026-11-17",
-    "window_end": "2026-11-24",
-    "first_filed": "2026-11-19",
-    "last_filed": "2026-11-24",
-    "market_cap": 17346001.2,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Hunt James Christopher",
-      "role": "director",
-      "shares": 9646,
-      "avg_price": 3.37,
-      "value_usd": 32523.59
-     },
-     {
-      "name": "Flynn James Peter",
-      "role": "officer, CEO",
-      "shares": 5625,
-      "avg_price": 3.54,
-      "value_usd": 19926.62
-     },
-     {
-      "name": "HOULIHAN WILLIAM A",
-      "role": "director",
-      "shares": 2000,
-      "avg_price": 3.71,
-      "value_usd": 7410
-     }
-    ]
-   },
-   {
     "ticker": "LPTH",
     "issuer_name": "LIGHTPATH TECHNOLOGIES INC",
     "n_insiders": 4,
@@ -9080,36 +8353,6 @@
     ]
    },
    {
-    "ticker": "MRBK",
-    "issuer_name": "Meridian Corp",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 47955,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-13",
-    "last_filed": "2026-11-20",
-    "market_cap": 178048480.68,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Annas Christopher J.",
-      "role": "officer, director, Chairman & CEO",
-      "shares": 2000,
-      "avg_price": 15.89,
-      "value_usd": 31770
-     },
-     {
-      "name": "Warriner Kenneth Thomas",
-      "role": "director",
-      "shares": 1000,
-      "avg_price": 16.18,
-      "value_usd": 16185
-     }
-    ]
-   },
-   {
     "ticker": "LODE",
     "issuer_name": "Comstock Inc.",
     "n_insiders": 2,
@@ -9140,32 +8383,39 @@
     ]
    },
    {
-    "ticker": "OESX",
-    "issuer_name": "ORION ENERGY SYSTEMS, INC.",
-    "n_insiders": 2,
-    "n_buys": 3,
-    "total_usd": 45515.4,
-    "window_start": "2026-11-10",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-10",
-    "last_filed": "2026-11-19",
-    "market_cap": 45519470.589999996,
+    "ticker": "WVVI",
+    "issuer_name": "WILLAMETTE VALLEY VINEYARDS INC",
+    "n_insiders": 3,
+    "n_buys": 6,
+    "total_usd": 46316.91,
+    "window_start": "2026-11-13",
+    "window_end": "2026-11-30",
+    "first_filed": "2026-11-17",
+    "last_filed": "2026-11-30",
+    "market_cap": 8116632.27,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "BRODIN J PER",
-      "role": "officer, EVP, CFO, CAO & Treasurer",
-      "shares": 2000,
-      "avg_price": 12.76,
-      "value_usd": 25520
+      "name": "Voorhies Gregory William",
+      "role": "director",
+      "shares": 12101,
+      "avg_price": 1.71,
+      "value_usd": 20672.71
      },
      {
-      "name": "Washlow Sally A.",
-      "role": "officer, director, Chief Executive Officer",
-      "shares": 1667,
-      "avg_price": 11.99,
-      "value_usd": 19995.4
+      "name": "BERNAU JAMES W",
+      "role": "officer, director, President",
+      "shares": 10747,
+      "avg_price": 1.61,
+      "value_usd": 17292.7
+     },
+     {
+      "name": "Osborn Michael Jordan",
+      "role": "officer, Chief Executive Officer",
+      "shares": 5000,
+      "avg_price": 1.67,
+      "value_usd": 8351.5
      }
     ]
    },
@@ -9207,55 +8457,25 @@
     ]
    },
    {
-    "ticker": "DRIO",
-    "issuer_name": "DarioHealth Corp.",
-    "n_insiders": 2,
-    "n_buys": 6,
-    "total_usd": 42987.33,
-    "window_start": "2026-11-23",
-    "window_end": "2026-11-24",
-    "first_filed": "2026-11-25",
-    "last_filed": "2026-11-25",
-    "market_cap": 18510716.08,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Raphael Erez",
-      "role": "officer, director, Chief Executive Officer",
-      "shares": 26000,
-      "avg_price": 1.48,
-      "value_usd": 38410
-     },
-     {
-      "name": "PALUMBO JOHN R",
-      "role": "director",
-      "shares": 3071,
-      "avg_price": 1.49,
-      "value_usd": 4577.33
-     }
-    ]
-   },
-   {
     "ticker": "OPNW",
     "issuer_name": "OpenWorld, Inc.",
     "n_insiders": 2,
-    "n_buys": 5,
-    "total_usd": 42443.6,
+    "n_buys": 6,
+    "total_usd": 43871.95,
     "window_start": "2026-11-16",
-    "window_end": "2026-11-20",
+    "window_end": "2026-11-25",
     "first_filed": "2026-11-17",
-    "last_filed": "2026-11-23",
-    "market_cap": 7184553.0599,
+    "last_filed": "2026-11-30",
+    "market_cap": 7960628.450200001,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
       "name": "Stedham Adam H",
       "role": "officer, President, Precision Logistics",
-      "shares": 65245,
+      "shares": 68160,
       "avg_price": 0.49,
-      "value_usd": 31917.6
+      "value_usd": 33345.95
      },
      {
       "name": "Hernandez Gerard Albert Palana",
@@ -9297,36 +8517,6 @@
     ]
    },
    {
-    "ticker": "PRFX",
-    "issuer_name": "PRF Technologies Ltd.",
-    "n_insiders": 2,
-    "n_buys": 3,
-    "total_usd": 38279.3,
-    "window_start": "2026-11-24",
-    "window_end": "2026-11-25",
-    "first_filed": "2026-11-27",
-    "last_filed": "2026-11-27",
-    "market_cap": 3349380.6368,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Shavit Asaf",
-      "role": "director",
-      "shares": 37879,
-      "avg_price": 0.7,
-      "value_usd": 26515.3
-     },
-     {
-      "name": "Cohen-Arazi Efraim",
-      "role": "officer, director, Interim CEO",
-      "shares": 16000,
-      "avg_price": 0.74,
-      "value_usd": 11764
-     }
-    ]
-   },
-   {
     "ticker": "NWTG",
     "issuer_name": "Newton Golf Company, Inc.",
     "n_insiders": 2,
@@ -9353,43 +8543,6 @@
       "shares": 17767,
       "avg_price": 0.82,
       "value_usd": 14587.87
-     }
-    ]
-   },
-   {
-    "ticker": "WVVI",
-    "issuer_name": "WILLAMETTE VALLEY VINEYARDS INC",
-    "n_insiders": 3,
-    "n_buys": 4,
-    "total_usd": 36982.21,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-24",
-    "first_filed": "2026-11-17",
-    "last_filed": "2026-11-24",
-    "market_cap": 8017041.69,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Voorhies Gregory William",
-      "role": "director",
-      "shares": 12101,
-      "avg_price": 1.71,
-      "value_usd": 20672.71
-     },
-     {
-      "name": "Osborn Michael Jordan",
-      "role": "officer, Chief Executive Officer",
-      "shares": 5000,
-      "avg_price": 1.67,
-      "value_usd": 8351.5
-     },
-     {
-      "name": "BERNAU JAMES W",
-      "role": "officer, director, President",
-      "shares": 5000,
-      "avg_price": 1.59,
-      "value_usd": 7958
      }
     ]
    },
@@ -9424,99 +8577,32 @@
     ]
    },
    {
-    "ticker": "SELF",
-    "issuer_name": "Global Self Storage, Inc.",
+    "ticker": "AUNA",
+    "issuer_name": "AUNA S.A.",
     "n_insiders": 2,
-    "n_buys": 5,
-    "total_usd": 36664.97,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-17",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-18",
-    "market_cap": 55395487.49999999,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "WINMILL MARK CAMPBELL",
-      "role": "officer, director, Chairman and CEO",
-      "shares": 6500,
-      "avg_price": 4.9,
-      "value_usd": 31849.97
-     },
-     {
-      "name": "BURKE RUSSELL E III",
-      "role": "director",
-      "shares": 1000,
-      "avg_price": 4.82,
-      "value_usd": 4815
-     }
-    ]
-   },
-   {
-    "ticker": "DAVI",
-    "issuer_name": "DAVION HEALTHCARE PLC",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 36290,
-    "window_start": "2026-11-16",
-    "window_end": "2026-11-17",
-    "first_filed": "2026-11-17",
-    "last_filed": "2026-11-18",
-    "market_cap": 26750000,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Sluyters Julian",
-      "role": "director",
-      "shares": 25000,
-      "avg_price": 1.06,
-      "value_usd": 26490
-     },
-     {
-      "name": "King Susan M",
-      "role": "director",
-      "shares": 10000,
-      "avg_price": 0.98,
-      "value_usd": 9800
-     }
-    ]
-   },
-   {
-    "ticker": "MSGM",
-    "issuer_name": "Motorsport Games Inc.",
-    "n_insiders": 3,
     "n_buys": 3,
-    "total_usd": 31412.33,
-    "window_start": "2026-11-16",
-    "window_end": "2026-11-17",
-    "first_filed": "2026-11-18",
-    "last_filed": "2026-11-18",
-    "market_cap": 16932679.38,
+    "total_usd": 34853.75,
+    "window_start": "2026-11-19",
+    "window_end": "2026-11-24",
+    "first_filed": "2026-11-30",
+    "last_filed": "2026-11-30",
+    "market_cap": 285857410.64,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "Delta John",
-      "role": "director",
-      "shares": 3000,
-      "avg_price": 3.9,
-      "value_usd": 11700
+      "name": "Zamora Leon Jesus",
+      "role": "officer, director, President",
+      "shares": 6400,
+      "avg_price": 3.92,
+      "value_usd": 25090
      },
      {
-      "name": "Beckley Stanley",
+      "name": "Heredia Ursula",
       "role": "officer, Chief Accounting Officer",
-      "shares": 2624,
-      "avg_price": 3.78,
-      "value_usd": 9918.72
-     },
-     {
-      "name": "Hansen-Chambers Peter",
-      "role": "officer, Chief Financial Officer",
-      "shares": 2550.42,
-      "avg_price": 3.84,
-      "value_usd": 9793.61
+      "shares": 2675,
+      "avg_price": 3.65,
+      "value_usd": 9763.75
      }
     ]
    },
@@ -9588,6 +8674,43 @@
     ]
    },
    {
+    "ticker": "ACON",
+    "issuer_name": "Aclarion, Inc.",
+    "n_insiders": 3,
+    "n_buys": 4,
+    "total_usd": 25634.42,
+    "window_start": "2026-11-19",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-20",
+    "last_filed": "2026-11-30",
+    "market_cap": 4900029,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Gould Gregory A",
+      "role": "officer, CFO",
+      "shares": 10000,
+      "avg_price": 1.31,
+      "value_usd": 13143.72
+     },
+     {
+      "name": "Ness Brent",
+      "role": "officer, director, Chief Executive Officer",
+      "shares": 5014,
+      "avg_price": 1.49,
+      "value_usd": 7470.86
+     },
+     {
+      "name": "Wesemann William",
+      "role": "director",
+      "shares": 3984,
+      "avg_price": 1.26,
+      "value_usd": 5019.84
+     }
+    ]
+   },
+   {
     "ticker": "UAVS",
     "issuer_name": "AgEagle Aerial Systems Inc.",
     "n_insiders": 4,
@@ -9632,136 +8755,32 @@
     ]
    },
    {
-    "ticker": "ORRF",
-    "issuer_name": "ORRSTOWN FINANCIAL SERVICES INC",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 21458.93,
-    "window_start": "2026-11-12",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-16",
-    "last_filed": "2026-11-19",
-    "market_cap": 822622777.38,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Joiner Cindy Jeannette",
-      "role": "director",
-      "shares": 260,
-      "avg_price": 44.17,
-      "value_usd": 11484.2
-     },
-     {
-      "name": "BROWN SARAH M",
-      "role": "director",
-      "shares": 233,
-      "avg_price": 42.81,
-      "value_usd": 9974.73
-     }
-    ]
-   },
-   {
-    "ticker": "FMBM",
-    "issuer_name": "F&M BANK CORP",
-    "n_insiders": 4,
-    "n_buys": 4,
-    "total_usd": 20962,
-    "window_start": "2026-11-10",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-10",
-    "last_filed": "2026-11-23",
-    "market_cap": 165506357.91,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Truban Erica N.",
-      "role": "director",
-      "shares": 160,
-      "avg_price": 45.5,
-      "value_usd": 7280
-     },
-     {
-      "name": "Runion Christopher S.",
-      "role": "director",
-      "shares": 100,
-      "avg_price": 45.75,
-      "value_usd": 4575
-     },
-     {
-      "name": "Willingham John A.",
-      "role": "director",
-      "shares": 100,
-      "avg_price": 45.67,
-      "value_usd": 4567
-     },
-     {
-      "name": "McHaffa Evan S.",
-      "role": "officer, EVP, Chief Credit Officer",
-      "shares": 100,
-      "avg_price": 45.4,
-      "value_usd": 4540
-     }
-    ]
-   },
-   {
-    "ticker": "IMMX",
-    "issuer_name": "Immix Biopharma, Inc.",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 20011.07,
-    "window_start": "2026-11-18",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-20",
-    "last_filed": "2026-11-20",
-    "market_cap": 583334693.76,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Morris Gabriel S",
-      "role": "officer, director, CFO, President",
-      "shares": 1418,
-      "avg_price": 7.06,
-      "value_usd": 10011.08
-     },
-     {
-      "name": "Rachman Ilya M",
-      "role": "officer, director, CEO, Chairman",
-      "shares": 1408.45,
-      "avg_price": 7.1,
-      "value_usd": 9999.99
-     }
-    ]
-   },
-   {
-    "ticker": "ACON",
-    "issuer_name": "Aclarion, Inc.",
+    "ticker": "LCGMD",
+    "issuer_name": "Lion Copper Corp.",
     "n_insiders": 2,
     "n_buys": 3,
-    "total_usd": 18163.56,
-    "window_start": "2026-11-19",
-    "window_end": "2026-11-20",
-    "first_filed": "2026-11-20",
-    "last_filed": "2026-11-23",
-    "market_cap": 3920023.2,
+    "total_usd": 20856,
+    "window_start": "2026-11-23",
+    "window_end": "2026-11-24",
+    "first_filed": "2026-11-30",
+    "last_filed": "2026-11-30",
+    "market_cap": 59485132,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "Gould Gregory A",
-      "role": "officer, CFO",
-      "shares": 10000,
-      "avg_price": 1.31,
-      "value_usd": 13143.72
+      "name": "Alford Tony L",
+      "role": "director, 10% owner",
+      "shares": 3000,
+      "avg_price": 3.48,
+      "value_usd": 10440
      },
      {
-      "name": "Wesemann William",
+      "name": "SHARMAN MARK BRADY",
       "role": "director",
-      "shares": 3984,
-      "avg_price": 1.26,
-      "value_usd": 5019.84
+      "shares": 2800,
+      "avg_price": 3.72,
+      "value_usd": 10416
      }
     ]
    },
@@ -9796,6 +8815,36 @@
     ]
    },
    {
+    "ticker": "PESI",
+    "issuer_name": "PERMA FIX ENVIRONMENTAL SERVICES INC",
+    "n_insiders": 2,
+    "n_buys": 6,
+    "total_usd": 17093.5,
+    "window_start": "2026-11-24",
+    "window_end": "2026-11-25",
+    "first_filed": "2026-11-27",
+    "last_filed": "2026-11-30",
+    "market_cap": 282677873.17,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Duff Mark",
+      "role": "officer, director, President and CEO",
+      "shares": 1370,
+      "avg_price": 11.54,
+      "value_usd": 15816.5
+     },
+     {
+      "name": "Eshleman Troy",
+      "role": "officer, Chief Operating Officer",
+      "shares": 100,
+      "avg_price": 12.77,
+      "value_usd": 1277
+     }
+    ]
+   },
+   {
     "ticker": "RDGL",
     "issuer_name": "VIVOS INC",
     "n_insiders": 2,
@@ -9822,36 +8871,6 @@
       "shares": 150000,
       "avg_price": 0.04,
       "value_usd": 5790
-     }
-    ]
-   },
-   {
-    "ticker": "DBHL",
-    "issuer_name": "Deep Isolation Nuclear, Inc.",
-    "n_insiders": 2,
-    "n_buys": 7,
-    "total_usd": 15282.19,
-    "window_start": "2026-11-17",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-18",
-    "last_filed": "2026-11-19",
-    "market_cap": 122463085,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Goldman Tepper Leslie",
-      "role": "director",
-      "shares": 6800,
-      "avg_price": 2.12,
-      "value_usd": 14422.19
-     },
-     {
-      "name": "Whitten-Doolin Paula Beck",
-      "role": "officer, GC and Corporate Secretary",
-      "shares": 400,
-      "avg_price": 2.15,
-      "value_usd": 860
      }
     ]
    },
@@ -9923,36 +8942,6 @@
     ]
    },
    {
-    "ticker": "NXB",
-    "issuer_name": "NextBoat Inc.",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 10503.07,
-    "window_start": "2026-11-19",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-23",
-    "last_filed": "2026-11-23",
-    "market_cap": 33440050.35,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "John Brian",
-      "role": "director",
-      "shares": 3615.38,
-      "avg_price": 1.5,
-      "value_usd": 5423.07
-     },
-     {
-      "name": "SIMMONS ANDREW JAMES",
-      "role": "officer, director, Vice President and Director",
-      "shares": 4000,
-      "avg_price": 1.27,
-      "value_usd": 5080
-     }
-    ]
-   },
-   {
     "ticker": "ATLO",
     "issuer_name": "AMES NATIONAL CORP",
     "n_insiders": 2,
@@ -9981,72 +8970,12 @@
       "value_usd": 3780
      }
     ]
-   },
-   {
-    "ticker": "NWPP",
-    "issuer_name": "NEW PEOPLES BANKSHARES INC",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 9832.8,
-    "window_start": "2026-11-19",
-    "window_end": "2026-11-19",
-    "first_filed": "2026-11-20",
-    "last_filed": "2026-11-20",
-    "market_cap": 120050440,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "KEENE HAROLD L",
-      "role": "director, 10% owner",
-      "shares": 1000,
-      "avg_price": 5.1,
-      "value_usd": 5100
-     },
-     {
-      "name": "White Blaine Scott",
-      "role": "director, 10% owner",
-      "shares": 928,
-      "avg_price": 5.1,
-      "value_usd": 4732.8
-     }
-    ]
-   },
-   {
-    "ticker": "LAND",
-    "issuer_name": "GLADSTONE LAND Corp",
-    "n_insiders": 2,
-    "n_buys": 2,
-    "total_usd": 9654.5,
-    "window_start": "2026-11-17",
-    "window_end": "2026-11-18",
-    "first_filed": "2026-11-17",
-    "last_filed": "2026-11-18",
-    "market_cap": 277507142.86,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Parrish Lewis",
-      "role": "officer, Chief Financial Officer",
-      "shares": 1000,
-      "avg_price": 6.47,
-      "value_usd": 6470
-     },
-     {
-      "name": "Reiman William L",
-      "role": "officer, Executive Vice President",
-      "shares": 500,
-      "avg_price": 6.37,
-      "value_usd": 3184.5
-     }
-    ]
    }
   ],
   "excluded_ipo_suspects": [],
-  "latest_event_day": "2026-11-27",
-  "built_from_mt": "2026-11-30 21:46 MT",
+  "latest_event_day": "2026-11-30",
+  "built_from_mt": "2026-12-01 21:34 MT",
   "rule": "2 or more distinct insiders with open-market Form 4 code P buys of the same ticker, each link within 10 days; latest buy within 10 days of the as-of date. IPO/SPAC-allocation suspects removed (first daily bar within 30 days before the first buy, or a code C conversion in the same filing with a shared price).",
-  "source": "sbr/events/clusters/2026-11-27.json; suspect rules from builds/alerts ipoAllocationSuspect"
+  "source": "sbr/events/clusters/2026-11-30.json; suspect rules from builds/alerts ipoAllocationSuspect"
  }
 }
