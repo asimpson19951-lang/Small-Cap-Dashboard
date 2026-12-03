@@ -5,7 +5,7 @@
 // and the chart-bars endpoint through window.radarFetchBars. No new backend, no new data file, no secret.
 // Blocks: market line, 1 Watching, 2 Scheduled, 3 My numbers, 4 Ticker box + chart (2M / 10M / 1H / D, the board's shared choice), 5 Why it's moving.
 // Pure helpers are exported and covered by the lab test (tests/today-tab.test.mjs); the DOM part runs only in a browser.
-import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.25.1';
+import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.25.2';
 import { marketSessionClock, isTradingSession, sessionCloseMinute } from './market-calendar.mjs';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
@@ -443,7 +443,7 @@ if (hasDom) {
     const w = Math.min(100, Math.abs(o.x8) / 3.5 * 100);
     const nm = esc(String(o.name || '').replace(/\s*\(.*$/, '').replace(/,? (Inc|Corp|Corporation|Co|Holdings?|Ltd|plc|Group)\b.*$/i, ''));
     const news = freshNews(S.news, [o.t]).length ? '<span class="chip g">headline</span>' : '<span class="t2">—</span>';
-    return `<tr class="pick ${o.ext ? 'ext' : ''} ${o.t === S.sel ? 'sel' : ''}" data-t="${o.t}" data-exact="${o.exact ? 1 : 0}" data-walk-focus tabindex="-1" title="${nm}${o.exact ? '' : ' · × ATR is an estimate until today’s daily bar arrives (no gold until then)'}"><th>${o.t}<span class="chip">${BK_LABEL[o.bkt] || ''}</span></th>` +
+    return `<tr class="pick ${o.ext ? 'ext' : ''} ${o.t === S.sel ? 'sel' : ''}" data-t="${o.t}" data-exact="${o.exact ? 1 : 0}" tabindex="-1" title="${nm}${o.exact ? '' : ' · × ATR is an estimate until today’s daily bar arrives (no gold until then)'}"><th>${o.t}<span class="chip">${BK_LABEL[o.bkt] || ''}</span></th>` +
       `<td>${px(o.p)}</td><td class="${ud(o.chg)}">${pct(o.chg)}</td>` +
       `<td><span class="db ${ud(o.x8)}"><span class="${ud(o.x8)}">${xa(o.x8)}</span><i style="width:${w.toFixed(0)}%"></i></span></td>` +
       `<td class="opt ${ud(o.e8p)}">${pct(o.e8p)}</td><td class="opt">${pctlText(o)}</td><td class="l">${news}</td></tr>`;
@@ -481,7 +481,7 @@ if (hasDom) {
       if (!ev.length) h += '<tr><td class="l t2">—</td><td class="l t2" colspan="5">No major agency release scheduled</td></tr>';
       for (const e of ev) h += `<tr><td class="l">${esc(e.event_time_mt || '')}</td><th colspan="5">${esc(String(e.event).replace('Unemployment Insurance Weekly Claims (jobless claims)', 'Jobless claims (weekly)'))} <span class="t2" style="font-weight:400">${esc(String(e.source || '').replace(/ \(.*\)/, ''))}${e.previous ? ' · previous ' + esc(e.previous) : ''}</span></th></tr>`;
       const shown = er.slice(0, 6);
-      for (const e of shown) h += `<tr class="pick ${watch.includes(e.t) ? 'sel' : ''}" data-t="${e.t}" data-walk-focus tabindex="-1" title="${esc(e.name)}"><td class="l">${e.when}</td><th>${e.t}<span class="chip">${capf(e.cap)}</span></th><td class="${ud(e.d5)}">${pct(e.d5)}</td><td class="opt ${ud(e.x)}">${xa(e.x)}</td><td class="opt">${e.impl == null ? '<span class="t2">no chain</span>' : e.impl.toFixed(2) + '%'}</td><td class="opt">${e.past == null ? '<span class="t2">n/a</span>' : e.past.toFixed(2) + '%'}</td></tr>`;
+      for (const e of shown) h += `<tr class="pick ${watch.includes(e.t) ? 'sel' : ''}" data-t="${e.t}" tabindex="-1" title="${esc(e.name)}"><td class="l">${e.when}</td><th>${e.t}<span class="chip">${capf(e.cap)}</span></th><td class="${ud(e.d5)}">${pct(e.d5)}</td><td class="opt ${ud(e.x)}">${xa(e.x)}</td><td class="opt">${e.impl == null ? '<span class="t2">no chain</span>' : e.impl.toFixed(2) + '%'}</td><td class="opt">${e.past == null ? '<span class="t2">n/a</span>' : e.past.toFixed(2) + '%'}</td></tr>`;
       if (er.length > shown.length) h += `<tr><td class="l t2" colspan="6">+${er.length - shown.length} more reports that day (ER moves tab)</td></tr>`;
       if (!er.length) h += '<tr><td class="l t2">—</td><td class="l t2" colspan="5">No reports from $2B+ caps or your listed names</td></tr>';
     }
@@ -576,7 +576,7 @@ if (hasDom) {
       attachChart(host, bars, { tf, ticker: t, key: t, fills: [], note: '' });
     } catch (e) { if (t === S.sel && tf === chartTf()) host.innerHTML = `<div class="chart-error">${esc(e?.message || 'Chart unavailable.')}</div>`; }
   }
-  // V2.25.1: the chart timeframe is the board's one shared choice (app.js state.chartTf, localStorage radar.v2.chartTimeframe).
+  // V2.25.2: the chart timeframe is the board's one shared choice (app.js state.chartTf, localStorage radar.v2.chartTimeframe).
   // The market line above keeps reading 2m prices regardless of this switch.
   const TFS = ['2m', '10m', '1h', 'D'];
   function chartTf() { const v = typeof window.radarChartTf === 'function' ? window.radarChartTf() : '2m'; return TFS.includes(v) ? v : '2m'; }
