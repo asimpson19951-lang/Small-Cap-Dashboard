@@ -1,10 +1,10 @@
 // Short-volume B2: pure exported render functions + optional browser self-wiring.
 // Use #shortvolRoot inside #view-shortvol. The SECTORS strip is an explicit export,
 // fetched/mounted by its host; this tab never fetches or renders that strip.
-import { foldHead } from './info-chip.mjs?v=V2.24.1';
+import { foldHead } from './info-chip.mjs?v=V2.25.0';
 import { isTradingSession, previousTradingSession, tradingSessionGap, fmtMT12Date } from './market-calendar.mjs';
-import { hm12, candleSpark } from './mr-map.mjs?v=V2.24.1';
-import { tvcAttr } from './chart-core.mjs?v=V2.24.1'; // node-safe: returns '' without a DOM
+import { hm12, candleSpark } from './mr-map.mjs?v=V2.25.0';
+import { tvcAttr } from './chart-core.mjs?v=V2.25.0'; // node-safe: returns '' without a DOM
 
 export const LABEL = 'off-exchange short-sale volume, not short interest';
 export const FULL_HISTORY = 503;

@@ -2,9 +2,10 @@
 // runner: tracked_runs + daily bars + one 2m chart). Pure render functions are exported for the node tests.
 // Raw primitives only, no scores. Open runs are counted (Kaplan-Meier). Percentiles are past-only and print their real window.
 // Display laws: no dim text, units on every number, gold = row fill / edge only (never text), palette #51c083 / #e17272, times MT.
-import { hm12, mt12 } from './mr-map.mjs?v=V2.24.1';
-import { renderRc2History } from './rc2-t3-history.mjs?v=V2.24.1';
-import { EXCL, mrIndex, extremeFull } from './rc2-t3-lib.mjs?v=V2.24.1';
+import { hm12, mt12 } from './mr-map.mjs?v=V2.25.0';
+import { renderTvChart } from './tv-chart.mjs?v=V2.25.0';
+import { renderRc2History } from './rc2-t3-history.mjs?v=V2.25.0';
+import { EXCL, mrIndex, extremeFull } from './rc2-t3-lib.mjs?v=V2.25.0';
 import { IN_PLAY_RULES } from './in-play.mjs?v=V2.11.79';
 import { BANDS, GOLD_MIN_WINDOW, WINDOW_MAX, bandAtAge, bandIdx, buildStats, goldRow, isExtreme, kmText, resolvedMedian, usable } from './history-mr-core.mjs?v=V2.19.0';
 
@@ -111,46 +112,14 @@ const etParts = (t) => {
   return { d: `${g('year')}-${g('month')}-${g('day')}`, m: (+g('hour') % 24) * 60 + +g('minute') };
 };
 export function tvChart(all, day, { w = 900, h = 330, vh = 70, title = '', levels = [] } = {}) {
-  const closes = all.map((b) => b.c); const a = 2 / 9; const ema = [];
-  closes.forEach((c, i) => ema.push(i ? c * a + ema[i - 1] * (1 - a) : c));
-  const bbU = [], bbL = [];
-  closes.forEach((_, i) => { if (i < 19) { bbU.push(null); bbL.push(null); return; } const w20 = closes.slice(i - 19, i + 1); const m = w20.reduce((s, v) => s + v, 0) / 20; const sd = Math.sqrt(w20.reduce((s, v) => s + (v - m) ** 2, 0) / 20); bbU.push(m + 2 * sd); bbL.push(m - 2 * sd); });
-  const idx = all.map((b, i) => ({ b, i, p: etParts(b.t) })).filter((q) => q.p.d === day && q.p.m >= 240 && q.p.m < 1200);
+  // V2.25.0: drawn by the TradingView carbon-copy renderer (tv-chart.mjs). All bars go in so EMA 8 / BB 20,2 warm up on the
+  // days before; the view isolates the flag day (4:00 AM to 8:00 PM ET, extended hours shaded). Static: no pan or zoom here.
+  const idx = []; all.forEach((b, i) => { const p = etParts(b.t); if (p.d === day && p.m >= 240 && p.m < 1200) idx.push(i); });
   if (!idx.length) return '';
-  let pv = 0, vv = 0;
-  const vwap = idx.map((q) => { const tp = (q.b.h + q.b.l + q.b.c) / 3; pv += tp * q.b.v; vv += q.b.v; return pv / vv; });
-  const padR = 112, padT = 22; const pw = w - padR; const ph = h - padT - 22; const slots = 480 + 12; /* N6: 12 bars of right margin */ const sx = (m) => ((m - 240) / 2 / slots) * pw;
-  const hi = Math.max(...idx.map((q) => q.b.h)), lo = Math.min(...idx.map((q) => q.b.l));
-  const vis = [...idx.map((q) => q.b.h), ...idx.map((q) => q.b.l), ...idx.map((q) => bbU[q.i]).filter(Boolean), ...idx.map((q) => bbL[q.i]).filter(Boolean), ...levels.map((l) => l.v)];
-  let ymx = Math.max(...vis), ymn = Math.min(...vis); const pad = (ymx - ymn) * 0.06 || ymx * 0.02; ymx += pad; ymn -= pad;
-  const sy = (v) => padT + ((ymx - v) / (ymx - ymn)) * ph;
-  const vmax = Math.max(...idx.map((q) => q.b.v), 1); const vy0 = h + vh - 4;
-  const cw = Math.max(1, (pw / slots) * 0.68); const lastV = vwap.at(-1);
-  const rng = ymx - ymn; const raw = rng / 6; const mag = 10 ** Math.floor(Math.log10(raw)); const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((s) => s >= raw);
-  const lv = []; for (let v = Math.ceil(ymn / step) * step; v <= ymx; v += step) lv.push(v);
-  const dpp = step < 0.1 ? 3 : 2;
-  let s = `<svg class="tv" viewBox="0 0 ${w} ${h + vh}" width="100%" preserveAspectRatio="xMinYMin meet" style="max-width:${w}px" role="img" aria-label="${esc(title)}">`;
-  s += `<rect x="0" y="0" width="${w}" height="${h + vh}" fill="#000"/>`;
-  s += `<rect x="0" y="${padT}" width="${sx(570)}" height="${h + vh - padT}" fill="#141414"/><rect x="${sx(960)}" y="${padT}" width="${pw - sx(960)}" height="${h + vh - padT}" fill="#141414"/>`;
-  for (const v of lv) { const y = sy(v); s += `<line x1="0" x2="${pw}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1c1c1c"/><text x="${pw + 6}" y="${(y + 4).toFixed(1)}" class="tv-ax">$${v.toFixed(dpp)} · ${sgn(v / lastV - 1)}${Math.abs((v / lastV - 1) * 100).toFixed(1)}%</text>`; }
-  for (const [m, lab] of [[240, hm12(2, 0, { compact: true })], [360, hm12(4, 0, { compact: true })], [480, hm12(6, 0, { compact: true })], [570, hm12(7, 30, { compact: true })], [660, hm12(9, 0, { compact: true })], [750, hm12(10, 30, { compact: true })], [840, hm12(12, 0, { compact: true })], [960, hm12(14, 0, { compact: true })], [1080, hm12(16, 0, { compact: true })]]) { const x = sx(m); s += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${padT}" y2="${h + vh - 4}" stroke="#1c1c1c"/><text x="${(x + 3).toFixed(1)}" y="${h + vh - 8}" class="tv-t">${lab}</text>`; }
-  const line = (arr, color, wdt) => { const p = idx.map((q, k) => { const v = arr(q, k); return v == null ? null : `${(sx(q.p.m) + cw / 2).toFixed(1)},${sy(v).toFixed(1)}`; }).filter(Boolean); return `<polyline fill="none" stroke="${color}" stroke-width="${wdt}" points="${p.join(' ')}"/>`; };
-  s += line((q) => bbU[q.i], '#a23bc4', 1.2) + line((q) => bbL[q.i], '#a23bc4', 1.2);
-  for (const q of idx) {
-    const b = q.b; const x = sx(q.p.m); const up = b.c >= b.o; const col = up ? '#26c16a' : '#f23645'; const yo = sy(b.o), yc = sy(b.c);
-    s += `<line x1="${(x + cw / 2).toFixed(1)}" x2="${(x + cw / 2).toFixed(1)}" y1="${sy(b.h).toFixed(1)}" y2="${sy(b.l).toFixed(1)}" stroke="${col}" stroke-width="1"/>`;
-    s += up ? `<rect x="${x.toFixed(1)}" y="${Math.min(yo, yc).toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(0.8, Math.abs(yc - yo)).toFixed(1)}" fill="#000" stroke="${col}" stroke-width="0.9"/>` : `<rect x="${x.toFixed(1)}" y="${Math.min(yo, yc).toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(0.8, Math.abs(yc - yo)).toFixed(1)}" fill="${col}"/>`;
-    const vhgt = (b.v / vmax) * (vh - 14); s += `<rect x="${x.toFixed(1)}" y="${(vy0 - vhgt).toFixed(1)}" width="${cw.toFixed(1)}" height="${vhgt.toFixed(1)}" fill="${up ? 'rgba(38,193,106,.55)' : 'rgba(242,54,69,.55)'}"/>`;
-  }
-  s += line((q) => ema[q.i], '#ff9800', 1.5) + line((q, k) => vwap[k], '#2f55d4', 1.8);
-  s += `<line x1="0" x2="${pw}" y1="${h}" y2="${h}" stroke="#2a2a2a"/><text x="4" y="${h + 12}" class="tv-t">Vol</text>`;
-  const tagY = (v, lab) => { const y = sy(v); return `<rect x="${pw + 2}" y="${(y - 8).toFixed(1)}" width="${padR - 4}" height="16" rx="2" fill="#1e2f6b"/><text x="${pw + 6}" y="${(y + 4).toFixed(1)}" class="tv-tag">${lab} $${v.toFixed(dpp)}</text>`; };
-  s += tagY(hi, 'H') + tagY(lo, 'L');
-  for (const L of levels) { const y = sy(L.v); s += `<line x1="0" x2="${pw}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e0e5e7" stroke-width="1" stroke-dasharray="5 4"/><rect x="6" y="${(y - 17).toFixed(1)}" width="${L.w || 250}" height="15" rx="2" fill="#000" stroke="#464b52"/><text x="11" y="${(y - 6).toFixed(1)}" class="tv-tag">${esc(L.label)}</text>`; }
-  s += `<text x="${pw + 6}" y="${h + vh - 8}" class="tv-t">MT</text>`;
-  const last = idx.at(-1).b.c;
-  s += `<text x="6" y="15" class="tv-ti">${esc(title)}</text><text x="${pw - 4}" y="15" text-anchor="end" class="tv-lg"><tspan fill="#ff9800">EMA 8</tspan>  <tspan fill="#c27be0">BB 20,2</tspan>  <tspan fill="#6f8fff">VWAP ${usd(lastV, dpp)}</tspan>  <tspan fill="#e0e5e7">last ${usd(last, dpp)}</tspan></text>`;
-  return `${s}</svg>`;
+  const first = idx[0], end = idx[idx.length - 1] + 1;
+  const lv = levels.map((l) => ({ price: l.v, label: l.label, color: '#e0e5e7', textColor: '#000000', dash: '5 4', inScale: true }));
+  const out = renderTvChart({ bars: all, tf: '2m', width: w, height: h + vh, view: { count: end - first, offset: all.length - end }, levels: lv, ticker: title.split(' ')[0] || '', pct: null });
+  return out.svg.replace(` width="${w}" height="${h + vh}"`, ` width="100%" style="max-width:${w}px;display:block"`).replace('aria-label="', `aria-label="${esc(title)} `);
 }
 
 // ---------- scatter: percentile at the last close before the flag vs sessions to resolve ----------

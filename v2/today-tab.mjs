@@ -5,7 +5,7 @@
 // and the chart-bars endpoint through window.radarFetchBars. No new backend, no new data file, no secret.
 // Blocks: market line, 1 Watching, 2 Scheduled, 3 My numbers, 4 Ticker box + 2m chart, 5 Why it's moving.
 // Pure helpers are exported and covered by the lab test (tests/today-tab.test.mjs); the DOM part runs only in a browser.
-import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.24.1';
+import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.25.0';
 import { marketSessionClock, isTradingSession, sessionCloseMinute } from './market-calendar.mjs';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';

@@ -1,4 +1,4 @@
-// NOW tab "Linked Desk" (RC2 step C2, V2.21.0-rc2). Self-wiring ES module: <script type="module" src="./now-desk.mjs?v=V2.24.1">.
+// NOW tab "Linked Desk" (RC2 step C2, V2.21.0-rc2). Self-wiring ES module: <script type="module" src="./now-desk.mjs?v=V2.25.0">.
 // Long-side rail | his chart | short-side rail, a stat block and linked panels under it, then a first-class Small cap
 // section and a Mid / large section (table | chart wall | heat map). One click on any name retargets every panel.
 // Data: ./data/now-stretch.json (through now-stretch.mjs, unchanged feed) + ./data/rc2-now-desk.json (float, share volume,
@@ -6,10 +6,10 @@
 // Raw primitives only: no scores, no grades. The live chart, live detail tiles, news and Ask Edgar stay app.js (Supabase).
 // Pure helpers are exported for node tests (tests/rc2-now.test.mjs).
 
-import { floatVerdict } from './float-rule.mjs?v=V2.24.1';
-import * as NS from './now-stretch.mjs?v=V2.24.1';
-import { mtMinuteToMs, tvcAttr } from './chart-core.mjs?v=V2.24.1';
-import * as SF from './spec-feeds.mjs?v=V2.24.1';
+import { floatVerdict } from './float-rule.mjs?v=V2.25.0';
+import * as NS from './now-stretch.mjs?v=V2.25.0';
+import { mtMinuteToMs, tvcAttr, tvStaticSvg } from './chart-core.mjs?v=V2.25.0';
+import * as SF from './spec-feeds.mjs?v=V2.25.0';
 
 export const NM = 'not measured';
 export const DESK_KEY = 'rc2.nowDesk';
@@ -572,7 +572,10 @@ function drawStaticChart(t) {
   const day = lastPaint?.doc?.session;
   const tvBars = day ? d.m.filter((b) => b[0] >= 120 && b[0] < 1080).map((b) => [mtMinuteToMs(day, b[0]), b[1], b[2], b[3], b[4], b[5]]) : [];
   const attr = tvBars.length ? tvcAttr(tvBars, { tf: '2m', ticker: t, ref: rowOf(t)?.prev ?? null, refName: 'the prior close', note: staticCaption(t, c.n, 480, NS.dayLabel(day)), timeframes: null }) : '';
-  host.innerHTML = `<div class="nd-static">${attr ? c.svg.replace('<svg class="nd-cs"', `<svg${attr} class="nd-cs"`) : c.svg}</div>`;
+  // V2.25.0: the first paint (before the shared chart hydrates it) is the TradingView carbon copy too, at the size the host has.
+  const w = Math.max(320, Math.floor(r.width) || 900), h = Math.max(260, Math.floor(r.height) || 480);
+  const first = tvBars.length ? tvStaticSvg(tvBars, { tf: '2m', ticker: t, width: w, height: h }).replace('<svg class="tvc tv2"', `<svg${attr} class="nd-cs tvc tv2"`) : '';
+  host.innerHTML = `<div class="nd-static">${first || (attr ? c.svg.replace('<svg class="nd-cs"', `<svg${attr} class="nd-cs"`) : c.svg)}</div>`;
   const note = $('chartNote'); if (note) note.textContent = attr ? '' : staticCaption(t, c.n, 480, NS.dayLabel(day));
   staticFor = t;
   return true;
