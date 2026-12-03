@@ -1,7 +1,7 @@
 import { atr5dValue, formatAtr5d, atr5dTitle, ATR5D_TITLE } from './atr5d.mjs?v=V2.11.55-LOCAL';
 import { bandSortValue, numeric } from './list-sort.mjs?v=V2.16.2';
 import { layoutStructureTiles, mapHeightFor, moveTone, suppliedMemberUnion, tileMarkup, vehicleChip } from './theme-board.mjs?v=V2.11.80';
-import { mt12 } from './mr-map.mjs?v=V2.25.0';
+import { mt12 } from './mr-map.mjs?v=V2.25.1';
 
 // THEMES table (SPEC_themes_table.md slice 1, V2.11.80).
 //
@@ -476,7 +476,7 @@ export function defaultChartTicker(row) {
 
 function expandMarkup(row, helpers, sessionDate, chartTf) {
   const safe = helpers.esc(row.name);
-  const tfs = [['2m', '2M'], ['10m', '10M'], ['D', 'D']];
+  const tfs = [['2m', '2M'], ['10m', '10M'], ['1h', '1H'], ['D', 'D']];
   return `<tr class="tt-expand" data-theme-expand="${safe}"><td colspan="${THEME_TABLE_COLUMNS.length}">
       <div class="tt-expand-grid">
         <div class="tt-left">

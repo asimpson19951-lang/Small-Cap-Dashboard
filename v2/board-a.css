@@ -15,6 +15,9 @@
 .tvc-host svg.tvc path.chart-line-sma200 { stroke: #8b1e3f !important; }
 
 .tvc-bar { position: absolute; top: 26px; left: 8px; z-index: 3; display: flex; gap: 4px; align-items: center; }
+/* V2.25.1: in the click-away pop-up the chips ride the OHLC legend row on the right (left of the price scale) so they never sit on candles. */
+#regimeChartHost .tvc-bar { top: 3px; left: auto; right: 96px; }
+@media (max-width: 960px) { #regimeChartHost .tvc-bar { top: 26px; left: 8px; right: auto; } } /* narrow: below the legend, as on the TI chart */
 .tvc-bar .tvc-tf, .tvc-bar .tvc-btn, .tvc-bar .tvc-help {
   min-width: 24px; height: 22px; padding: 0 7px; border: 1px solid #2c3238; border-radius: 4px;
   background: rgba(16, 18, 21, .88); color: #bec7cd; font: 600 12px/20px var(--sans, 'Segoe UI Variable Text', 'Segoe UI', sans-serif);
