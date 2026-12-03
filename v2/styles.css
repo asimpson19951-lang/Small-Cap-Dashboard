@@ -3225,3 +3225,19 @@ td.b { font-weight:600; }
 @media (min-width: 901px) { #nowBriefing > .selected-stock-panel { align-self: start; max-height: 100%; } }
 /* RC Nov 13 2026 (COO ruling f, NEEDS_SHARED_p1 B1): when the Now briefing stacks (phone / narrow), the chart comes first, then the detail tiles */
 @media (max-width: 900px) { #nowBriefing > .persistent-chart { order: -1; } }
+
+/* V2.24.1: Calendar earnings strip in the chart pop-up header (calendar-context.mjs). Labels bright grey, values dull white,
+   up/down muted green/red; two small lines right of the ticker, wrapping under it on a narrow screen. */
+.regime-chart-modal .drawer-head { flex-wrap: wrap; }
+.regime-chart-modal .rcx-id { min-width: 0; }
+.regime-chart-modal .rcx { flex: 1 1 320px; min-width: 0; order: 2; display: flex; flex-direction: column; gap: 5px; font: 400 13px/1.4 var(--sans, system-ui, sans-serif); }
+.regime-chart-modal .rcx[hidden] { display: none; }
+.regime-chart-modal .close-button { order: 3; }
+.regime-chart-modal .rcx-l1 { color: #e6e6e6; font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.regime-chart-modal .rcx-l2 { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.regime-chart-modal .rcx-s { white-space: nowrap; }
+.regime-chart-modal .rcx-s i { font-style: normal; color: #bec7cd; margin-right: 3px; }
+.regime-chart-modal .rcx-s b { font-weight: 500; color: #e6e6e6; }
+.regime-chart-modal .rcx-s b.up { color: #51c083; }
+.regime-chart-modal .rcx-s b.dn { color: #e17272; }
+@media (max-width: 640px) { .regime-chart-modal .rcx { order: 4; flex: 1 1 100%; } .regime-chart-modal .rcx-s { white-space: normal; } .regime-chart-modal .drawer-head { min-height: 0; gap: 10px; } }

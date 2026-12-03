@@ -19,10 +19,10 @@ function signed(v, d, unit) {
 export const fmtPct = (v, d = 2) => signed(v, d, '%');
 export const fmtX = (v, d = 2) => signed(v, d, '×');
 export const fmtPlain = (v, d = 1) => (finite(v) ? `${v.toFixed(d)}%` : 'n/a');
-import { foldHead } from './info-chip.mjs?v=V2.24.0';
-import { hm12, mtStamp12, decode as decodeMrMap } from './mr-map.mjs?v=V2.24.0';
+import { foldHead } from './info-chip.mjs?v=V2.24.1';
+import { hm12, mtStamp12, decode as decodeMrMap } from './mr-map.mjs?v=V2.24.1';
 import { isTradingSession, fmtMT12Date } from './market-calendar.mjs';
-import * as SF from './spec-feeds.mjs?v=V2.24.0';
+import * as SF from './spec-feeds.mjs?v=V2.24.1';
 export const mtStamp = (iso) => { const d = new Date(iso); if (Number.isNaN(d.getTime())) return 'n/a'; return mtStamp12(d.getTime()); };
 const filedMt = (f) => { const m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d) ET$/.exec(f || ''); if (!m) return ''; const mins = (+m[4]) * 60 + (+m[5]) - 120; const wrap = mins < 0 ? mins + 1440 : mins; return `${hm12(Math.floor(wrap / 60), wrap % 60)} MT`; };
 export const timingLabel = (x, session) => (x.timing === 'INTRADAY' ? (session === 'BMO' ? 'BMO (8-K in session)' : session === 'AMC' ? 'AMC' : 'time unknown (8-K in session)') : x.timing);
@@ -172,20 +172,22 @@ const fmtAct = (c) => { const v = oddsActivity(c); if (!finite(v)) return 'n/a';
 const topicName = (label) => String(label || '').split(' · ').map((x, i) => (i === 0 ? x : x.charAt(0) + x.slice(1).toLowerCase())).join(' · ');
 export const CELL_CAP = 8;
 function weekHtml(week, T, more) {
-  const chip = (i, kind) => {
+  const chip = (i, kind, d, key) => {
     const bits = [finite(i.cap) ? `<span>${fmtCap(i.cap)}</span>` : ''];
     if (kind === 'pre') bits.push(`<span>reports ${esc(dShort(i.report))}${i.session ? ` ${esc(i.session)}` : ''}</span>`);
     else if (finite(i.im)) bits.push(`<span title="options-implied move into the report">±${i.im.toFixed(1)}%</span>`);
     if (finite(i.x)) bits.push(`<span class="${cls(i.x)}" title="×ATR from the 8EMA${finite(i.pc) ? ` · ${i.pc.toFixed(0)}% of its own 2-yr history` : ''}">${fmtX(i.x, 1)}</span>`);
-    return `<li class="${isExt(i.pc) ? 'ext' : ''}" data-ticker="${esc(i.t)}" tabindex="0"><b>${esc(i.t)}</b>${bits.filter(Boolean).join('')}</li>`;
+    const ctxDate = kind === 'pre' ? i.report : d.date, ctxSess = kind === 'pre' ? i.session : (key === 'bmo' ? 'BMO' : key === 'amc' ? 'AMC' : '');
+    const ctx = ` data-cw-date="${esc(ctxDate || '')}" data-cw-sess="${esc(ctxSess || '')}" data-cw-pre="${kind === 'pre' ? '1' : ''}" data-cw-cap="${finite(i.cap) ? i.cap : ''}" data-cw-im="${finite(i.im) ? i.im : ''}"`;
+    return `<li class="${isExt(i.pc) ? 'ext' : ''}" data-ticker="${esc(i.t)}"${ctx} tabindex="0"><b>${esc(i.t)}</b>${bits.filter(Boolean).join('')}</li>`;
   };
   const group = (d, key, label, kind) => {
     const list = d[key]; if (!list.length) return '';
     const k = `${d.date}|${key}`; const open = more.has(k); const show = open ? list : list.slice(0, CELL_CAP);
     const btn = list.length > CELL_CAP ? `<button type="button" class="cw-more" data-cw-more="${esc(k)}" aria-expanded="${open}">${open ? `Show first ${CELL_CAP}` : `+${list.length - CELL_CAP} more`}</button>` : '';
-    return `<div class="cw-g${kind === 'pre' ? ' cw-pre' : ''}"><div class="cw-gl">${label} <span>${list.length}</span></div><ul>${show.map((i) => chip(i, kind)).join('')}</ul>${btn}</div>`;
+    return `<div class="cw-g${kind === 'pre' ? ' cw-pre' : ''}"><div class="cw-gl">${label} <span>${list.length}</span></div><ul>${show.map((i) => chip(i, kind, d, key)).join('')}</ul>${btn}</div>`;
   };
-  return `<div class="cw-grid">${week.map((d) => `<section class="cw-day${d.date === T ? ' today' : ''}"><h3>${esc(dShort(d.date))}${d.date === T ? ' <small>today</small>' : ''}<span>${d.total} ${d.total === 1 ? 'report' : 'reports'}</span></h3>${group(d, 'pre', 'Pre-ER day (confirmed)', 'pre')}${group(d, 'bmo', 'Before the open', '')}${group(d, 'amc', 'After the close', '')}${group(d, 'na', 'Time n/a', '')}${d.total || d.pre.length ? '' : '<p class="cw-none">No reports in the feed.</p>'}</section>`).join('')}</div>`;
+  return `<div class="cw-grid">${week.map((d) => `<section class="cw-day${d.date === T ? ' today' : ''}" data-walk-list="cw-${esc(d.date)}"><h3>${esc(dShort(d.date))}${d.date === T ? ' <small>today</small>' : ''}<span>${d.total} ${d.total === 1 ? 'report' : 'reports'}</span></h3>${group(d, 'pre', 'Pre-ER day (confirmed)', 'pre')}${group(d, 'bmo', 'Before the open', '')}${group(d, 'amc', 'After the close', '')}${group(d, 'na', 'Time n/a', '')}${d.total || d.pre.length ? '' : '<p class="cw-none">No reports in the feed.</p>'}</section>`).join('')}</div>`;
 }
 function oddsHtml(groups, snap) {
   if (!groups.length) return '<p class="note">No rates or inflation contract traded in the last 24 hours.</p>';
@@ -357,7 +359,7 @@ export async function mountCalendarMr(host, { dataUrl = './data/calendar-mr.json
       const tile = ev.target.closest('[data-sk-drill]'); if (tile) { const k = tile.dataset.skDrill; drill = drill === k ? null : k; paint(`[data-sk-drill="${k}"]`); return; }
       const tr = ev.target.closest('[data-cm-ticker]'); if (!tr) return; const t = tr.dataset.cmTicker; const inDrill = !!tr.closest('.drillp'); openTicker = openTicker === t ? null : t; paint(`${inDrill ? '.drillp ' : ''}[data-cm-ticker="${t}"]`);
     };
-    host.onkeydown = (ev) => { if (ev.key !== 'Enter' && ev.key !== ' ') return; const tr = ev.target.closest?.('[data-cm-ticker], [data-sk-drill], .cw-g li[data-ticker]'); if (tr && tr === ev.target) { ev.preventDefault(); tr.click(); } };
+    host.onkeydown = (ev) => { if (ev.key !== 'Enter' && ev.key !== ' ') return; const tr = ev.target.closest?.('[data-cm-ticker], [data-sk-drill], .cw-g li[data-ticker]'); if (ev.key === ' ' && tr?.matches?.('.cw-g li[data-ticker]')) return; /* V2.24.1: Space on a name walks the column (app.js), Enter opens */ if (tr && tr === ev.target) { ev.preventDefault(); tr.click(); } };
   } catch (error) {
     host.innerHTML = `<section class="breadth-panel"><div class="loading-card">Pre-earnings block unavailable: ${esc(error?.message || String(error))}</div></section>`;
   }
