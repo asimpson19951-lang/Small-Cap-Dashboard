@@ -32,7 +32,7 @@ export const ROTATION_COLUMNS = Object.freeze([
   { key: 'strip', label: '20 sessions', title: 'Each block is one session: bright = in the table, gold = WARM (easier re-entry), grey = off the table. Hover for the date' },
 ]);
 
-import { hm12, mtStamp12 } from './mr-map.mjs?v=V2.25.0';
+import { hm12, mtStamp12 } from './mr-map.mjs?v=V2.25.1';
 const finite = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : (typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : null));
 
 export function signedPct(v, digits = 1) {
@@ -231,7 +231,7 @@ function membersMarkup(row, helpers) {
 function expandMarkup(row, helpers, chartTf) {
   const { esc } = helpers;
   const safe = esc(row.name);
-  const tfs = [['2m', '2m'], ['10m', '10m'], ['D', 'D']];
+  const tfs = [['2m', '2m'], ['10m', '10m'], ['1h', '1h'], ['D', 'D']];
   return `<tr class="tt-expand" data-theme-expand="${safe}"><td colspan="${ROTATION_COLUMNS.length}">
     <div class="tt-expand-grid rot-expand-grid">
       <div class="tt-left">

@@ -1,26 +1,26 @@
 import { TI_DEFAULT_SORT, tiTimestamp } from './ti-sort.mjs?v=V2.16.2';
-import { attachChart, CHART_TIMEFRAMES, normalizeBars } from './chart-core.mjs?v=V2.25.0';
-import { contextHtml, dataFromRow } from './calendar-context.mjs?v=V2.25.0';
-import { WALK_ROW_SELECTOR, walkList } from './list-walk.mjs?v=V2.25.0';
+import { attachChart, CHART_TIMEFRAMES, normalizeBars } from './chart-core.mjs?v=V2.25.1';
+import { contextHtml, dataFromRow } from './calendar-context.mjs?v=V2.25.1';
+import { WALK_ROW_SELECTOR, walkList } from './list-walk.mjs?v=V2.25.1';
 import { dailyMetricDCount, dailyMetricSessionPresentation, marketCollectionPresentation, metricGenerationFreshness, themeContextPresentation } from './evidence-freshness.mjs?v=V2.11.84';
 import { marketSessionClock, previousTradingSession, sessionCloseMinute, tradingSessionGap } from './market-calendar.mjs';
-import { hm12, statusChip } from './mr-map.mjs?v=V2.25.0';
-import { floatVerdict, FLOAT_RULE_NOTE } from './float-rule.mjs?v=V2.25.0';
+import { hm12, statusChip } from './mr-map.mjs?v=V2.25.1';
+import { floatVerdict, FLOAT_RULE_NOTE } from './float-rule.mjs?v=V2.25.1';
 import { bandSortValue, defaultChangeOrder, numeric, wireStockList } from './list-sort.mjs?v=V2.16.2';
 import { formatAtr5d, atr5dTitle } from './atr5d.mjs?v=V2.11.55-LOCAL';
 import { activeRegistryTickers, attentionCoverage, reconcileAttentionCoverage, selectAttentionLane } from './theme-attention-coverage.mjs?v=V2.11.51';
 
-import { defaultChartTicker, etTime, nextThemeSort } from './theme-table.mjs?v=V2.25.0';
-import { buildSectorModel, nextSort as nextSectorSort, renderSectorBoard } from './sector-board.mjs?v=V2.25.0';
-import { enrichRows as enrichSectorRows, renderSectorsInsight, renderSectorsFootnote, barsFreshness, rs1mSnap } from './sectors-tab.mjs?v=V2.25.0';
-import { renderRegimeTab } from './regime-tab.mjs?v=V2.25.0';
+import { defaultChartTicker, etTime, nextThemeSort } from './theme-table.mjs?v=V2.25.1';
+import { buildSectorModel, nextSort as nextSectorSort, renderSectorBoard } from './sector-board.mjs?v=V2.25.1';
+import { enrichRows as enrichSectorRows, renderSectorsInsight, renderSectorsFootnote, barsFreshness, rs1mSnap } from './sectors-tab.mjs?v=V2.25.1';
+import { renderRegimeTab } from './regime-tab.mjs?v=V2.25.1';
 import { IN_PLAY_RULES, normalizeTicker, oneDayAtrMove, scDollarVolume, splitInPlay } from './in-play.mjs?v=V2.11.79';
 import { filterHistory, historyRows, offPeakPct, openRunFor, openRunsByKey, openTickersForBook, pendingTrackCalls, sessionsSinceFlag, sortHistory } from './tracked-runs.mjs?v=V2.11.79';
 import { buildThemeCatalystCompactCoverage, buildThemeCatalystMemberCoverage, buildThemeCatalystSessionChronology, buildThemeCatalystSessions, buildThemeCatalystTape } from './theme-catalyst-tape.mjs?v=V2.11.51';
 import { buildThemeStageReceipt } from './theme-stage-receipt.mjs?v=V2.11.51';
 import { getErData, overlayEarnings, setErData } from './er-overrides.mjs?v=V2.18.0';
 
-import { buildMarketHeatmapModel, mergeMarketHeatmapRows, renderMarketHeatmap } from './market-heatmap.mjs?v=V2.25.0';
+import { buildMarketHeatmapModel, mergeMarketHeatmapRows, renderMarketHeatmap } from './market-heatmap.mjs?v=V2.25.1';
 import { applyThemeQualityEvidence, enrichThemeQualityRows } from './theme-quality-inputs.mjs?v=V2.11.84';
 import { developingWatchInputUnknown, developingWatchReceipt, developingWatchRows, developingWatchStatus, developingWatchTrigger } from './developing-watch.mjs?v=V2.19.0';
 import { dashboardHealthKind, marketHeatmapStaleMessage, sectionWarningKind } from './dashboard-health.mjs?v=V2.11.69';
@@ -435,7 +435,7 @@ const state = {
   sectorFilter: 'ALL',
   themeTableRows: [],
   themeRowChartTicker: null,
-  themeRowTf: ['2m', '10m', 'D'].includes(initialChartTimeframe) ? initialChartTimeframe : 'D',
+  themeRowTf: ['2m', '10m', '1h', 'D'].includes(initialChartTimeframe) ? initialChartTimeframe : 'D',
   themeRowChartRequest: 0,
   themeMetricRequest: 0,
   themeCatalystRequest: 0,
@@ -3825,7 +3825,7 @@ function updateThemeRowChartChrome(name, ticker, tf) {
   const title = themeRowElement('[data-theme-row-chart-title]', 'themeRowChartTitle', name);
   if (title) title.textContent = ticker || '—';
   const note = themeRowElement('[data-theme-row-chart-note]', 'themeRowChartNote', name);
-  if (note) note.textContent = tf === '2m' ? 'Delayed 2-minute evidence — execution stays on DAS.' : tf === '10m' ? '10-minute context.' : 'Daily context.';
+  if (note) note.textContent = tf === '2m' ? 'Delayed 2-minute evidence — execution stays on DAS.' : tf === '10m' ? '10-minute context.' : tf === '1h' ? 'Hourly context.' : 'Daily context.';
   const expand = themeRowElement('[data-theme-expand]', 'themeExpand', name);
   expand?.querySelectorAll('[data-theme-row-tf]').forEach(button => button.classList.toggle('active', button.dataset.themeRowTf === tf));
   expand?.querySelectorAll('[data-ticker]').forEach(button => button.classList.toggle('chart-selected', button.dataset.ticker === ticker));
@@ -5695,6 +5695,7 @@ async function openRegimeChart(ticker, { history = true, returnFocus = null, ctx
   if (!row) return;
   if (ctxRow !== undefined) state.regimeChartCtx = dataFromRow(ctxRow);
   else if (els.regimeChartModal.hidden || String(ticker).toUpperCase() !== String(state.regimeChartTicker || '').toUpperCase()) state.regimeChartCtx = null;
+  if (ctxRow !== undefined) state.regimeChartRow = ctxRow; else if (!state.regimeChartCtx) state.regimeChartRow = null; // V2.25.1: the row the pop-up opened from, for focus restore after a chip click
   const active = document.activeElement;
   const activeTickerControl = active?.closest?.(REGIME_TICKER_SCOPE);
   if (returnFocus?.dataset?.ticker) state.regimeChartReturnTicker = returnFocus.dataset.ticker;
@@ -5741,7 +5742,14 @@ function setChartTimeframe(tf) {
   } catch { /* The in-session choice still works when storage is unavailable. */ }
   updateChartTabs();
   updateThemeChartSelection();
+  // V2.25.1: module tabs (today-tab.mjs) repaint their chart from this; read the choice with window.radarChartTf().
+  document.dispatchEvent(new CustomEvent('radar:charttf', { detail: { tf } }));
   return true;
+}
+if (typeof window !== 'undefined') {
+  window.radarChartTf = () => state.chartTf;
+  // A module switch changes the shared choice only when it differs. The NOW and TI charts redraw on their next view (switchView / openTi).
+  window.radarSetChartTf = (tf) => (tf === state.chartTf ? false : setChartTimeframe(tf));
 }
 
 function updateChartTabs() {
@@ -5848,7 +5856,39 @@ function renderCandles(rawBars, tf, host = els.chartHost, ticker = state.selecte
   const lastTimestamp = finite(last?.t ?? last?.time ?? last?.timestamp ?? last?.datetime);
   const missingVolume = valid.filter(bar => chartBarVolume(bar) == null).length;
   const note = [chartAgeReceipt(lastTimestamp, tf), missingVolume ? `${missingVolume} ${missingVolume === 1 ? 'bar has' : 'bars have'} no volume (left blank)` : '', tf === '2m' ? 'Delayed 2-minute evidence — execution stays on DAS.' : ''].filter(Boolean).join(' · ');
-  attachChart(host, valid, { tf, ticker, key: ticker, fills: dasFillMarkers(ticker), note });
+  const opts = { tf, ticker, key: ticker, fills: dasFillMarkers(ticker), note };
+  // V2.25.1: the click-away pop-up (Calendar / Regime names) had no timeframe switch; it gets the in-chart chips the TI chart uses,
+  // wired to the board's one shared choice. The NOW chart and theme charts keep their own external chips.
+  if (host === els.regimeChartHost && ticker) {
+    opts.timeframes = CHART_TIMEFRAMES;
+    opts.onTimeframe = nextTf => {
+      setChartTimeframe(nextTf);
+      const req = state.chartRequest;
+      // V2.25.1 red-team fix 1: a late response for a name the pop-up has moved off (or a closed pop-up) is dropped (null = no redraw).
+      const isLive = () => req === state.chartRequest && !els.regimeChartModal.hidden && state.regimeChartTicker === ticker;
+      // Fix 2 (+ round 3): the chip click took focus and the redraw destroys it; after the redraw put it back where Space-walking
+      // expects it. A board refresh replaces the Calendar rows, so a detached row is re-found by ticker; the X is focused only for
+      // opens that did not come from a Calendar row (as openRegimeChart does).
+      const handBackFocus = () => setTimeout(() => {
+        if (!isLive()) return;
+        let r = state.regimeChartRow;
+        if (r && !r.isConnected) r = document.querySelector(`#view-calendar [data-ticker="${CSS.escape(ticker)}"]`);
+        if (r?.isConnected && r.closest?.('#view-calendar')) { state.regimeChartRow = r; if (r.tabIndex < 0 && !r.hasAttribute('tabindex')) r.setAttribute('tabindex', '-1'); r.focus({ preventScroll: true }); }
+        else if (!state.regimeChartRow) els.detailClose.focus({ preventScroll: true });
+      }, 0);
+      // V2.25.1 red-team fix 1: a late response (or error) for a name the pop-up has moved off, or a closed pop-up, is dropped (null = no redraw).
+      return fetchChart(ticker, nextTf).then(bars => {
+        if (!isLive()) return null;
+        handBackFocus();
+        return bars;
+      }, error => {
+        if (!isLive()) return null;
+        handBackFocus();
+        throw error;
+      });
+    };
+  }
+  attachChart(host, valid, opts);
 }
 
 function updateThemeChartSelection() {
@@ -6296,7 +6336,7 @@ let mrMapLoad = null;
 function ensureMrMap() {
   if (mrMapLoad) return mrMapLoad;
   const host = document.getElementById('mrMapRoot');
-  mrMapLoad = import('./mr-map.mjs?v=V2.25.0')
+  mrMapLoad = import('./mr-map.mjs?v=V2.25.1')
     .then(mod => mod.mountMrMap(host, { exclude: ['SNDK', 'SENEA'], dataUrl: './data/mrmap.json', openTicker: openTickerFromMrMap, sub: state.marketSub === 'heat' ? 'mr' : state.marketSub }))
     .then(controller => { window.__mrMap = controller; return controller; })
     .catch(error => {
@@ -6313,7 +6353,7 @@ let calendarMrMod = null;
 function ensureCalendarMr() {
   const host = document.getElementById('calendarMrHost');
   if (!host) return null;
-  calendarMrMod = calendarMrMod || import('./calendar-mr.mjs?v=V2.25.0');
+  calendarMrMod = calendarMrMod || import('./calendar-mr.mjs?v=V2.25.1');
   if (!getErData()) fetch('./data/calendar-mr.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(d => { if (d) { setErData(d); renderSurface('CALENDAR', renderCalendarSurface); } }).catch(() => {});
   return calendarMrMod.then(mod => mod.mountCalendarMr(host, { dataUrl: './data/calendar-mr.json', openChart: openTickerFromMrMap, canChart: (t) => !!detailRowFor(t), legacy: () => calendarLegacy }))
     .catch(error => { calendarMrMod = null; host.innerHTML = `<div class="loading-card">Pre-earnings block could not load: ${esc(error?.message || String(error))}</div>`; });
@@ -6323,7 +6363,7 @@ let internalsTabLoad = null;
 function ensureInternalsTab() {
   if (internalsTabLoad) return internalsTabLoad;
   const host = document.getElementById('internalsTab');
-  internalsTabLoad = import('./internals-tab.mjs?v=V2.25.0')
+  internalsTabLoad = import('./internals-tab.mjs?v=V2.25.1')
     .then(mod => mod.mountInternals(host))
     .catch(error => {
       internalsTabLoad = null;
@@ -6337,7 +6377,7 @@ let spreadsTabLoad = null;
 function ensureSpreadsTab() {
   if (spreadsTabLoad) return spreadsTabLoad;
   const host = document.getElementById('spreadsTab');
-  spreadsTabLoad = import('./spreads-tab.mjs?v=V2.25.0')
+  spreadsTabLoad = import('./spreads-tab.mjs?v=V2.25.1')
     .then(mod => mod.mountSpreads(host, { dataUrl: './data/spreads.json' }))
     .catch(error => {
       spreadsTabLoad = null;
@@ -6353,7 +6393,7 @@ let historyTabController = null;
 function ensureHistoryTab() {
   if (historyTabLoad) return historyTabLoad;
   const host = document.getElementById('historyTab');
-  historyTabLoad = import('./history-tab.mjs?v=V2.25.0')
+  historyTabLoad = import('./history-tab.mjs?v=V2.25.1')
     .then(mod => {
       historyTabController = mod.mountHistory(host, { rc2: true, liveCount: () => (Array.isArray(state.trackedRuns) ? state.trackedRuns.length : null) });
       return historyTabController?.ready;

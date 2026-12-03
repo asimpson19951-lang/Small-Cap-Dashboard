@@ -3,9 +3,9 @@
 // Phase 1 reads ONLY what the board already has: the published feeds under ./data (mrmap, earnings-consensus,
 // econ-calendar, spreads), the board's own live lanes (app.js window.radarToday(): live price rows, news, DAS bridge)
 // and the chart-bars endpoint through window.radarFetchBars. No new backend, no new data file, no secret.
-// Blocks: market line, 1 Watching, 2 Scheduled, 3 My numbers, 4 Ticker box + 2m chart, 5 Why it's moving.
+// Blocks: market line, 1 Watching, 2 Scheduled, 3 My numbers, 4 Ticker box + chart (2M / 10M / 1H / D, the board's shared choice), 5 Why it's moving.
 // Pure helpers are exported and covered by the lab test (tests/today-tab.test.mjs); the DOM part runs only in a browser.
-import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.25.0';
+import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.25.1';
 import { marketSessionClock, isTradingSession, sessionCloseMinute } from './market-calendar.mjs';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
@@ -271,6 +271,7 @@ const CSS = `
 #view-today .td-bh .n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:var(--raised-2);font:600 12px/1 var(--font);margin-right:2px}
 #view-today .td-bh .sub{color:var(--text-2);font-size:13px}
 #view-today .td-bh .right{margin-left:auto}
+#view-today .td-bh .td-tf{margin-left:auto;align-self:center}
 #view-today .td-tw{min-height:0;overflow:auto}
 #view-today .td-blk.cap .td-tw{max-height:var(--td-cap,none)}
 #view-today .sk .t th,#view-today .sk .t td{padding:4px 8px}
@@ -331,7 +332,7 @@ if (hasDom) {
   const S = {
     loaded: false, cap: 'ALL', sel: null, mr: null, cons: null, econ: null, spreads: null, errors: [],
     market: {}, marketAt: 0, loadingMarket: false, live: new Map(), news: [], das: undefined, at: 0, overlay: false,
-    watch: { above: [], below: [], pool: 0 }, chartFor: null, chartAt: 0, mounted: false, dayBars: { day: null, map: new Map(), at: new Map(), pending: new Set() }, feedsP: null,
+    watch: { above: [], below: [], pool: 0 }, chartFor: null, chartAt: 0, chartTfDrawn: null, mounted: false, dayBars: { day: null, map: new Map(), at: new Map(), pending: new Set() }, feedsP: null,
   };
   try { const c = window.localStorage.getItem(CAP_STORE); if (CAPS.some(([k]) => k === c)) S.cap = c; } catch { /* in-session choice still works */ }
 
@@ -562,17 +563,24 @@ if (hasDom) {
   async function paintChart(force) {
     const host = $('tdChart'); if (!host || !S.sel) return;
     const panel = $('view-today'); if (!panelShown(panel)) return;
-    if (!force && S.chartFor === S.sel && Date.now() - S.chartAt < 90000) { redraw(host); return; }
+    const tf = chartTf();
+    paintTf();
+    if (!force && S.chartFor === S.sel && S.chartTfDrawn === tf && Date.now() - S.chartAt < 90000) { redraw(host); return; }
     if (typeof window.radarFetchBars !== 'function') { host.innerHTML = '<div class="empty-state">Chart source not ready.</div>'; return; }
     const t = S.sel;
-    if (S.chartFor !== t) host.innerHTML = '<div class="loading-card">Loading chart…</div>';
+    if (S.chartFor !== t || S.chartTfDrawn !== tf) host.innerHTML = '<div class="loading-card">Loading chart…</div>';
     try {
-      const bars = normalizeBars(await window.radarFetchBars(t, '2m'));
-      if (t !== S.sel) return;
-      S.chartFor = t; S.chartAt = Date.now();
-      attachChart(host, bars, { tf: '2m', ticker: t, key: t, fills: [], note: '' });
-    } catch (e) { if (t === S.sel) host.innerHTML = `<div class="chart-error">${esc(e?.message || 'Chart unavailable.')}</div>`; }
+      const bars = normalizeBars(await window.radarFetchBars(t, tf));
+      if (t !== S.sel || tf !== chartTf()) return; // a newer pick (ticker or timeframe) owns the chart now
+      S.chartFor = t; S.chartAt = Date.now(); S.chartTfDrawn = tf;
+      attachChart(host, bars, { tf, ticker: t, key: t, fills: [], note: '' });
+    } catch (e) { if (t === S.sel && tf === chartTf()) host.innerHTML = `<div class="chart-error">${esc(e?.message || 'Chart unavailable.')}</div>`; }
   }
+  // V2.25.1: the chart timeframe is the board's one shared choice (app.js state.chartTf, localStorage radar.v2.chartTimeframe).
+  // The market line above keeps reading 2m prices regardless of this switch.
+  const TFS = ['2m', '10m', '1h', 'D'];
+  function chartTf() { const v = typeof window.radarChartTf === 'function' ? window.radarChartTf() : '2m'; return TFS.includes(v) ? v : '2m'; }
+  function paintTf() { const tf = chartTf(); document.querySelectorAll('#view-today [data-td-tf]').forEach((b) => { const on = b.dataset.tdTf === tf; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
   function select(t, { chart = true } = {}) {
     t = String(t || '').trim().toUpperCase();
     if (!/^[A-Z][A-Z0-9.\-]{0,9}$/.test(t)) return;
@@ -623,13 +631,13 @@ if (hasDom) {
   function build(root) {
     if (!document.getElementById('todayTabCss')) { const s = document.createElement('style'); s.id = 'todayTabCss'; s.textContent = CSS; document.head.appendChild(s); }
     root.innerHTML = `<div class="sk td-page">
-      <div class="td-head"><h1>Today</h1><span class="td-read" id="tdRead"></span><span class="td-meta" id="tdMeta"></span></div>
+      <div class="td-head"><h1>Watchlist</h1><span class="td-read" id="tdRead"></span><span class="td-meta" id="tdMeta"></span></div>
       <section class="td-mkt" id="tdMkt" aria-label="Market state"></section>
       <div class="td-grid" id="tdGrid">
         <div class="td-col">
           <section class="td-blk cap" id="tdB1"><div class="td-bh"><h2><span class="n">1</span>Watching</h2><span class="sub" id="tdB1sub"></span><span class="right seg" id="tdCap"></span></div>
             <div class="td-tw" data-pane-scroll-off><table class="t" id="tdWt"></table></div><p class="td-note" id="tdB1note"></p></section>
-          <section class="td-blk grow" id="tdB4"><div class="td-bh"><h2><span class="n">4</span>Ticker</h2><span class="td-tin"><input id="tdTick" maxlength="10" value="" aria-label="Ticker" placeholder="Symbol" autocomplete="off" spellcheck="false"></span></div>
+          <section class="td-blk grow" id="tdB4"><div class="td-bh"><h2><span class="n">4</span>Ticker</h2><span class="td-tin"><input id="tdTick" maxlength="10" value="" aria-label="Ticker" placeholder="Symbol" autocomplete="off" spellcheck="false"></span><div class="chart-tabs td-tf" id="tdTf" role="group" aria-label="Chart timeframe"><button type="button" data-td-tf="2m" title="Delayed rail is not execution">2M</button><button type="button" data-td-tf="10m">10M</button><button type="button" data-td-tf="1h">1H</button><button type="button" data-td-tf="D">D</button></div></div>
             <div class="td-tbox"><div class="td-card" id="tdCard"></div><div class="td-chart" id="tdChart" data-interactive-chart></div></div></section>
         </div>
         <div class="td-col">
@@ -639,7 +647,7 @@ if (hasDom) {
         </div>
       </div></div>`;
     $('tdCap').addEventListener('click', (e) => { const k = e.target.dataset?.cap; if (!k) return; S.cap = k; try { window.localStorage.setItem(CAP_STORE, k); } catch { /* optional */ } computeWatch(); paintWatch(); paintHead(); paintNews(); paintSched(); layout(); if (S.overlay) ensureDayBars(watchedTickers()); });
-    root.addEventListener('click', (e) => { if (e.target.closest('a')) return; const tr = e.target.closest('[data-t]'); if (tr) select(tr.dataset.t); });
+    root.addEventListener('click', (e) => { const tb = e.target.closest('[data-td-tf]'); if (tb) { if (typeof window.radarSetChartTf === 'function') window.radarSetChartTf(tb.dataset.tdTf); return; } if (e.target.closest('a')) return; const tr = e.target.closest('[data-t]'); if (tr) select(tr.dataset.t); });
     root.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches?.('[data-t]')) select(e.target.dataset.t); });
     $('tdTick').addEventListener('keydown', (e) => { if (e.key === 'Enter') select(e.target.value); e.stopPropagation(); });
     $('tdTick').addEventListener('keyup', (e) => e.stopPropagation());
@@ -649,6 +657,7 @@ if (hasDom) {
     const root = $('todayRoot'); if (!root || S.mounted) return;
     S.mounted = true; build(root); paintAll();
     document.addEventListener('radar:cycle', () => refresh());
+    document.addEventListener('radar:charttf', () => { paintTf(); if (panelShown($('view-today'))) paintChart(true); }); // any switch on the board repaints this chart
     document.addEventListener('radar:view', (e) => { if (e.detail?.view === 'today') { refresh({ force: true }); layout(); } });
     let rt = null; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
     // First load waits until every module script has run (DOMContentLoaded, or load as a backstop): phone.mjs runs after this
