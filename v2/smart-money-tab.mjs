@@ -7,8 +7,8 @@
 // The classic tab (full sortable tables + fund view) stays mounted under #smRoot and is reachable through the FULL TABLES chip.
 // Pure render functions are exported so node tests can check the display laws.
 import { tradingSessionGap, previousTradingSession } from './market-calendar.mjs';
-import { candleSpark, hm12 } from './mr-map.mjs?v=V2.25.2';
-import { tvcAttr } from './chart-core.mjs?v=V2.25.2';
+import { candleSpark, hm12 } from './mr-map.mjs?v=V2.25.3';
+import { tvcAttr } from './chart-core.mjs?v=V2.25.3';
 
 // ---------- the three NEEDS-YOU calls, one constant each (designer's picks) ----------
 /** 1. Card chart. 'daily' = daily bars in the TradingView skin with a buy-window band (pick A). Other values are not built yet and fall back to 'daily'. */
@@ -831,14 +831,14 @@ export function mount() {
       .catch((e) => { loading = null; if (!M) set('sm2Fresh', `<div class="sm-error">Smart-money data did not load (${esc(e && e.message ? e.message : e)}). Reopen the tab to retry.</div>`); });
     return loading;
   }
-  root.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('#sm2Quick tr[data-t]')) { e.preventDefault(); e.target.click(); } });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches?.('#sm2Quick tr[data-t]')) { e.preventDefault(); e.target.click(); } });
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-open-stale]')) { S.openStale = !S.openStale; render(); return; }
     const b = e.target.closest('button,[data-t]');
     if (!b || !root.contains(b)) return;
     for (const k of ['cap', 'win', 'ext', 'sort']) if (b.dataset[k] != null) { S[k] = k === 'win' ? +b.dataset[k] : b.dataset[k]; press(k, b.dataset[k]); render(); return; }
     if (b.hasAttribute('data-classic')) { S.classic = !S.classic; applyClassic(); render(); return; }
-    if (b.dataset.t) { const fromQuick = !!b.closest('#sm2Quick'); S.sel = b.dataset.t; drawSel(); ensureFallback(); const sp = BOX('sm2Sel'); if (sp && fromQuick && window.innerWidth <= 700) sp.scrollIntoView({ behavior: 'smooth', block: 'start' }); else if (!fromQuick && sp && window.scrollY > 600) window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (b.dataset.t) { const fromQuick = !!b.closest('#sm2Quick'); S.sel = b.dataset.t; drawSel(); ensureFallback(); const sp = BOX('sm2Sel'); if (sp && fromQuick && window.innerWidth <= 700) sp.scrollIntoView({ behavior: 'smooth', block: 'start' }); else if (!fromQuick && sp && window.scrollY > 600 && !window.radarWalking?.()) window.scrollTo({ top: 0, behavior: 'smooth' }); }
   });
   const seen = () => { if (!panel.hidden && (!M || Date.now() - loadedAt > DATA_STALE_MS)) load(); };
   new MutationObserver(seen).observe(panel, { attributes: true, attributeFilter: ['hidden'] });

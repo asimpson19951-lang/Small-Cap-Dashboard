@@ -1,9 +1,9 @@
 // RC2 C3b Gamma block (TG1, TG5, TG6, TG7, TG10). Self-wiring: mounts #r2Gamma above #gammaRoot in the Gamma tab.
 // Reads static files only (gamma.json, mrmap.json, rc2-t2.json), so a Supabase 500 / 503 never blanks it.
-import { isNum, esc, px, usd, pc, xx, int, tMT, dMT, dtMT, dayLbl, etDay, isExt, maxPain, heldCount, candleSvg, EXCLUDE } from './rc2-t2-lib.mjs?v=V2.25.2';
-import { loadJson } from './rc2-t2-data.mjs?v=V2.25.2';
+import { isNum, esc, px, usd, pc, xx, int, tMT, dMT, dtMT, dayLbl, etDay, isExt, maxPain, heldCount, candleSvg, EXCLUDE } from './rc2-t2-lib.mjs?v=V2.25.3';
+import { loadJson } from './rc2-t2-data.mjs?v=V2.25.3';
 
-import { infoChip } from './info-chip.mjs?v=V2.25.2';
+import { infoChip } from './info-chip.mjs?v=V2.25.3';
 const LS = 'rc2.gamma';
 const S = Object.assign({ sym: 'SPY', chart: 'SPY', sess: null, ext: false, cap: 'all', all: false, build: null }, (() => { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch { return {}; } })());
 const save = () => { try { const { sym, chart, ext, cap } = S; localStorage.setItem(LS, JSON.stringify({ sym, chart, ext, cap })); } catch { /* private mode */ } };
@@ -52,7 +52,7 @@ function sideTable(title, sub, rows, key) {
   const cell = (v, x) => `<td class="${cls(x)}">${px(v)}<small>${xx(x)} ATR</small></td>`;
   return `<div class="r2t2-side"><div class="r2t2-sh"><h3>${title}</h3><span>${sub} · ${rows.length} names</span></div><div class="r2t2-tw"><table class="r2t2-t">
   <thead><tr><th class="l">Name</th><th>Stretch<small>× ATR vs 8 EMA</small></th><th>Flip<small>$ · × ATR away</small></th><th>Call wall<small>$ · × ATR</small></th><th>Put wall<small>$ · × ATR</small></th><th>Net GEX<small>$ per 1%</small></th></tr></thead><tbody>
-  ${rows.slice(0, cap).map((r) => `<tr class="clk${S.sym === r.t ? ' sel' : ''}${isNum(r.spc) && (r.spc <= 5 || r.spc >= 95) ? ' goldrow' : ''}" data-r2g-sym="${r.t}" tabindex="0"><th class="l">${r.t}<em class="bk">${r.bkt || 'cap not measured'}</em></th>
+  ${rows.slice(0, cap).map((r) => `<tr class="clk${S.sym === r.t ? ' sel' : ''}${isNum(r.spc) && (r.spc <= 5 || r.spc >= 95) ? ' goldrow' : ''}" data-r2g-sym="${r.t}" data-walk-row data-walk-key="${r.t}" tabindex="0"><th class="l">${r.t}<em class="bk">${r.bkt || 'cap not measured'}</em></th>
     <td class="${cls(r.sx)}">${xx(r.sx)}<small>${isNum(r.spc) ? pc(r.spc, 1, false) + ' 2-yr pctl' : r.sxSrc === 'gamma' ? 'gamma build close' : 'pctl not measured'}</small></td>
     ${r.gated ? '<td>greeks gated<small>this build</small></td>' : isNum(r.flip) ? cell(r.flip, r.fx) : '<td>no flip<small>within ±15%</small></td>'}${cell(r.cw, r.cwx)}${cell(r.pw, r.pwx)}
     <td class="${cls(r.net)}">${r.gated ? 'gated' : usd(r.net)}</td></tr>`).join('')}

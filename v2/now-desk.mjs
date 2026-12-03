@@ -1,4 +1,4 @@
-// NOW tab "Linked Desk" (RC2 step C2, V2.21.0-rc2). Self-wiring ES module: <script type="module" src="./now-desk.mjs?v=V2.25.2">.
+// NOW tab "Linked Desk" (RC2 step C2, V2.21.0-rc2). Self-wiring ES module: <script type="module" src="./now-desk.mjs?v=V2.25.3">.
 // Long-side rail | his chart | short-side rail, a stat block and linked panels under it, then a first-class Small cap
 // section and a Mid / large section (table | chart wall | heat map). One click on any name retargets every panel.
 // Data: ./data/now-stretch.json (through now-stretch.mjs, unchanged feed) + ./data/rc2-now-desk.json (float, share volume,
@@ -6,10 +6,10 @@
 // Raw primitives only: no scores, no grades. The live chart, live detail tiles, news and Ask Edgar stay app.js (Supabase).
 // Pure helpers are exported for node tests (tests/rc2-now.test.mjs).
 
-import { floatVerdict } from './float-rule.mjs?v=V2.25.2';
-import * as NS from './now-stretch.mjs?v=V2.25.2';
-import { mtMinuteToMs, tvcAttr, tvStaticSvg } from './chart-core.mjs?v=V2.25.2';
-import * as SF from './spec-feeds.mjs?v=V2.25.2';
+import { floatVerdict } from './float-rule.mjs?v=V2.25.3';
+import * as NS from './now-stretch.mjs?v=V2.25.3';
+import { mtMinuteToMs, tvcAttr, tvStaticSvg } from './chart-core.mjs?v=V2.25.3';
+import * as SF from './spec-feeds.mjs?v=V2.25.3';
 
 export const NM = 'not measured';
 export const DESK_KEY = 'rc2.nowDesk';
@@ -634,7 +634,7 @@ export async function boot() {
   if (!build()) return;
   const view = $('view-now');
   view.addEventListener('click', onDeskClick);
-  view.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[role=button][data-nd-layout],[role=button][data-nd-units],[role=button][data-nd-side],[role=button][data-nd-mlcap],#ndBar [role=button],.nd-wc,.sf-h')) { e.preventDefault(); e.target.click(); } });
+  view.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || (e.key === ' ' && !e.target.matches?.('.nd-wc'))) && e.target.matches?.('[role=button][data-nd-layout],[role=button][data-nd-units],[role=button][data-nd-side],[role=button][data-nd-mlcap],#ndBar [role=button],.nd-wc,.sf-h')) { e.preventDefault(); e.target.click(); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pop) setPop(null); });
   try {
     const res = await fetch('./data/rc2-now-desk.json', { cache: 'no-cache' });

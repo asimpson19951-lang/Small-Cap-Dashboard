@@ -1,10 +1,10 @@
 // Short-volume B2: pure exported render functions + optional browser self-wiring.
 // Use #shortvolRoot inside #view-shortvol. The SECTORS strip is an explicit export,
 // fetched/mounted by its host; this tab never fetches or renders that strip.
-import { foldHead } from './info-chip.mjs?v=V2.25.2';
+import { foldHead } from './info-chip.mjs?v=V2.25.3';
 import { isTradingSession, previousTradingSession, tradingSessionGap, fmtMT12Date } from './market-calendar.mjs';
-import { hm12, candleSpark } from './mr-map.mjs?v=V2.25.2';
-import { tvcAttr } from './chart-core.mjs?v=V2.25.2'; // node-safe: returns '' without a DOM
+import { hm12, candleSpark } from './mr-map.mjs?v=V2.25.3';
+import { tvcAttr } from './chart-core.mjs?v=V2.25.3'; // node-safe: returns '' without a DOM
 
 export const LABEL = 'off-exchange short-sale volume, not short interest';
 export const FULL_HISTORY = 503;
@@ -402,7 +402,7 @@ export function mount(root = typeof document === 'undefined' ? null : document.g
     const row = e.target.closest('tr[data-sv-sel]');
     if (row && data) { sel = row.dataset.svSel; loadBars(sel); }
   };
-  const keydown = (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[data-sk-drill],tr[data-sv-sel]')) { e.preventDefault(); e.target.click(); } };
+  const keydown = (e) => { if ((e.key === 'Enter' && e.target.matches?.('[data-sk-drill],tr[data-sv-sel]')) || (e.key === ' ' && e.target.matches?.('[data-sk-drill]'))) { e.preventDefault(); e.target.click(); } };
   root.addEventListener('click', click);
   root.addEventListener('keydown', keydown);
   const observer = typeof MutationObserver === 'undefined' ? null : new MutationObserver(seen);

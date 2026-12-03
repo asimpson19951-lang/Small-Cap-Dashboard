@@ -21,7 +21,7 @@ export const WALK_ROW_SELECTOR = [
   '.ns-row[data-ticker]', '.nd-wc[data-ticker]', '.ns-gc[data-ticker]',
   '.market-heat-tile[data-ticker]', '.theme-roster-row[data-ticker]', 'tr[data-sector-row]', 'li[data-sector-row]',
   'tr[data-ticker]', 'li[data-ticker]', 'button[data-ticker]', 'div[data-ticker]', 'a[data-ticker]',
-  'tr[data-t]', 'button[data-t]', 'div[data-t]', '[data-pick]', '[data-sv-sel]', '[data-r2-sym]',
+  'tr[data-t]', 'li[data-t]', 'button[data-t]', 'div[data-t]', '[data-pick]', '[data-sv-sel]', '[data-r2-sym]',
 ].join(', ');
 
 // ---------- pure core (testable without a DOM) ----------
@@ -128,7 +128,10 @@ function settle(root) {
   settleTimers = [80, 350, 900, 1800].map((ms) => setTimeout(() => {
     if (lastKey !== key || !root.isConnected) return;
     const live = walkCurrent();
-    if (live) { show(live); return; } // still the same node: just keep it on screen if a re-render moved it
+    if (live) { // still the same node: keep it on screen if a re-render moved it, and give focus back if the re-render dropped it (F10)
+      if (document.activeElement === document.body || !document.activeElement) live.focus?.({ preventScroll: true });
+      show(live); return;
+    }
     const again = refind(collectLists(root));
     if (!again) return;
     current = again;
@@ -146,6 +149,33 @@ function settle(root) {
 let current = null; // the last walked row
 let lastKey = null; // { a, v, list, row }: the last walked row, to find it again after a re-render
 export function walkCurrent() { return current?.isConnected ? current : null; }
+// F1 (Dec 3 2026): a real mouse click on a row seeds the walk, so after a click on a filter / timeframe button (which then
+// gives up focus) the next Space walks on from the clicked row. No outline is added; only the walk's memory moves.
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  document.addEventListener('click', (e) => {
+    if (!e.isTrusted || !e.detail) return;
+    const row = e.target?.closest?.(WALK_ROW_SELECTOR);
+    if (!row || row.parentElement?.closest(WALK_ROW_SELECTOR)) return;
+    if (current && current !== row) current.removeAttribute?.('data-walk-current');
+    const key = rowKey(row);
+    current = row;
+    lastKey = key ? { ...key, list: -1, row: -1 } : null;
+  }, true);
+}
+
+// F10 (Dec 3 2026): after a module re-render replaced the walked row (an Enter that re-renders), find it again in root,
+// mark it and give it focus. Returns the row or null.
+export function walkRefocus(root) {
+  if (!root) return null;
+  const row = refind(collectLists(root));
+  if (!row) return null;
+  if (current && current !== row) current.removeAttribute?.('data-walk-current');
+  current = row;
+  row.setAttribute('data-walk-current', '');
+  if (row.tabIndex < 0 && !row.hasAttribute('tabindex')) row.setAttribute('tabindex', '-1');
+  row.focus?.({ preventScroll: true });
+  return row;
+}
 
 // The last walked row in freshly collected lists: the same node, else the same key (same list first), else null.
 function refind(lists) {

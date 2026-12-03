@@ -480,7 +480,7 @@ export function d4Html(v, clamp, fmt) {
 }
 
 function railHtml(side, list, total, eligible) {
-  const rows = list.map((t) => `<tr${isExtreme(t) ? ' class="ext"' : ''} data-mr-t="${esc(t.t)}" tabindex="0" style="cursor:pointer" title="${esc(`${t.t} · ${t.name}${isExtreme(t) ? ' · 2-yr extreme' : ''}`)}">
+  const rows = list.map((t) => `<tr${isExtreme(t) ? ' class="ext"' : ''} data-mr-t="${esc(t.t)}" data-walk-row data-walk-focus data-walk-key="${esc(t.t)}" tabindex="0" style="cursor:pointer" title="${esc(`${t.t} · ${t.name}${isExtreme(t) ? ' · 2-yr extreme' : ''}`)}">
 <th>${esc(t.t)}${chipHtml(t)}</th>
 <td>${d4Html(t.x, 4, (v) => fmtX(v))}</td>
 <td>${pbarHtml(t.pc)}</td>
@@ -494,7 +494,7 @@ function railHtml(side, list, total, eligible) {
 
 export function tableHtml(tiles, { n = TABLE_ROWS } = {}) {
   const { rows, total } = tableRows(tiles, n);
-  const body = rows.map((t) => `<tr${isExtreme(t) ? ' class="ext"' : ''} data-mr-t="${esc(t.t)}" tabindex="0" style="cursor:pointer">
+  const body = rows.map((t) => `<tr${isExtreme(t) ? ' class="ext"' : ''} data-mr-t="${esc(t.t)}" data-walk-row data-walk-focus data-walk-key="${esc(t.t)}" tabindex="0" style="cursor:pointer">
 <th>${esc(t.t)}${chipHtml(t)}</th><td class="l opt">${esc(t.name)}</td><td class="l opt">${esc(t.sec)}</td>
 <td>${esc(fmtPx(t.c))}</td><td>${d4Html(t.x, 4, (v) => fmtX(v, 2))}</td><td class="opt">${d4Html(t.xv, 4, (v) => fmtX(v, 2))}</td><td class="opt ${tone(t.z20)}">${esc(fmtSigma(t.z20))}</td><td>${pbarHtml(t.pc)}</td>
 <td class="opt">${esc(fmtRange(t.lo, t.hi))}</td><td class="${cmpTone(t.d1)}">${esc(fmtPct(t.d1))}</td><td class="opt ${cmpTone(t.d5)}">${esc(fmtPct(t.d5))}</td><td class="opt">${esc(fmtUsd(t.dv))}</td><td class="opt">${esc(fmtUsd(t.cap))}</td></tr>`).join('');
@@ -511,7 +511,7 @@ export function groupStrip(tiles, colorKey, { key = (t) => t.sec } = {}) {
 }
 export function phoneHtml({ tiles, colorKey, railsData, asof }) {
   const strip = groupStrip(tiles, colorKey).map((g) => `<div style="background:${colorFor(g.med, colorKey)}">${esc(g.name)}<span>${esc(fmtMode(colorKey, g.med))}${finite(g.medX) ? ` · ${esc(fmtX(g.medX))}` : ''} · ${g.ext} extreme of ${g.n}</span></div>`).join('');
-  const card = (t) => `<div class="mrm-pr${isExtreme(t) ? ' ext' : ''}" data-mr-t="${esc(t.t)}" tabindex="0"><b>${esc(t.t)}</b><span class="x ${tone(t.x)}">${esc(fmtX(t.x))}</span>${pbarHtml(t.pc)}<span class="d">${esc(fmtPct(t.d1))} 1D<br>${esc(fmtUsd(t.dv))}</span></div>`;
+  const card = (t) => `<div class="mrm-pr${isExtreme(t) ? ' ext' : ''}" data-mr-t="${esc(t.t)}" data-walk-row data-walk-focus data-walk-key="${esc(t.t)}" tabindex="0"><b>${esc(t.t)}</b><span class="x ${tone(t.x)}">${esc(fmtX(t.x))}</span>${pbarHtml(t.pc)}<span class="d">${esc(fmtPct(t.d1))} 1D<br>${esc(fmtUsd(t.dv))}</span></div>`;
   return `<div class="mrm-ph1">Groups · median ${esc(COLOR_MODES[colorKey]?.label || colorKey)}<small>${esc(asof)} · groups as drawn on the map</small></div><div class="mrm-strip">${strip || '<div>No groups.</div>'}</div>
 <div class="mrm-ph1">Stretched above 8EMA<small>8EMA ×ATR · 2-yr pctl · 1D · 20D $vol · names with 20D $vol ≥ $5M</small></div>${railsData.above.slice(0, 8).map(card).join('')}
 <div class="mrm-ph1">Stretched below 8EMA</div>${railsData.below.slice(0, 8).map(card).join('')}`;
@@ -829,7 +829,7 @@ export async function mountMrMap(host, { dataUrl = './data/mrmap.json', openTick
   });
   host.addEventListener('keydown', (event) => {
     const row = event.target.closest?.('[data-mr-t]');
-    if (row && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); event.stopPropagation(); open(row.dataset.mrT); return; }
+    if (row && event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); open(row.dataset.mrT); return; }
     const btn = event.target.closest?.('.seg [role="button"]');
     if (btn && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); event.stopPropagation(); btn.click(); }
   });

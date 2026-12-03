@@ -9,7 +9,7 @@
 // Display laws: no dim text, one sans, every number unit-marked, gold = fill / outline only at a 2-yr extreme,
 // heat cells filled (red for down), bars not lines, 12-hour MT, no scores, no buy / sell words.
 
-import { infoChip } from './info-chip.mjs?v=V2.25.2';
+import { infoChip } from './info-chip.mjs?v=V2.25.3';
 const finite = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NM = 'not measured';
@@ -228,7 +228,7 @@ function heatHtml(m, st) {
     const fill = byPct ? (finite(p) == null ? 'transparent' : heatFill(p - 50, 50)) : heatFill(v, scale[k]);
     return `<td class="hc${isExt(p) ? ' gx' : ''}${k === tf ? ' cur' : ''}" style="background:${fill}" title="${esc(r.t)} ${TF_LABEL[k]}: ${esc(fmtPct(r.ret?.[k]))} vs ${esc(m.bench)} ${esc(fmtPct(m.benchRow.ret[k]))}"><b>${fmtPP(v)}</b><span>${fmtPctile(p)}</span></td>`;
   };
-  const row = (r, i) => `<tr class="hr${st.open === r.t ? ' sel' : ''}"${r.index ? '' : ` data-rs-open="${esc(r.t)}" tabindex="0" role="button" aria-label="${esc(r.t)} ${esc(r.name)}: open its row"`}><td class="hn">${r.index ? '' : i}</td><th class="hg"><b>${esc(r.t)}</b><span>${esc(r.name)}</span></th>${TFS.map((k) => cell(r, k)).join('')}</tr>`;
+  const row = (r, i) => `<tr class="hr${st.open === r.t ? ' sel' : ''}"${r.index ? '' : ` data-rs-open="${esc(r.t)}" data-walk-row data-walk-focus data-walk-key="${esc(r.t)}" tabindex="0" role="button" aria-label="${esc(r.t)} ${esc(r.name)}: open its row"`}><td class="hn">${r.index ? '' : i}</td><th class="hg"><b>${esc(r.t)}</b><span>${esc(r.name)}</span></th>${TFS.map((k) => cell(r, k)).join('')}</tr>`;
   const head = `<thead><tr><th class="hn">#</th><th class="l">Group</th>${TFS.map((k) => `<th${k === tf ? ' class="cur"' : ''}><button type="button" class="rs-hsort" data-rs-tf="${k}" aria-pressed="${k === tf}" title="Rank every view on ${TF_LABEL[k]} RS (${TF_WORDS[k]})">${TF_LABEL[k]} RS${k === tf ? ' ▼' : ''}</button></th>`).join('')}</tr></thead>`;
   // two blocks of even height: the index rows (plus their divider) count toward the right-hand block
   const two = m.n > 14; const half = two ? Math.min(m.n, Math.ceil((m.n + (m.idx.length ? m.idx.length + 1 : 0)) / 2)) : m.n;
@@ -254,7 +254,7 @@ function barsHtml(m, st) {
     const [v, p] = r.rs[tf]; const w = finite(v) == null ? 0 : (Math.abs(v) / span) * 100; const k = r.rank[tf];
     const lit = litOf(r); const mv = r.mv;
     const litTitle = lit.length ? ` · lit at the close by ${lit.map((x) => LIT_WORD[x] || x).join(' + ')}` : '';
-    return `<div class="rs-br${rowExt(r, tf) ? ' ext' : ''}${lit.length ? ' lit' : ''}${st.open === r.t ? ' sel' : ''}" data-rs-open="${esc(r.t)}" tabindex="0" role="button" title="${esc(r.t)} ${esc(r.name)}${esc(litTitle)}"><span class="n">${rk(k.now)}</span><b>${esc(r.t)}</b><span class="trk"><i class="${v >= 0 ? 'u' : 'd'}" style="left:${(v >= 0 ? zero : zero - w).toFixed(2)}%;width:${w.toFixed(2)}%"></i><em style="left:${zero.toFixed(2)}%"></em></span><span class="v ${ud(v)}">${fmtPP(v)}</span><span class="p">${fmtPctile(p)}</span><span class="c ${ud(k.c5)}">${finite(k.c5) == null ? NM : k.c5 === 0 ? '0' : `${k.c5 > 0 ? '▲' : '▼'} ${Math.abs(k.c5)}`}</span><span class="s">${fmtTimes(mv?.ratio)}${lit.length ? `<em class="lt">${esc(lit.map((x) => (x === 'build3' ? '3d' : x)).join('+'))}</em>` : ''}</span><span class="r">${fmtTimes(r.vol?.rvol)}</span><span class="x ${ud(r.stretch?.x)}">${fmtX(r.stretch?.x)}</span><span class="y">${fmtPctile(r.stretch?.p1y)}</span></div>`;
+    return `<div class="rs-br${rowExt(r, tf) ? ' ext' : ''}${lit.length ? ' lit' : ''}${st.open === r.t ? ' sel' : ''}" data-rs-open="${esc(r.t)}" data-walk-row data-walk-focus data-walk-key="${esc(r.t)}" tabindex="0" role="button" title="${esc(r.t)} ${esc(r.name)}${esc(litTitle)}"><span class="n">${rk(k.now)}</span><b>${esc(r.t)}</b><span class="trk"><i class="${v >= 0 ? 'u' : 'd'}" style="left:${(v >= 0 ? zero : zero - w).toFixed(2)}%;width:${w.toFixed(2)}%"></i><em style="left:${zero.toFixed(2)}%"></em></span><span class="v ${ud(v)}">${fmtPP(v)}</span><span class="p">${fmtPctile(p)}</span><span class="c ${ud(k.c5)}">${finite(k.c5) == null ? NM : k.c5 === 0 ? '0' : `${k.c5 > 0 ? '▲' : '▼'} ${Math.abs(k.c5)}`}</span><span class="s">${fmtTimes(mv?.ratio)}${lit.length ? `<em class="lt">${esc(lit.map((x) => (x === 'build3' ? '3d' : x)).join('+'))}</em>` : ''}</span><span class="r">${fmtTimes(r.vol?.rvol)}</span><span class="x ${ud(r.stretch?.x)}">${fmtX(r.stretch?.x)}</span><span class="y">${fmtPctile(r.stretch?.p1y)}</span></div>`;
   };
   const cross = (list) => { let out = ''; let prev = null; for (const r of list) { const v = r.rs[tf][0]; if (prev != null && prev >= 0 && v < 0) out += `<div class="rs-bz">RS crosses 0 pp here</div>`; out += row(r); prev = v; } return out; };
   const mid = cap.mid.length ? `<div class="rs-bmid">${cap.mid.length} groups in the middle are folded <button type="button" class="sk-cap-btn" data-rs-all="bars">Show all ${m.n}</button></div>` : (st.barsAll && m.n > 16 ? `<div class="rs-bmid"><button type="button" class="sk-cap-btn" data-rs-all="bars">Show the 12 strongest and 12 weakest</button></div>` : '');
@@ -323,7 +323,7 @@ function trackerHtml(m, st) {
     const k = r.rank[tf]; const open = st.open === r.t; const lt = lineToday(r.line);
     const streak = k.top3 ? `<span class="up">Top 3 · ${k.top3}${k.capped.top3 ? '+' : ''} sess</span>` : k.bottom3 ? `<span class="dn">Bottom 3 · ${k.bottom3}${k.capped.bottom3 ? '+' : ''} sess</span>` : 'neither';
     const moving = k.improving ? `<span class="up">▲ ${sess(k.improving)}</span>` : k.worsening ? `<span class="dn">▼ ${sess(k.worsening)}</span>` : 'no change';
-    const main = `<tr class="click${open ? ' open' : ''}${isExt(r.rs[tf][1]) ? ' ext' : ''}" data-rs-open="${esc(r.t)}" data-rs-row="${esc(r.t)}" tabindex="0" aria-expanded="${open}">
+    const main = `<tr class="click${open ? ' open' : ''}${isExt(r.rs[tf][1]) ? ' ext' : ''}" data-rs-open="${esc(r.t)}" data-rs-row="${esc(r.t)}" data-walk-row data-walk-focus data-walk-key="${esc(r.t)}" tabindex="0" aria-expanded="${open}">
       <td class="rs-rank">${rk(k.now)}</td><th>${esc(r.t)}<span class="chip">${r.grp === 'SECTOR' ? 'Sector' : 'Industry'}</span><small>${esc(r.name)}</small></th>
       <td class="${ud(r.rs[tf][0])}">${fmtPP(r.rs[tf][0])}</td><td>${pcCell(r.rs[tf][1])}</td>
       <td class="opt">${rk(k.d1)}</td><td>${rk(k.w1)}</td><td>${rk(k.m1)}</td>${chgCell(k.c1).replace('<td class="', '<td class="opt ')}${chgCell(k.c5)}${chgCell(k.c21)}
@@ -462,13 +462,15 @@ if (typeof document !== 'undefined' && !globalThis.__rsRotationWired) {
     // RC2 fix #6: the header chip reads the RS feed's own as-of (the close it runs to), not the live board's clock.
     // Set on the host so the chip's attribute observer repaints; the host sits above the live board in the tab.
     if (data && /^\d{4}-\d{2}-\d{2}$/.test(String(data.as_of || ''))) { h.setAttribute('data-asof', data.as_of); if (data.generated_at) h.setAttribute('data-built', data.generated_at); }
-    if (refocus) h.querySelector(refocus)?.focus({ preventScroll: true });
+    if (refocus && !mouseClick) h.querySelector(refocus)?.focus({ preventScroll: true }); // F1: a mouse click leaves focus free for the walk
   };
+  let mouseClick = false;
   // RC2 fix #10: remember which reference folds are open across re-renders.
   document.addEventListener('toggle', (ev) => { const d = ev.target; if (d?.matches?.('details[data-rs-fold]')) st['fold_' + d.dataset.rsFold] = d.open; }, true);
   document.addEventListener('click', (ev) => {
     const h = host(); const el = ev.target?.closest?.('[data-rs-bench],[data-rs-tf],[data-rs-color],[data-rs-tail],[data-rs-all],[data-rs-open],[data-sector-filter]');
     if (!h || !el) return;
+    mouseClick = ev.detail > 0;
     if (el.dataset.sectorFilter) { // shared with the live board (app.js re-renders that one from the same click)
       if (st.filter !== el.dataset.sectorFilter) { st.filter = el.dataset.sectorFilter; paint(h.contains(el) ? `[data-sector-filter="${st.filter}"]` : null); }
       return;
@@ -493,6 +495,7 @@ if (typeof document !== 'undefined' && !globalThis.__rsRotationWired) {
   });
   document.addEventListener('keydown', (ev) => {
     if ((ev.key !== 'Enter' && ev.key !== ' ') || !ev.target?.matches?.('[data-rs-open]') || !host()?.contains(ev.target)) return;
+    if (ev.key === ' ' && ev.target.matches('[data-walk-row]')) return; // Space belongs to the walk; Enter opens
     ev.preventDefault(); ev.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   });
   document.addEventListener('toggle', (ev) => { if (ev.target?.dataset?.rsFold === 'method') st.method = ev.target.open; }, true);
