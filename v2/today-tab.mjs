@@ -1,11 +1,11 @@
-// today-tab.mjs: the TODAY tab (V2.24.0), the first and default screen of the board.
+// today-tab.mjs: the TODAY tab (V2.24.1), the first and default screen of the board.
 // Austin, Dec 2 2026: "the board is huge, analysis paralysis". One page instead of 11 tabs / 66 panels.
 // Phase 1 reads ONLY what the board already has: the published feeds under ./data (mrmap, earnings-consensus,
 // econ-calendar, spreads), the board's own live lanes (app.js window.radarToday(): live price rows, news, DAS bridge)
 // and the chart-bars endpoint through window.radarFetchBars. No new backend, no new data file, no secret.
 // Blocks: market line, 1 Watching, 2 Scheduled, 3 My numbers, 4 Ticker box + 2m chart, 5 Why it's moving.
 // Pure helpers are exported and covered by the lab test (tests/today-tab.test.mjs); the DOM part runs only in a browser.
-import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.24.0';
+import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.24.1';
 import { marketSessionClock, isTradingSession, sessionCloseMinute } from './market-calendar.mjs';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
