@@ -17,6 +17,8 @@
 // Module charts keep returning their own static SVG string (the no-JS / node fallback); they add
 // data-tvc="<id>" via registerChart(), and the hydrator below swaps that static SVG for the shared interactive chart.
 
+import { renderTvChart, indicators as tvIndicators } from './tv-chart.mjs?v=V2.25.0';
+
 export const CHART_TOKENS = Object.freeze({
   bg: '#000000',          // pane
   ext: '#141414',         // extended hours, shaded lighter
@@ -421,6 +423,31 @@ export function chartSvg(allBars, opts = {}) {
 }
 let clipSeq = 0;
 
+// ---------- V2.25.0: the TradingView carbon-copy renderer (tv-chart.mjs) behind the same signature ----------
+// Austin, Dec 2 2026 ("chart is perfect update the universe please"). chartSvgTv() takes what chartSvg() takes and returns
+// the same shape, so attachChart()'s pan, zoom, axis drag, reset and timeframe chips are untouched. The % column stays OFF
+// (pct: null). Daily charts with indicator panes (opts.panes) keep the old chartSvg: the new picture has no sub-panes yet.
+const lumaOf = (hex) => { const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '')); if (!m) return 0; const n = parseInt(m[1], 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
+export function chartSvgTv(allBars, opts = {}) {
+  const tf = opts.tf || '2m';
+  const width = Math.max(240, Math.floor(opts.width || 640));
+  const height = Math.max(160, Math.floor(opts.height || 320));
+  const levels = (opts.levels || []).map((l) => ({ price: finite(l.y ?? l.price), color: l.color || undefined, textColor: l.color && lumaOf(l.color) > 0.5 ? '#000000' : undefined, label: l.label || '', dash: l.dash || null, inScale: l.inScale === true }));
+  // fills: DAS gives ms, seconds or ISO strings; the renderer reads numbers, so normalise here (a string would silently drop the marker)
+  const fills = (opts.fills || []).map((fl) => ({ ...fl, t: toMs(fl.t ?? fl.time ?? fl.timestamp) })).filter((fl) => fl.t != null);
+  const out = renderTvChart({ bars: allBars, tf, width, height, view: opts.view, levels, fills, ticker: opts.ticker, name: opts.name, indicators: opts.indicators, pct: null, rightOffset: opts.rightOffset, axisH: opts.axisH, now: opts.now });
+  out.svg = out.svg.replace(` width="${width}" height="${height}"`, ' width="100%" height="100%" preserveAspectRatio="none"');
+  return out;
+}
+// A fixed-size, non-interactive picture of the same chart (first paint / no-JS fallback): numeric width and height, so the
+// hydrator keeps the host at the size it was drawn.
+export function tvStaticSvg(allBars, opts = {}) {
+  const bars = normalizeBars(allBars);
+  const tf = opts.tf || '2m';
+  const out = renderTvChart({ bars, tf, width: opts.width || 640, height: opts.height || 320, levels: (opts.levels || []).map((l) => ({ price: finite(l.y ?? l.price), color: l.color || undefined, label: l.label || '', dash: l.dash || null })), ticker: opts.ticker, pct: null, rightOffset: opts.rightOffset, view: opts.view });
+  return out.svg;
+}
+
 // ---------- interactive controller ----------
 const hasDom = () => typeof document !== 'undefined' && typeof window !== 'undefined';
 
@@ -445,13 +472,20 @@ export function attachChart(host, rawBars, opts = {}) {
   const view = prev && prev.key === key && prev.view
     ? prev.view
     : { count: Math.min(defaultCount, bars.length), offset: 0, autoScale: true, low: null, high: null };
-  const st = { ...(prev || {}), key, bars, tf, opts, view, ind: indicators(bars, tf) };
+  const st = { ...(prev || {}), key, bars, tf, opts, view, ind: indicators(bars, tf), tvInd: null };
   host.__tvc = st;
   host.classList?.add('tvc-host');
   if (!bars.length) { host.innerHTML = '<div class="empty-state">No bars returned.</div>'; return st; }
   draw(host);
   if (hasDom()) wire(host);
   return st;
+}
+
+// Wheel and pointer events fire faster than frames; the view state updates on every event, the picture once per frame.
+function scheduleDraw(host) {
+  if (typeof requestAnimationFrame === 'undefined') { draw(host); return; }
+  if (host.__tvcRaf2) return;
+  host.__tvcRaf2 = requestAnimationFrame(() => { host.__tvcRaf2 = 0; if (host.__tvc) draw(host); });
 }
 
 export function redraw(host) { if (host?.__tvc) draw(host); }
@@ -468,7 +502,11 @@ function draw(host) {
   const width = Math.max(240, Math.floor(host.clientWidth || st.opts.width || 640));
   const height = Math.max(160, Math.floor(host.clientHeight || st.opts.height || 320));
   st.size = { width, height };
-  const out = chartSvg(st.bars, { tf: st.tf, width, height, view: st.view, levels: st.opts.levels, fills: st.opts.fills, ref: st.opts.ref, refName: st.opts.refName, ticker: st.opts.ticker, indicators: st.ind, panes: panesFor(st) });
+  const panes = panesFor(st);
+  // V2.25.0: the TradingView carbon copy draws everything except charts that carry indicator panes (those keep the old renderer).
+  const out = panes && panes.length
+    ? chartSvg(st.bars, { tf: st.tf, width, height, view: st.view, levels: st.opts.levels, fills: st.opts.fills, ref: st.opts.ref, refName: st.opts.refName, ticker: st.opts.ticker, indicators: st.ind, panes })
+    : chartSvgTv(st.bars, { tf: st.tf, width, height, view: st.view, levels: st.opts.levels, fills: st.opts.fills, ticker: st.opts.ticker, name: st.opts.name, indicators: (st.tvInd = st.tvInd || tvIndicators(st.bars, st.tf)) });
   st.layout = out.layout;
   if (st.view.autoScale !== false) { st.view.low = out.low; st.view.high = out.high; }
   host.innerHTML = out.svg + toolbar(st);
@@ -543,7 +581,7 @@ function wire(host) {
     } else {
       st.view.count = Math.round(st.view.count * factor);
     }
-    draw(host);
+    scheduleDraw(host);
   }, { passive: false });
   host.addEventListener('dblclick', (ev) => { if (!ev.target.closest('.tvc-bar')) reset(host); });
   host.addEventListener('click', (ev) => {
@@ -585,7 +623,7 @@ function wire(host) {
         st.view.low += shift; st.view.high += shift; st.view.autoScale = false;
       }
     }
-    draw(host);
+    scheduleDraw(host);
   };
   const end = (ev) => { if (!drag) return; drag = null; host.classList.remove('chart-dragging'); if (ev?.pointerId != null && host.hasPointerCapture?.(ev.pointerId)) host.releasePointerCapture(ev.pointerId); };
   host.addEventListener('pointerdown', start);

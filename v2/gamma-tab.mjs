@@ -1,8 +1,9 @@
-// GAMMA tab V2.18.0 (GAMMA v3). Self-wiring ES module: <script type="module" src="./gamma-tab.mjs?v=V2.24.1">.
+// GAMMA tab V2.18.0 (GAMMA v3). Self-wiring ES module: <script type="module" src="./gamma-tab.mjs?v=V2.25.0">.
 // Reads ./data/gamma.json (+ ./data/mrmap.json for the MR MAP 2-yr percentile, + the board's chart-bars 2m feed via window.radarFetchBars).
 // Raw primitives only: no scores, no grades, no calls. Level lines come from OUR rules (dealer side assumed), not a vendor's.
-import { foldHead } from './info-chip.mjs?v=V2.24.1';
-import { hm12, mt12 } from './mr-map.mjs?v=V2.24.1';
+import { foldHead } from './info-chip.mjs?v=V2.25.0';
+import { hm12, mt12 } from './mr-map.mjs?v=V2.25.0';
+import { renderTvChart } from './tv-chart.mjs?v=V2.25.0';
 export const CSS = "#gammaRoot{\n  color-scheme:only dark;\n  --sans:\"Segoe UI Variable Text\",\"Segoe UI\",Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;\n  --bg:#191c1f;--panel:#191c1f;--panel2:#202428;--line:#30353a;--line2:#464b52;--line-mid:#30353a;\n  --text:#e0e5e7;--text2:#bec7cd;--green:#51c083;--red:#e17272;--gold:#e4b76e;\n  --gold-fill:rgba(228,183,110,.10);--blue-pct:#8fb0ff;\n}#gammaRoot *{box-sizing:border-box}#gammaRoot,#gammaRoot{margin:0;background:#191c1f;color:var(--text);font:500 13px/1.4 var(--sans)}#gammaRoot button,#gammaRoot select{font:inherit;color:inherit}#gammaRoot .gxl .mono{font-family:var(--sans);font-variant-numeric:tabular-nums}#gammaRoot .gxl .gx-unused{display:flex;gap:2px;align-items:stretch;border-bottom:1px solid var(--line);padding:0 10px;background:#202428;position:sticky;top:0;z-index:20;overflow-x:auto}#gammaRoot .gxl .gx-unused{padding:9px 11px 8px;font:600 13px/1 var(--sans);letter-spacing:0;color:var(--text2);border-bottom:2px solid transparent;white-space:nowrap}#gammaRoot .gxl .gx-unused{color:var(--text);border-bottom-color:var(--gold)}#gammaRoot .gxl .gx-unused{flex:1}#gammaRoot .gxl .gx-unused{align-self:center;font:600 12.5px var(--sans);color:var(--text2);white-space:nowrap;padding-left:12px}#gammaRoot .gxl .gx-unused{padding:12px 14px 30px;max-width:1920px;margin:0 auto}#gammaRoot .gxl .kick{font:600 12.5px var(--sans);letter-spacing:0;color:var(--text2);text-transform:none}#gammaRoot .gxl h1{margin:2px 0 4px;font:600 24px/1.2 var(--sans);letter-spacing:0}#gammaRoot .gxl h2{margin:0;font:600 15px/1.3 var(--sans)}#gammaRoot .gxl h2 small,#gammaRoot .gxl .h-sub{font:600 13px var(--sans);color:var(--text2);letter-spacing:0}#gammaRoot .gxl .meta{font:600 13px/1.5 var(--sans);color:var(--text2)}#gammaRoot .gxl .meta b{color:var(--text)}#gammaRoot .gxl .head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}#gammaRoot .gxl .head-main{flex:1 1 640px;min-width:0}#gammaRoot .gxl .badges{display:flex;flex-direction:column;gap:6px;flex:0 1 560px;min-width:0}#gammaRoot .gxl .fresh{border:1px solid var(--gold);border-radius:6px;padding:7px 10px;background:var(--gold-fill);font:600 13px/1.45 var(--sans);color:var(--text)}#gammaRoot .gxl .fresh .st{display:inline-block;padding:0 6px;margin-right:6px;border:1px solid var(--gold);border-radius:3px;font-weight:600;letter-spacing:0}#gammaRoot .gxl .rule{border:1px solid var(--line2);border-radius:6px;padding:7px 10px;background:var(--panel2);font:500 13px/1.45 var(--sans);color:var(--text)}#gammaRoot .gxl .rule b{font:600 12.5px var(--sans);letter-spacing:0;margin-right:6px}#gammaRoot .gxl .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}#gammaRoot .gxl .tile{border:1px solid var(--line);border-radius:7px;background:var(--panel);padding:8px 10px 9px;min-width:0;position:relative}#gammaRoot .gxl .tile.pick{cursor:pointer}#gammaRoot .gxl .tile.pick:hover{border-color:var(--line2)}#gammaRoot .gxl .tile.sel{border-color:#e0e5e7;box-shadow:inset 0 0 0 1px #e0e5e7}#gammaRoot .gxl .tile.gold{border-color:var(--gold)}#gammaRoot .gxl .tile.sel.gold{box-shadow:inset 0 0 0 1px var(--gold);border-color:#e0e5e7}#gammaRoot .gxl .tile .tt{display:flex;justify-content:space-between;gap:6px;font:600 13px var(--sans)}#gammaRoot .gxl .tile .tt span{font:600 12.5px var(--sans);color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gammaRoot .gxl .tile .big{font:600 23px/1.2 var(--sans);margin:3px 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}#gammaRoot .gxl .tile .big small{font:600 13px var(--sans)}#gammaRoot .gxl .tile .ln{font:600 13px/1.5 var(--sans);color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gammaRoot .gxl .tile .ln b{color:var(--text)}#gammaRoot .gxl .pbar{position:relative;height:5px;background:#444b52;border-radius:2px;margin:5px 0 2px}#gammaRoot .gxl .pbar i{position:absolute;top:-2px;width:2px;height:9px;background:#e0e5e7}#gammaRoot .gxl .pbar.g i{background:var(--gold);width:3px}#gammaRoot .gxl .spark{display:block;width:100%;height:30px;margin-top:4px}#gammaRoot .gxl .up{color:var(--green)}#gammaRoot .gxl .dn{color:var(--red)}#gammaRoot .gxl .panel{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 12px 12px;min-width:0}#gammaRoot .gxl .ph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:6px}#gammaRoot .gxl .ph .l{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}#gammaRoot .gxl .src{font:600 12.5px var(--sans);color:var(--text2);border:1px solid var(--line2);border-radius:3px;padding:0 5px;white-space:nowrap}#gammaRoot .gxl .seg{display:inline-flex;border:1px solid var(--line2);border-radius:5px;overflow:hidden}#gammaRoot .gxl .seg button{background:transparent;border:0;padding:4px 9px;font:600 13px var(--sans);cursor:pointer;color:var(--text2);white-space:nowrap}#gammaRoot .gxl .seg button.on{background:#24272b;color:var(--text)}#gammaRoot .gxl .grid-lens{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:10px;margin-bottom:10px;align-items:start}#gammaRoot .gxl .grid-2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-bottom:10px;align-items:start}#gammaRoot .gxl .side{display:grid;gap:10px;min-width:0}#gammaRoot .gxl .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font:600 13px var(--sans);color:var(--text2);margin-top:6px}#gammaRoot .gxl .legend span{white-space:nowrap;display:inline-flex;align-items:center;gap:5px}#gammaRoot .gxl .sw{display:inline-block;width:18px;height:0;border-top:2px solid}#gammaRoot .gxl .note{font:500 13px/1.45 var(--sans);color:var(--text2);margin-top:6px}#gammaRoot .gxl .note b{color:var(--text)}#gammaRoot .gxl .tw{overflow:auto;min-width:0}#gammaRoot .gxl table{border-collapse:collapse;width:100%;font:600 13px/1.25 var(--sans);font-variant-numeric:tabular-nums}#gammaRoot .gxl th,#gammaRoot .gxl td{padding:5px 7px;text-align:right;border-bottom:1px solid var(--line-mid);white-space:nowrap;color:var(--text)}#gammaRoot .gxl thead th{font:600 12.5px/1.2 var(--sans);color:var(--text2);vertical-align:bottom;position:sticky;top:0;background:var(--panel);z-index:2}#gammaRoot .gxl thead th small{display:block;font:600 12px/1.25 var(--sans);color:var(--text2)}#gammaRoot .gxl th.l,#gammaRoot .gxl td.l{text-align:left}#gammaRoot .gxl td.v{position:relative}#gammaRoot .gxl td.v i{position:absolute;right:5px;bottom:2px;height:3px;border-radius:1px;opacity:.95}#gammaRoot .gxl td.p{color:var(--green)}#gammaRoot .gxl td.n{color:var(--red)}#gammaRoot .gxl td.p i{background:var(--green)}#gammaRoot .gxl td.n i{background:var(--red)}#gammaRoot .gxl tr.goldrow td,#gammaRoot .gxl tr.goldrow th{background:var(--gold-fill)}#gammaRoot .gxl tr.goldrow th:first-child,#gammaRoot .gxl tr.goldrow td:first-child{box-shadow:inset 3px 0 0 var(--gold)}#gammaRoot .gxl td.goldcell{background:var(--gold-fill);box-shadow:inset 3px 0 0 var(--gold)}#gammaRoot .gxl tr.spot td{border-bottom:1px solid #e0e5e7}#gammaRoot .gxl .role{display:inline-block;margin-left:5px;padding:0 4px;border:1px solid var(--line2);border-radius:3px;font:600 11.5px/1.45 var(--sans);letter-spacing:0;color:var(--text)}#gammaRoot .gxl .role.cw{border-color:var(--green)}#gammaRoot .gxl .role.pw{border-color:var(--red)}#gammaRoot .gxl .role.fl{border-style:dotted;border-color:#e0e5e7}#gammaRoot .gxl .bkt{display:inline-block;margin-left:5px;padding:0 4px;border:1px solid var(--line2);border-radius:3px;font:600 11.5px/1.45 var(--sans);color:var(--text)}#gammaRoot .gxl .gated{color:var(--text2);font-style:italic;font-weight:600}#gammaRoot .gxl .kv td{padding:5px 6px}#gammaRoot .gxl .kv td.l{white-space:normal;min-width:150px}#gammaRoot .gxl .stick th:first-child,#gammaRoot .gxl .stick td:first-child{position:sticky;left:0;background:var(--panel);z-index:1}#gammaRoot .gxl .stick thead th:first-child{z-index:3}#gammaRoot .gxl .stick tr.goldrow td:first-child,#gammaRoot .gxl .stick tr.goldrow th:first-child{background:#1e1a12}#gammaRoot .gxl .stick tr.selrow th:first-child{background:#1d2126}#gammaRoot .gxl .grid-b{display:grid;grid-template-columns:560px minmax(0,1fr);gap:10px;margin-bottom:10px;align-items:start}#gammaRoot .gxl .stack{display:grid;gap:10px;min-width:0}#gammaRoot .gxl .kv td.l{font:600 13px var(--sans);color:var(--text)}#gammaRoot .gxl .kv td.l small{display:block;font:600 12.5px var(--sans);color:var(--text2)}#gammaRoot .gxl .kv tr.sect td{font:600 12.5px var(--sans);letter-spacing:0;color:var(--text2);padding-top:9px;border-bottom:1px solid var(--line)}#gammaRoot .gxl .mr{border:1px solid var(--line2);border-radius:7px;background:var(--panel2);padding:8px 10px}#gammaRoot .gxl .mr h3{margin:0 0 4px;font:600 12.5px var(--sans);letter-spacing:0;color:var(--text)}#gammaRoot .gxl .mr ol{margin:0;padding-left:18px;font:500 13.5px/1.5 var(--sans)}#gammaRoot .gxl .mr li{margin:3px 0}#gammaRoot .gxl .mr li b{font-family:var(--sans)}#gammaRoot .gxl .mr .why{font:500 13px/1.4 var(--sans);color:var(--text2);margin-top:5px}#gammaRoot .gxl .ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:600 13px var(--sans);color:var(--text2);margin-bottom:8px}#gammaRoot .gxl .ctrl label{display:inline-flex;align-items:center;gap:6px}#gammaRoot .gxl .ctrl select{background:#202428;border:1px solid var(--line2);border-radius:4px;padding:3px 6px;color:var(--text);font:600 13px var(--sans)}#gammaRoot .gxl .chart-host{background:#000;border-radius:6px;min-height:200px}#gammaRoot .gxl svg text{font-family:var(--sans)}#gammaRoot .gxl .foot{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 12px;font:500 13px/1.5 var(--sans);color:var(--text)}#gammaRoot .gxl .foot dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:6px 20px;margin:6px 0 0}#gammaRoot .gxl .foot dt{font:600 13px var(--sans)}#gammaRoot .gxl .foot dd{margin:1px 0 0;color:var(--text2)}#gammaRoot .gxl tr.clk{cursor:pointer}#gammaRoot .gxl tr.clk:hover td{box-shadow:inset 0 999px 0 rgba(255,255,255,.04)}#gammaRoot .gxl tr.selrow th,#gammaRoot .gxl tr.selrow td{background:#1d2126}\n\n@media (max-width:1299px){#gammaRoot .gxl .grid-lens,#gammaRoot .gxl .grid-b{grid-template-columns:minmax(0,1fr)}#gammaRoot .gxl .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}\n@media (max-width:900px){#gammaRoot .gxl .grid-2,#gammaRoot .gxl .grid-b{grid-template-columns:minmax(0,1fr)}#gammaRoot .gxl .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media (max-width:900px){#gammaRoot .gxl .legend span,#gammaRoot .gxl .src{white-space:normal;min-width:0;max-width:100%}}\n@media (max-width:560px){#gammaRoot .gxl .gx-unused{padding:8px 8px 24px}#gammaRoot .gxl h1{font-size:20px}#gammaRoot .gxl .tiles{grid-template-columns:minmax(0,1fr)}#gammaRoot .gxl .tile .big{font-size:20px}#gammaRoot .gxl .panel{padding:8px}#gammaRoot .gxl .badges{flex-basis:100%}#gammaRoot .gxl .head-main{flex-basis:100%}#gammaRoot .gxl th,#gammaRoot .gxl td{padding:4px 5px;font-size:11.5px}#gammaRoot .gxl .seg button{padding:4px 7px}#gammaRoot .gxl .hide-n{display:none}\n}\n\n#gammaRoot{background:#191c1f;color:var(--text);font:500 13px/1.4 var(--sans);padding:12px 14px 30px;max-width:1920px;margin:0 auto}\n#gammaRoot .gxl em.bkt{font-style:normal}\n#gammaRoot .gx-err{border:1px solid var(--line2);border-radius:6px;padding:10px 12px;color:var(--text)}\n#gammaRoot .gxl input.gx-in{background:#202428;border:1px solid var(--line2);border-radius:4px;padding:3px 6px;color:var(--text);font:600 13px var(--sans);width:90px;text-transform:none}\n#gammaRoot .gxl .gx-warn{border:1px solid var(--line2);border-radius:6px;padding:7px 10px;margin-bottom:8px;font:600 13px var(--sans);color:var(--text)}\n\n/* board skin v2 (Oct 19 2026): Deep-view tables match the kit .t table; kit classes that share a legacy name must not leak in */\n#gammaRoot .gxl table{font:600 14px/1.3 var(--sans)}\n#gammaRoot .gxl th,#gammaRoot .gxl td{padding:7px 10px;border-bottom:1px solid #30353a}\n#gammaRoot .gxl thead th{font:600 12.5px/1.25 var(--sans);background:#202428;border-bottom:1px solid #444b52}\n#gammaRoot .gxl thead th small{font:400 12px/1.3 var(--sans)}\n#gammaRoot .gxl .kv td.l small{font:400 12.5px/1.3 var(--sans)}\n#gammaRoot .gxl .note{max-width:none}\n#gammaRoot .gxl .seg{padding:0;gap:0;background:transparent}\n#gammaRoot .gxl .gx-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}\n#gammaRoot .gxl .gx-head h2{margin:0 0 4px}\n#gammaRoot .sk .deep > .body.gxl{padding-top:14px}\n#gammaRoot .sk .t tbody th .chip{vertical-align:2px}\n#gammaRoot .sk .t td small{display:block}\n@media (max-width:560px){#gammaRoot .gxl th,#gammaRoot .gxl td{padding:5px 6px;font-size:12.5px}}\n\n#gammaRoot .gxl .grid-b.gx-solo{grid-template-columns:minmax(0,1fr)}\n#gammaRoot details.gx-fold{margin:0 0 10px;border:1px solid #30353a;border-radius:6px;background:#191c1f}\n#gammaRoot details.gx-fold>summary{padding:9px 12px;cursor:pointer;color:#e0e5e7;font-weight:600;font-size:14px}\n#gammaRoot details.gx-fold>summary span{margin-left:6px;color:#bec7cd;font-weight:400;font-size:13px}\n#gammaRoot details.gx-fold[open]>summary{border-bottom:1px solid #30353a}\n#gammaRoot details.gx-fold>.gx-fold-b>.panel{border:0;margin:0}\n\n#gammaRoot .sk .tile .k{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}\n";
 // RC Nov 13 2026 (open-by-default layout): scoped to #gammaRoot, kit tokens only, no shared CSS touched.
 export const CSS_RC = `
@@ -296,126 +297,32 @@ function drawChart() {
   const S = seriesFor(state.sym, state.sess);
   const C = S.day;
   if (!C.length) { host.innerHTML = '<div class="note" style="padding:20px">' + (BARS.err ? '2m bars unavailable (' + esc(BARS.err) + ').' : BARS.loading ? 'Loading 2m bars…' : 'No 2m bars for this session.') + '</div>'; return; }
+  // V2.25.0: drawn by the TradingView carbon-copy renderer (tv-chart.mjs): candles, EMA 8, BB 20,2, VWAP, volume pane, High / Low
+  // tags, last-price tag, 12-hour MT axis. The wall levels are flat lines at the latest build's value (the stepped history
+  // lives in the Reference fold); a level far outside the day's range is named in the note instead of squashing the candles.
   const W = Math.max(340, host.clientWidth), narrow = W < 700;
   const H = narrow ? 470 : Math.round(Math.min(780, Math.max(560, W * 0.52)));
-  const PL = 6, PR = narrow ? 118 : 132, PT = narrow ? 40 : 24, PB = 22, VOL = narrow ? 56 : 84, GAP = 8;
-  const plotW = W - PL - PR, priceH = H - PT - PB - VOL - GAP;
-  const step = 120000;
-  const t0 = et0400(state.sess);
-  const t1 = t0 + 16 * 3600e3;
-  const tEnd = t1 + 12 * step; // N6: 12 empty bars right of the newest one (TradingView rightOffset)
-  const x = (ms) => PL + ((ms - t0) / (tEnd - t0)) * plotW;
   const { snaps, carried } = levelSteps(t, state.sess);
   const last = snaps[snaps.length - 1] || {};
   const anchor = state.sess === M.levels_for_session ? t.close : S.prevClose; // implied-move anchor = prior close
   const im = isNum(t.imove_1d_pct) && isNum(anchor) ? anchor * t.imove_1d_pct / 100 : null;
-  // range
-  const cLo = Math.min(...C.map((c) => c.l)), cHi = Math.max(...C.map((c) => c.h)), span = cHi - cLo || cHi * 0.01;
-  const ind = C.flatMap((c) => [c.bbU, c.bbL, c.ema, c.vwap]).filter(isNum);
-  let lo = Math.max(cLo - span * 0.25, Math.min(cLo, ...ind)), hi = Math.min(cHi + span * 0.25, Math.max(cHi, ...ind));
-  const LV = [];
-  const add = (key, label, color, dash, w) => {
-    const segs = []; snaps.forEach((s, i) => { const v = s[key]; const st = Math.max(t0, Date.parse(s.spot_asof)); const en = i < snaps.length - 1 ? Math.max(t0, Date.parse(snaps[i + 1].spot_asof)) : t1; if (isNum(v)) segs.push([carried ? t0 : st, en, v]); });
-    const cur = last[key];
-    LV.push({ key, label, color, dash, w, segs, cur, n: snaps.length });
+  const cLo = Math.min(...C.map((c) => c.l)), cHi = Math.max(...C.map((c) => c.h)), span = cHi - cLo || cHi * 0.01, reach = span * 0.6;
+  const lvDefs = [['cw', 'CALL WALL', '#51c083', '7 4'], ['pw', 'PUT WALL', '#e17272', '7 4'], ['flip', 'FLIP', '#e0e5e7', '2 3'], ['abs', 'ABS-γ', '#b9c0c7', '9 3 2 3']];
+  const levels = [], off = [];
+  const addLv = (v, label, color, dash) => {
+    if (!isNum(v)) return;
+    if (v > cHi + reach) off.push(`${label} ${px(v)} is above the chart`); else if (v < cLo - reach) off.push(`${label} ${px(v)} is below the chart`);
+    else levels.push({ price: v, label, color, textColor: '#000000', dash, inScale: true });
   };
-  add('cw', 'CALL WALL', '#51c083', '7 4', 1.6);
-  add('pw', 'PUT WALL', '#e17272', '7 4', 1.6);
-  add('flip', 'FLIP', '#e0e5e7', '2 3', 1.5);
-  add('abs', 'ABS-γ', '#b9c0c7', '9 3 2 3', 1.2);
-  const reach = span * 0.6;
-  for (const L of LV) for (const s of L.segs) if (s[2] >= cLo - reach && s[2] <= cHi + reach) { lo = Math.min(lo, s[2]); hi = Math.max(hi, s[2]); }
-  if (im) { const a = anchor - im, b = anchor + im; if (a >= cLo - reach) lo = Math.min(lo, a); if (b <= cHi + reach) hi = Math.max(hi, b); }
-  const pad = (hi - lo) * 0.05; lo -= pad; hi += pad;
-  const y = (p) => PT + (1 - (p - lo) / (hi - lo)) * priceH;
-  const slot = plotW * step / (tEnd - t0), bw = Math.max(1, Math.min(9, slot * 0.68));
-  const volTop = PT + priceH + GAP, volBase = volTop + VOL, vMax = Math.max(...C.map((c) => c.v), 1);
-  let shade = '', run = null;
-  for (let m = t0; m <= t1; m += step) { const ext = isExt(m) && m < t1; if (ext && run == null) run = m; if ((!ext || m >= t1) && run != null) { shade += `M${x(run).toFixed(1)} ${PT}H${x(m).toFixed(1)}V${volBase}H${x(run).toFixed(1)}z`; run = null; } }
-  let wu = '', wd = '', bu = '', bd = '', vu = '', vd = '';
-  for (const c of C) {
-    const cx = x(c.t + step / 2).toFixed(1), up = c.c >= c.o, top = y(Math.max(c.o, c.c)), bot = y(Math.min(c.o, c.c)), bh = Math.max(0.8, bot - top);
-    const body = `M${(cx - bw / 2).toFixed(1)} ${top.toFixed(1)}h${bw.toFixed(1)}v${bh.toFixed(1)}h${(-bw).toFixed(1)}z`;
-    if (up) { wu += `M${cx} ${y(c.h).toFixed(1)}V${top.toFixed(1)}M${cx} ${(top + bh).toFixed(1)}V${y(c.l).toFixed(1)}`; bu += body; } else { wd += `M${cx} ${y(c.h).toFixed(1)}V${y(c.l).toFixed(1)}`; bd += body; }
-    const vb = `M${(cx - bw / 2).toFixed(1)} ${volBase}h${bw.toFixed(1)}v${(-(c.v / vMax) * (VOL - 4)).toFixed(1)}h${(-bw).toFixed(1)}z`;
-    if (up) vu += vb; else vd += vb;
-  }
-  const line = (k) => { let d = '', pen = false; for (const c of C) { const v = c[k]; if (!isNum(v)) { pen = false; continue; } d += `${pen ? 'L' : 'M'}${x(c.t + step / 2).toFixed(1)} ${y(v).toFixed(1)}`; pen = true; } return d; };
-  const ref = isNum(S.prevClose) && state.sess !== M.levels_for_session ? S.prevClose : (state.sess === M.levels_for_session ? t.close : C[0].o);
-  const dayHi = cHi, dayLo = cLo;
-  const tagYs = [dayHi, dayLo].map(y);
-  const st = niceStep(hi - lo, narrow ? 7 : 10);
-  let grid = '';
-  for (let p = Math.ceil(lo / st) * st; p <= hi; p += st) {
-    const yy = y(p); if (yy < PT + 6 || tagYs.some((ty) => Math.abs(ty - yy) < 13)) continue;
-    const pct = (p / ref - 1) * 100;
-    grid += `<path d="M${PL} ${yy.toFixed(1)}H${PL + plotW}" stroke="#1c1c1c"/><text x="${W - PR + 6}" y="${(yy + 4).toFixed(1)}" fill="#d6dae0">${px(p)}</text><text x="${W - 4}" y="${(yy + 4).toFixed(1)}" text-anchor="end" fill="#8fb0ff">${pc(pct, Math.abs(pct) < 10 ? 2 : 1)}</text>`;
-  }
-  // time axis (MT)
-  let tax = '';
-  const hrStep = narrow ? 4 : 2;
-  for (let m = t0; m <= t1; m += 3600e3) { const mtH = Number(mtT.format(new Date(m)).slice(0, 2)) % 24; if (mtH % hrStep) continue; if (x(m) < PL + 18 || x(m) > PL + plotW - 18) continue; tax += `<path d="M${x(m).toFixed(1)} ${PT}V${volBase}" stroke="#121212"/><text x="${x(m).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#d6dae0">${hm12(mtH, 0, { compact: true })}</text>`; }
-  // levels (step lines from the intraday builds), tags on the right
-  let lv = '', ltags = '', offTop = [], offBot = [];
-  const tagRows = [];
-  for (const L of LV) {
-    if (!L.segs.length) continue;
-    let d = '';
-    for (const [a, b, v] of L.segs) { if (v < lo || v > hi) continue; d += `M${x(a).toFixed(1)} ${y(v).toFixed(1)}H${x(b).toFixed(1)}`; }
-    // vertical joins between steps
-    for (let i = 1; i < L.segs.length; i++) { const p0 = L.segs[i - 1], p1 = L.segs[i]; if (p0[1] === p1[0] && p0[2] !== p1[2] && p0[2] >= lo && p0[2] <= hi && p1[2] >= lo && p1[2] <= hi) d += `M${x(p1[0]).toFixed(1)} ${y(p0[2]).toFixed(1)}V${y(p1[2]).toFixed(1)}`; }
-    if (d) lv += `<path d="${d}" fill="none" stroke="${L.color}" stroke-width="${L.w}" stroke-dasharray="${L.dash}" opacity="${carried ? .8 : 1}"/>`;
-    const v = L.cur; if (!isNum(v)) continue;
-    const dxATR = (v - t.spot) / t.atr14;
-    const txt = `${L.label} ${px(v)} · ${xx(dxATR)} ATR`;
-    if (v > hi) offTop.push({ txt: '\u2191 ' + txt + ' (off chart)', c: L.color });
-    else if (v < lo) offBot.push({ txt: '\u2193 ' + txt + ' (off chart)', c: L.color });
-    else tagRows.push({ y: y(v), txt, c: L.color, v });
-  }
-  if (im) {
-    for (const [v, nm] of [[anchor + im, 'IMPL +1σ'], [anchor - im, 'IMPL −1σ']]) {
-      if (v > hi) { offTop.push({ txt: `\u2191 ${nm} ${px(v)} (off chart)`, c: '#bec7cd' }); continue; }
-      if (v < lo) { offBot.push({ txt: `\u2193 ${nm} ${px(v)} (off chart)`, c: '#bec7cd' }); continue; }
-      lv += `<path d="M${PL} ${y(v).toFixed(1)}H${PL + plotW}" stroke="#bec7cd" stroke-width="1" stroke-dasharray="1 4" opacity=".9"/>`;
-      tagRows.push({ y: y(v), txt: `${nm} ${px(v)} · ±${pc(t.imove_1d_pct, 2, false)}`, c: '#bec7cd', v, dim: true });
-    }
-  }
-  // de-collide right-edge labels
-  tagRows.sort((a, b) => a.y - b.y);
-  let lastY = -99;
-  for (const r of tagRows) { r.ly = Math.max(r.y - 4, lastY + 14); lastY = r.ly; }
-  for (const r of tagRows) {
-    const tx = PL + plotW - 6;
-    ltags += `<text x="${tx}" y="${r.ly.toFixed(1)}" text-anchor="end" fill="${r.c === '#e17272' ? '#f0aaa8' : r.c === '#51c083' ? '#a2d7bd' : '#e0e5e7'}" stroke="#000" stroke-width="3" paint-order="stroke" font-size="${narrow ? 10 : 11}" font-weight="700">${esc(narrow ? r.txt.replace(/ · .*ATR/, '') : r.txt)}</text>`;
-    ltags += `<rect x="${W - PR + 1}" y="${(r.y - 8).toFixed(1)}" width="${PR - 2}" height="16" rx="2" fill="#000" stroke="${r.c}"/><text x="${W - PR + 6}" y="${(r.y + 4).toFixed(1)}" fill="#fff">${px(r.v)}</text>`;
-  }
-  offTop.forEach((o, i) => { ltags += `<text x="${PL + 12}" y="${PT + 14 + i * 14}" text-anchor="start" fill="#e0e5e7" stroke="#000" stroke-width="3" paint-order="stroke" font-size="${narrow ? 10 : 11}" font-weight="700">${esc(o.txt)}</text><rect x="${PL + 6}" y="${PT + 6 + i * 14}" width="3" height="10" fill="${o.c}"/>`; });
-  offBot.forEach((o, i) => { ltags += `<text x="${PL + 12}" y="${PT + priceH - 6 - i * 14}" text-anchor="start" fill="#e0e5e7" stroke="#000" stroke-width="3" paint-order="stroke" font-size="${narrow ? 10 : 11}" font-weight="700">${esc(o.txt)}</text><rect x="${PL + 6}" y="${PT + priceH - 15 - i * 14}" width="3" height="10" fill="${o.c}"/>`; });
-  // build markers (when each level set was computed)
-  let marks = '';
-  if (!carried) for (const s of snaps) { const ms = Date.parse(s.spot_asof); if (ms < t0) continue; marks += `<path d="M${x(ms).toFixed(1)} ${PT + priceH}l-4 7h8z" fill="#bec7cd"><title>build ${tMT(Date.parse(s.built_at))} · spot ${tMT(ms)}</title></path>`; }
-  const hiTag = (lbl, p) => `<rect x="${W - PR + 1}" y="${(y(p) - 8).toFixed(1)}" width="${PR - 2}" height="16" rx="2" fill="#1b2a55"/><text x="${W - PR + 6}" y="${(y(p) + 4).toFixed(1)}" fill="#fff">${lbl} ${px(p)}</text>`;
-  const vwEnd = C[C.length - 1].vwap;
-  const head = `${state.sym} · 2m · ${dayLbl(state.sess)} · ${tMT(t0).replace(' MT', '')}–${tMT(t1).replace(' MT', '')} MT`;
-  const headInd = narrow ? '' : `<tspan fill="#8fb0ff" font-weight="600"> · VWAP ${px(vwEnd)}</tspan><tspan fill="#ff9800" font-weight="600"> · EMA 8</tspan><tspan fill="#c77ddf" font-weight="600"> · BB 20,2</tspan>`;
-  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(head)}" style="display:block;background:#000;border-radius:6px" font-size="${narrow ? 10.5 : 11.5}">
-    <defs><clipPath id="gxcp"><rect x="${PL}" y="${PT}" width="${plotW}" height="${priceH}"/></clipPath></defs>
-    <path d="${shade}" fill="#141414"/>${tax}${grid}
-    <path d="M${PL} ${volTop - GAP / 2}H${PL + plotW}" stroke="#2a2a2a"/>
-    <path d="${vu}" fill="#1f8a4c"/><path d="${vd}" fill="#a8283a"/>
-    <g clip-path="url(#gxcp)" fill="none">${lv}
-      <path d="${line('bbU')}" stroke="#a23bc4" stroke-width="1.2"/><path d="${line('bbL')}" stroke="#a23bc4" stroke-width="1.2"/>
-      <path d="${line('vwap')}" stroke="#2f55d4" stroke-width="1.7"/><path d="${line('ema')}" stroke="#ff9800" stroke-width="1.3"/>
-      <path d="${wu}" stroke="#26c16a" stroke-width="1"/><path d="${wd}" stroke="#f23645" stroke-width="1"/>
-      <path d="${bu}" stroke="#26c16a" stroke-width="1"/><path d="${bd}" fill="#f23645"/></g>
-    ${marks}${ltags}${hiTag('High', dayHi)}${hiTag('Low', dayLo)}
-    <text x="${PL + 4}" y="15" fill="#e0e5e7" font-weight="700">${esc(head)}${headInd}</text>
-    <text x="${narrow ? PL + 4 : W - 4}" y="${narrow ? 31 : 15}" text-anchor="${narrow ? 'start' : 'end'}" fill="#8fb0ff">% vs prior close ${px(ref)}</text>
-    <text x="${PL + 4}" y="${volTop + 12}" fill="#d6dae0">Vol</text>
-  </svg>`;
+  for (const [k, label, color, dash] of lvDefs) addLv(last[k], label, color, dash);
+  if (im) { addLv(anchor + im, 'IMPL +1σ', '#bec7cd', '1 4'); addLv(anchor - im, 'IMPL −1σ', '#bec7cd', '1 4'); }
+  const first = S.all.indexOf(C[0]), end = first + C.length;
+  const out = renderTvChart({ bars: S.all, tf: '2m', width: W, height: H, view: { count: C.length, offset: S.all.length - end }, levels, ticker: state.sym, pct: null });
+  host.innerHTML = out.svg.replace(` width="${W}" height="${H}"`, ` width="100%" style="display:block;border-radius:6px" preserveAspectRatio="xMinYMin meet"`);
+  const offTxt = off.length ? ` Off the chart: ${off.join('; ')}.` : '';
   $('#gxChartNote').innerHTML = carried
-    ? `<b>No build ran for ${dayLbl(state.sess)}.</b> Level lines are carried from the last build (${dMT(Date.parse(last.built_at))} ${tMT(Date.parse(last.built_at))}) and drawn flat. Implied-move band anchored on the prior close ${px(anchor)} with the ${dayLbl(M.vol_asof)} IV.`
-    : `Level lines step at each build that day (▲ under the price pane = spot time of a build, ${snaps.length} builds on this session's levels). Implied-move band = prior close ${px(anchor)} ± ${pc(t.imove_1d_pct, 3, false)} (ATM IV ${pc(t.iv_atm_pct, 1, false)} ÷ √252, measured ${tMT(spotMs)}).`;
+    ? `<b>No build ran for ${dayLbl(state.sess)}.</b> Level lines are carried from the last build (${dMT(Date.parse(last.built_at))} ${tMT(Date.parse(last.built_at))}) and drawn flat. Implied-move band anchored on the prior close ${px(anchor)} with the ${dayLbl(M.vol_asof)} IV.${offTxt}`
+    : `Level lines are the latest build's values drawn flat across the day (${snaps.length} builds on this session's levels; the step history is in the Reference fold). Implied-move band = prior close ${px(anchor)} ± ${pc(t.imove_1d_pct, 3, false)} (ATM IV ${pc(t.iv_atm_pct, 1, false)} ÷ √252, measured ${tMT(spotMs)}).${offTxt}`;
 }
 
 // ---------- key levels + MR read ----------
