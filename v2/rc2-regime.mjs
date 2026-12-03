@@ -2,10 +2,10 @@
 // TR8 period pills on that table (YCharts), TR4 futures positioning by trader class (CFTC TFF / disaggregated),
 // TR5 event odds with 24h change + 24h volume (Polymarket / Kalshi). TR3 (n per horizon) lives in regime-tab.mjs.
 // Standalone: reads static feeds only (no Supabase), renders into #r2Regime above the V2.20.0 Regime surface.
-import { esc, finite, fPct, fX, fP, fPp, fUsd, fBig, fInt, ud, isExt, dLabel, mtTime, candleChart, stretchSeries, loadJson, mountHost, sortBy } from './rc2-t1-lib.mjs?v=V2.25.2';
-import * as SF from './spec-feeds.mjs?v=V2.25.2';
+import { esc, finite, fPct, fX, fP, fPp, fUsd, fBig, fInt, ud, isExt, dLabel, mtTime, candleChart, stretchSeries, loadJson, mountHost, sortBy } from './rc2-t1-lib.mjs?v=V2.25.3';
+import * as SF from './spec-feeds.mjs?v=V2.25.3';
 
-import { infoChip } from './info-chip.mjs?v=V2.25.2';
+import { infoChip } from './info-chip.mjs?v=V2.25.3';
 export const PERIODS = [['1d', '1D'], ['1w', '1W'], ['1m', '1M'], ['3m', '3M'], ['ytd', 'YTD']];
 export const MACRO_TOPICS = ['fomc-decision', 'cpi-inflation', 'jobs-payrolls', 'gdp-growth', 'pce-inflation'];
 const LS = 'rc2.regime';
@@ -89,6 +89,6 @@ async function boot() {
     const p = ev.target.closest('[data-r2-per]'); if (p) { st.period = p.dataset.r2Per; save(st); host.querySelector('[data-r2-table]').innerHTML = renderSectorTable(D, st.period, st.sym); return; }
     const r = ev.target.closest('[data-r2-sym]'); if (r) pick(r.dataset.r2Sym);
   });
-  host.addEventListener('keydown', (ev) => { const r = ev.target.closest?.('[data-r2-sym]'); if (r && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); pick(r.dataset.r2Sym); } });
+  host.addEventListener('keydown', (ev) => { const r = ev.target.closest?.('[data-r2-sym]'); if (r && ev.key === 'Enter') { ev.preventDefault(); pick(r.dataset.r2Sym); } });
 }
 if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot(); }

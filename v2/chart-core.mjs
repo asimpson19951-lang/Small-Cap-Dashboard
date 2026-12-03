@@ -17,7 +17,7 @@
 // Module charts keep returning their own static SVG string (the no-JS / node fallback); they add
 // data-tvc="<id>" via registerChart(), and the hydrator below swaps that static SVG for the shared interactive chart.
 
-import { renderTvChart, indicators as tvIndicators } from './tv-chart.mjs?v=V2.25.2';
+import { renderTvChart, indicators as tvIndicators } from './tv-chart.mjs?v=V2.25.3';
 
 export const CHART_TOKENS = Object.freeze({
   bg: '#000000',          // pane
@@ -475,7 +475,14 @@ export function attachChart(host, rawBars, opts = {}) {
   const st = { ...(prev || {}), key, bars, tf, opts, view, ind: indicators(bars, tf), tvInd: null };
   host.__tvc = st;
   host.classList?.add('tvc-host');
-  if (!bars.length) { host.innerHTML = '<div class="empty-state">No bars returned.</div>'; return st; }
+  host.__tvcWant = tf; // F13: the newest timeframe asked for; a slower earlier switchTf must not paint over it
+  if (!bars.length) {
+    // F15: keep the timeframe chips so the user can pick another one; drop the old picture's geometry so wheel/drag do nothing
+    st.layout = null; st.size = null;
+    host.innerHTML = '<div class="empty-state">No bars returned.</div>' + toolbar(st);
+    if (hasDom()) wire(host);
+    return st;
+  }
   draw(host);
   if (hasDom()) wire(host);
   return st;
@@ -498,6 +505,7 @@ function clampView(st) {
 
 function draw(host) {
   const st = host.__tvc;
+  if (!st.bars.length) return; // F15: nothing to draw on an empty chart (reset / auto / resize can reach here)
   clampView(st);
   const width = Math.max(240, Math.floor(host.clientWidth || st.opts.width || 640));
   const height = Math.max(160, Math.floor(host.clientHeight || st.opts.height || 320));
@@ -555,17 +563,21 @@ function reset(host) {
 }
 
 async function switchTf(host, tf) {
-  const st = host.__tvc; if (!st || tf === st.tf) return;
+  const st = host.__tvc; if (!st) return;
+  if (!st.opts.onTimeframe) return;
+  host.__tvcWant = tf; // F13: set before the same-timeframe early return, so a click back to the drawn timeframe cancels a slower pending pick
+  if (tf === st.tf && !host.__tvcBusy) return; // same timeframe and nothing pending: nothing to do. With a pick pending, re-run so the shared timeframe goes back to this one too
   const fetcher = st.opts.onTimeframe;
-  if (!fetcher) return;
   host.classList.add('tvc-loading');
+  host.__tvcBusy = (host.__tvcBusy || 0) + 1;
   try {
     const bars = await fetcher(tf);
+    if (host.__tvcWant !== tf) return; // a newer pick owns the chart now
     if (Array.isArray(bars)) attachChart(host, bars, { ...st.opts, tf });
   } catch (e) {
     const note = host.querySelector('.tvc-help');
     if (note) note.title = `${TF_LABEL[tf] || tf} bars unavailable: ${e?.message || e}`;
-  } finally { host.classList.remove('tvc-loading'); }
+  } finally { host.__tvcBusy -= 1; if (!host.__tvcBusy) host.classList.remove('tvc-loading'); }
 }
 
 function wire(host) {

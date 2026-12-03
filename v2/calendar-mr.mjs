@@ -19,10 +19,10 @@ function signed(v, d, unit) {
 export const fmtPct = (v, d = 2) => signed(v, d, '%');
 export const fmtX = (v, d = 2) => signed(v, d, '×');
 export const fmtPlain = (v, d = 1) => (finite(v) ? `${v.toFixed(d)}%` : 'n/a');
-import { foldHead } from './info-chip.mjs?v=V2.25.2';
-import { hm12, mtStamp12, decode as decodeMrMap } from './mr-map.mjs?v=V2.25.2';
+import { foldHead } from './info-chip.mjs?v=V2.25.3';
+import { hm12, mtStamp12, decode as decodeMrMap } from './mr-map.mjs?v=V2.25.3';
 import { isTradingSession, fmtMT12Date } from './market-calendar.mjs';
-import * as SF from './spec-feeds.mjs?v=V2.25.2';
+import * as SF from './spec-feeds.mjs?v=V2.25.3';
 export const mtStamp = (iso) => { const d = new Date(iso); if (Number.isNaN(d.getTime())) return 'n/a'; return mtStamp12(d.getTime()); };
 const filedMt = (f) => { const m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d) ET$/.exec(f || ''); if (!m) return ''; const mins = (+m[4]) * 60 + (+m[5]) - 120; const wrap = mins < 0 ? mins + 1440 : mins; return `${hm12(Math.floor(wrap / 60), wrap % 60)} MT`; };
 export const timingLabel = (x, session) => (x.timing === 'INTRADAY' ? (session === 'BMO' ? 'BMO (8-K in session)' : session === 'AMC' ? 'AMC' : 'time unknown (8-K in session)') : x.timing);
@@ -236,7 +236,7 @@ export function renderPreEr(data, { today, openTicker = null, drill = null, canC
   };
   const row = (x) => {
     const { r, m, rec } = x; const c = r.now || {}; const open = openTicker === r.ticker;
-    return `<tr class="cm-row ${open ? 'open' : ''} ${(c.stretch_pctile <= 5 || c.stretch_pctile >= 95) ? 'ext' : ''}" data-cm-ticker="${esc(r.ticker)}" tabindex="0" aria-expanded="${open}">
+    return `<tr class="cm-row ${open ? 'open' : ''} ${(c.stretch_pctile <= 5 || c.stretch_pctile >= 95) ? 'ext' : ''}" data-cm-ticker="${esc(r.ticker)}" data-walk-row data-walk-focus data-walk-key="${esc(r.ticker)}" tabindex="0" aria-expanded="${open}">
 <td class="l"><div class="cm-bw">${badgeHtml(m)}</div><b>${esc(m.line1)}</b><div class="cm-k sm">${esc(m.line2)}</div>${m.warn ? `<div class="cm-warn">${esc(m.warn)}</div>` : ''}</td>
 <td class="l"><b class="cm-tk">${esc(r.ticker)}</b><div class="cm-k sm">${esc(r.themes.join(', '))}</div></td>
 <td class="l"><div class="cm-sl">Pre-er day</div>${moves(rec.rp.history, 'pre')}<div class="cm-sl">Er day</div>${moves(rec.rp.history, 'react')}<div class="cm-cnt">${rec.count}</div></td>
@@ -284,7 +284,7 @@ ${d4(c.r5, 10)}${d4(c.r20, 20)}<td class="cm-n">${pbar(c.run5_pctile)}</td>${d4(
   const nameRow = (x, cols) => {
     const c = x.r.now || {}; const open = openTicker === x.r.ticker;
     const chart = open && typeof canChart === 'function' && canChart(x.r.ticker) ? ` <button type="button" class="sk-go" data-cm-chart="${esc(x.r.ticker)}">Open on Now ›</button>` : '';
-    return `<tr class="click${open ? ' open' : ''}${isX(c.stretch_pctile) ? ' ext' : ''}" data-cm-ticker="${esc(x.r.ticker)}" tabindex="0" aria-expanded="${open}">${cols(x, c)}</tr>${open ? `<tr class="xrow"><td colspan="9">${drawerHtml(x.r)}${chart}</td></tr>` : ''}`;
+    return `<tr class="click${open ? ' open' : ''}${isX(c.stretch_pctile) ? ' ext' : ''}" data-cm-ticker="${esc(x.r.ticker)}" data-walk-row data-walk-focus data-walk-key="${esc(x.r.ticker)}" tabindex="0" aria-expanded="${open}">${cols(x, c)}</tr>${open ? `<tr class="xrow"><td colspan="9">${drawerHtml(x.r)}${chart}</td></tr>` : ''}`;
   };
   const drillCols = (x, c) => `<th>${esc(x.r.ticker)}<small>${esc(x.r.themes.join(', '))}</small></th><td class="l">${esc(x.m.line1)}<small>${esc(x.m.badge.toLowerCase())}</small></td><td>${x.m.pre ? `${dMd(x.m.pre)}<small>${sessWord(x.m.pre)}</small>` : 'not set'}</td><td class="${ud(c.r5)}">${fmtPct(c.r5)}</td><td class="${ud(c.stretch)}">${fmtX(c.stretch)}</td><td>${pcSk(c.stretch_pctile)}</td>`;
   const D = drill && DRILLS[drill];
@@ -359,7 +359,7 @@ export async function mountCalendarMr(host, { dataUrl = './data/calendar-mr.json
       const tile = ev.target.closest('[data-sk-drill]'); if (tile) { const k = tile.dataset.skDrill; drill = drill === k ? null : k; paint(`[data-sk-drill="${k}"]`); return; }
       const tr = ev.target.closest('[data-cm-ticker]'); if (!tr) return; const t = tr.dataset.cmTicker; const inDrill = !!tr.closest('.drillp'); openTicker = openTicker === t ? null : t; paint(`${inDrill ? '.drillp ' : ''}[data-cm-ticker="${t}"]`);
     };
-    host.onkeydown = (ev) => { if (ev.key !== 'Enter' && ev.key !== ' ') return; const tr = ev.target.closest?.('[data-cm-ticker], [data-sk-drill], .cw-g li[data-ticker]'); if (ev.key === ' ' && tr?.matches?.('.cw-g li[data-ticker]')) return; /* V2.24.1: Space on a name walks the column (app.js), Enter opens */ if (tr && tr === ev.target) { ev.preventDefault(); tr.click(); } };
+    host.onkeydown = (ev) => { if (ev.key !== 'Enter' && ev.key !== ' ') return; const tr = ev.target.closest?.('[data-cm-ticker], [data-sk-drill], .cw-g li[data-ticker]'); if (ev.key === ' ' && !tr?.matches?.('[data-sk-drill]')) return; /* V2.24.1: Space on a name walks the column (app.js), Enter opens */ if (tr && tr === ev.target) { ev.preventDefault(); tr.click(); } };
   } catch (error) {
     host.innerHTML = `<section class="breadth-panel"><div class="loading-card">Pre-earnings block unavailable: ${esc(error?.message || String(error))}</div></section>`;
   }

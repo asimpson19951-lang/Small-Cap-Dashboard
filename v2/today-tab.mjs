@@ -5,7 +5,7 @@
 // and the chart-bars endpoint through window.radarFetchBars. No new backend, no new data file, no secret.
 // Blocks: market line, 1 Watching, 2 Scheduled, 3 My numbers, 4 Ticker box + chart (2M / 10M / 1H / D, the board's shared choice), 5 Why it's moving.
 // Pure helpers are exported and covered by the lab test (tests/today-tab.test.mjs); the DOM part runs only in a browser.
-import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.25.2';
+import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.25.3';
 import { marketSessionClock, isTradingSession, sessionCloseMinute } from './market-calendar.mjs';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
@@ -519,7 +519,7 @@ if (hasDom) {
     el.innerHTML = items.map((n) => {
       const day = mtDay(n.at), when = (day === todayLbl ? '' : day.replace(/^\w+ /, '') + ' ') + mtClock(n.at);
       const title = n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>` : esc(n.title);
-      return `<li data-t="${esc(n.t)}" data-walk-focus tabindex="-1"><span class="tm">${esc(when)}</span><span class="tk">${esc(n.t)}</span><span class="tt" title="${esc(n.title)}">${title}${n.pub ? `<small>${esc(n.pub)}</small>` : ''}</span></li>`;
+      return `<li data-t="${esc(n.t)}" tabindex="-1"><span class="tm">${esc(when)}</span><span class="tk">${esc(n.t)}</span><span class="tt" title="${esc(n.title)}">${title}${n.pub ? `<small>${esc(n.pub)}</small>` : ''}</span></li>`;
     }).join('');
   }
 
@@ -550,7 +550,7 @@ if (hasDom) {
     const sp = ((S.spreads || {}).earnings || []).find((e) => String(e.ticker).toUpperCase() === t);
     if (sp && fin(sp.implied_move_pct) != null) add('Implied ER move', `±${sp.implied_move_pct.toFixed(2)}%`);
     const das = (S.das?.tickers || []).find((x) => String(x.ticker).toUpperCase() === t);
-    if (das) add('Your fills today', `${das.fills} fills · net ${fin(das.net_shares) == null ? 'n/a' : sg(das.net_shares) + Math.abs(das.net_shares) + ' sh'}`);
+    if (das) add('Your fills today', `${fin(das.fills) ?? 'n/a'} fills · net ${fin(das.net_shares) == null ? 'n/a' : sg(das.net_shares) + Math.abs(das.net_shares) + ' sh'}`);
     add('Headlines 24 h', `${freshNews(S.news, [t], Date.now(), 50).length} headlines`);
     return { r, rows };
   }
@@ -576,7 +576,7 @@ if (hasDom) {
       attachChart(host, bars, { tf, ticker: t, key: t, fills: [], note: '' });
     } catch (e) { if (t === S.sel && tf === chartTf()) host.innerHTML = `<div class="chart-error">${esc(e?.message || 'Chart unavailable.')}</div>`; }
   }
-  // V2.25.2: the chart timeframe is the board's one shared choice (app.js state.chartTf, localStorage radar.v2.chartTimeframe).
+  // V2.25.3: the chart timeframe is the board's one shared choice (app.js state.chartTf, localStorage radar.v2.chartTimeframe).
   // The market line above keeps reading 2m prices regardless of this switch.
   const TFS = ['2m', '10m', '1h', 'D'];
   function chartTf() { const v = typeof window.radarChartTf === 'function' ? window.radarChartTf() : '2m'; return TFS.includes(v) ? v : '2m'; }
@@ -590,7 +590,7 @@ if (hasDom) {
     if (S.overlay) ensureDayBars([t]);
     if (chart) paintChart(true);
   }
-  function paintWatchSel() { document.querySelectorAll('#view-today tr[data-t]').forEach((tr) => tr.classList.toggle('sel', tr.dataset.t === S.sel)); }
+  function paintWatchSel() { document.querySelectorAll('#tdWt tr[data-t]').forEach((tr) => tr.classList.toggle('sel', tr.dataset.t === S.sel)); }
 
   function layout() {
     const g = $('tdGrid'), panel = $('view-today'); if (!g || !panelShown(panel)) return;

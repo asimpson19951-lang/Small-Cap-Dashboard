@@ -1,26 +1,26 @@
 import { TI_DEFAULT_SORT, tiTimestamp } from './ti-sort.mjs?v=V2.16.2';
-import { attachChart, CHART_TIMEFRAMES, normalizeBars } from './chart-core.mjs?v=V2.25.2';
-import { contextHtml, dataFromRow } from './calendar-context.mjs?v=V2.25.2';
-import { WALK_ROW_SELECTOR, walkList } from './list-walk.mjs?v=V2.25.2';
+import { attachChart, CHART_TIMEFRAMES, normalizeBars } from './chart-core.mjs?v=V2.25.3';
+import { contextHtml, dataFromRow } from './calendar-context.mjs?v=V2.25.3';
+import { WALK_ROW_SELECTOR, walkList, walkRefocus } from './list-walk.mjs?v=V2.25.3';
 import { dailyMetricDCount, dailyMetricSessionPresentation, marketCollectionPresentation, metricGenerationFreshness, themeContextPresentation } from './evidence-freshness.mjs?v=V2.11.84';
 import { marketSessionClock, previousTradingSession, sessionCloseMinute, tradingSessionGap } from './market-calendar.mjs';
-import { hm12, statusChip } from './mr-map.mjs?v=V2.25.2';
-import { floatVerdict, FLOAT_RULE_NOTE } from './float-rule.mjs?v=V2.25.2';
+import { hm12, statusChip } from './mr-map.mjs?v=V2.25.3';
+import { floatVerdict, FLOAT_RULE_NOTE } from './float-rule.mjs?v=V2.25.3';
 import { bandSortValue, defaultChangeOrder, numeric, wireStockList } from './list-sort.mjs?v=V2.16.2';
 import { formatAtr5d, atr5dTitle } from './atr5d.mjs?v=V2.11.55-LOCAL';
 import { activeRegistryTickers, attentionCoverage, reconcileAttentionCoverage, selectAttentionLane } from './theme-attention-coverage.mjs?v=V2.11.51';
 
-import { defaultChartTicker, etTime, nextThemeSort } from './theme-table.mjs?v=V2.25.2';
-import { buildSectorModel, nextSort as nextSectorSort, renderSectorBoard } from './sector-board.mjs?v=V2.25.2';
-import { enrichRows as enrichSectorRows, renderSectorsInsight, renderSectorsFootnote, barsFreshness, rs1mSnap } from './sectors-tab.mjs?v=V2.25.2';
-import { renderRegimeTab } from './regime-tab.mjs?v=V2.25.2';
+import { defaultChartTicker, etTime, nextThemeSort } from './theme-table.mjs?v=V2.25.3';
+import { buildSectorModel, nextSort as nextSectorSort, renderSectorBoard } from './sector-board.mjs?v=V2.25.3';
+import { enrichRows as enrichSectorRows, renderSectorsInsight, renderSectorsFootnote, barsFreshness, rs1mSnap } from './sectors-tab.mjs?v=V2.25.3';
+import { renderRegimeTab } from './regime-tab.mjs?v=V2.25.3';
 import { IN_PLAY_RULES, normalizeTicker, oneDayAtrMove, scDollarVolume, splitInPlay } from './in-play.mjs?v=V2.11.79';
 import { filterHistory, historyRows, offPeakPct, openRunFor, openRunsByKey, openTickersForBook, pendingTrackCalls, sessionsSinceFlag, sortHistory } from './tracked-runs.mjs?v=V2.11.79';
 import { buildThemeCatalystCompactCoverage, buildThemeCatalystMemberCoverage, buildThemeCatalystSessionChronology, buildThemeCatalystSessions, buildThemeCatalystTape } from './theme-catalyst-tape.mjs?v=V2.11.51';
 import { buildThemeStageReceipt } from './theme-stage-receipt.mjs?v=V2.11.51';
 import { getErData, overlayEarnings, setErData } from './er-overrides.mjs?v=V2.18.0';
 
-import { buildMarketHeatmapModel, mergeMarketHeatmapRows, renderMarketHeatmap } from './market-heatmap.mjs?v=V2.25.2';
+import { buildMarketHeatmapModel, mergeMarketHeatmapRows, renderMarketHeatmap } from './market-heatmap.mjs?v=V2.25.3';
 import { applyThemeQualityEvidence, enrichThemeQualityRows } from './theme-quality-inputs.mjs?v=V2.11.84';
 import { developingWatchInputUnknown, developingWatchReceipt, developingWatchRows, developingWatchStatus, developingWatchTrigger } from './developing-watch.mjs?v=V2.19.0';
 import { dashboardHealthKind, marketHeatmapStaleMessage, sectionWarningKind } from './dashboard-health.mjs?v=V2.11.69';
@@ -5267,10 +5267,17 @@ function updateFreshness(failures = state.lastFailures) {
   setFreshness(kind, `Rows ${relativeTime(latest)}${suffix}`);
 }
 
+// F20 (Dec 3 2026): Gamma and Smart money switch panels in their own modules without state.currentView, so the panel on
+// screen is the truth for "which tab is open".
+const shownView = () => document.querySelector('[data-view-panel]:not([hidden])')?.dataset.viewPanel || state.currentView;
+// F12 (Dec 3 2026): while the Space walk opens rows, history entries are replaced, not pushed (Back never replays a walk).
+let walking = 0;
+if (typeof window !== 'undefined') window.radarWalking = () => walking > 0;
+
 function dashboardHistoryState() {
   return {
     radar: true,
-    view: state.currentView,
+    view: shownView(),
     ticker: state.selected?.ticker || null,
     theme: state.themePageTheme?.name || null,
     themeOverview: state.selectedTheme?.name || null,
@@ -5282,7 +5289,7 @@ function dashboardHistoryState() {
 function writeDashboardHistory({ replace = false } = {}) {
   const payload = dashboardHistoryState();
   if (!replace && window.history.state?.radar && JSON.stringify(window.history.state) === JSON.stringify(payload)) return;
-  const method = replace ? 'replaceState' : 'pushState';
+  const method = replace || walking ? 'replaceState' : 'pushState';
   window.history[method](payload, '', window.location.href);
 }
 
@@ -5309,6 +5316,8 @@ function switchView(view, { history = true, scroll = 'restore' } = {}) {
     updateChartTabs();
     loadChart(state.selected.ticker, state.chartTf);
   }
+  // F14 (Dec 3 2026): the TI chart beside the list follows a timeframe picked on another tab.
+  if (changed && view === 'now' && state.tiChartTicker && els.tiChartHost?.__tvc?.tf !== state.chartTf) loadTiChart(state.tiChartTicker);
   const top = scroll === 'restore' && changed ? (state.viewScroll[view] || 0) : 0;
   window.scrollTo({ top, behavior: top ? 'auto' : 'smooth' });
   if (history) writeDashboardHistory();
@@ -5695,7 +5704,7 @@ async function openRegimeChart(ticker, { history = true, returnFocus = null, ctx
   if (!row) return;
   if (ctxRow !== undefined) state.regimeChartCtx = dataFromRow(ctxRow);
   else if (els.regimeChartModal.hidden || String(ticker).toUpperCase() !== String(state.regimeChartTicker || '').toUpperCase()) state.regimeChartCtx = null;
-  if (ctxRow !== undefined) state.regimeChartRow = ctxRow; else if (!state.regimeChartCtx) state.regimeChartRow = null; // V2.25.2: the row the pop-up opened from, for focus restore after a chip click
+  if (ctxRow !== undefined) state.regimeChartRow = ctxRow; else if (!state.regimeChartCtx) state.regimeChartRow = null; // V2.25.3: the row the pop-up opened from, for focus restore after a chip click
   const active = document.activeElement;
   const activeTickerControl = active?.closest?.(REGIME_TICKER_SCOPE);
   if (returnFocus?.dataset?.ticker) state.regimeChartReturnTicker = returnFocus.dataset.ticker;
@@ -5708,7 +5717,8 @@ async function openRegimeChart(ticker, { history = true, returnFocus = null, ctx
   els.regimeChartModal.hidden = false;
   document.body.style.overflow = 'hidden';
   // V2.24.1 fix 2: a Calendar name keeps focus on its own row, so Space walks down its column (the X is still on Tab).
-  if (ctxRow?.closest?.('#view-calendar') && ctxRow.isConnected) {
+  // F3 (Dec 3 2026): ER moves / History rows ([data-walk-focus]) keep focus the same way, so Space walks on instead of pressing the X.
+  if ((ctxRow?.closest?.('#view-calendar') || ctxRow?.matches?.('[data-walk-focus]')) && ctxRow.isConnected) {
     if (ctxRow.tabIndex < 0 && !ctxRow.hasAttribute('tabindex')) ctxRow.setAttribute('tabindex', '-1');
     ctxRow.focus({ preventScroll: true });
   } else els.detailClose.focus({ preventScroll: true });
@@ -5742,13 +5752,13 @@ function setChartTimeframe(tf) {
   } catch { /* The in-session choice still works when storage is unavailable. */ }
   updateChartTabs();
   updateThemeChartSelection();
-  // V2.25.2: module tabs (today-tab.mjs) repaint their chart from this; read the choice with window.radarChartTf().
+  // V2.25.3: module tabs (today-tab.mjs) repaint their chart from this; read the choice with window.radarChartTf().
   document.dispatchEvent(new CustomEvent('radar:charttf', { detail: { tf } }));
   return true;
 }
 if (typeof window !== 'undefined') {
   window.radarChartTf = () => state.chartTf;
-  // A module switch changes the shared choice only when it differs. The NOW and TI charts redraw on their next view (switchView / openTi).
+  // A module switch changes the shared choice only when it differs. The NOW and TI charts redraw on their next view (switchView, NOW branch).
   window.radarSetChartTf = (tf) => (tf === state.chartTf ? false : setChartTimeframe(tf));
 }
 
@@ -5857,14 +5867,14 @@ function renderCandles(rawBars, tf, host = els.chartHost, ticker = state.selecte
   const missingVolume = valid.filter(bar => chartBarVolume(bar) == null).length;
   const note = [chartAgeReceipt(lastTimestamp, tf), missingVolume ? `${missingVolume} ${missingVolume === 1 ? 'bar has' : 'bars have'} no volume (left blank)` : '', tf === '2m' ? 'Delayed 2-minute evidence — execution stays on DAS.' : ''].filter(Boolean).join(' · ');
   const opts = { tf, ticker, key: ticker, fills: dasFillMarkers(ticker), note };
-  // V2.25.2: the click-away pop-up (Calendar / Regime names) had no timeframe switch; it gets the in-chart chips the TI chart uses,
+  // V2.25.3: the click-away pop-up (Calendar / Regime names) had no timeframe switch; it gets the in-chart chips the TI chart uses,
   // wired to the board's one shared choice. The NOW chart and theme charts keep their own external chips.
   if (host === els.regimeChartHost && ticker) {
     opts.timeframes = CHART_TIMEFRAMES;
     opts.onTimeframe = nextTf => {
       setChartTimeframe(nextTf);
       const req = state.chartRequest;
-      // V2.25.2 red-team fix 1: a late response for a name the pop-up has moved off (or a closed pop-up) is dropped (null = no redraw).
+      // V2.25.3 red-team fix 1: a late response for a name the pop-up has moved off (or a closed pop-up) is dropped (null = no redraw).
       const isLive = () => req === state.chartRequest && !els.regimeChartModal.hidden && state.regimeChartTicker === ticker;
       // Fix 2 (+ round 3): the chip click took focus and the redraw destroys it; after the redraw put it back where Space-walking
       // expects it. A board refresh replaces the Calendar rows, so a detached row is re-found by ticker; the X is focused only for
@@ -5876,7 +5886,7 @@ function renderCandles(rawBars, tf, host = els.chartHost, ticker = state.selecte
         if (r?.isConnected && r.closest?.('#view-calendar')) { state.regimeChartRow = r; if (r.tabIndex < 0 && !r.hasAttribute('tabindex')) r.setAttribute('tabindex', '-1'); r.focus({ preventScroll: true }); }
         else if (!state.regimeChartRow) els.detailClose.focus({ preventScroll: true });
       }, 0);
-      // V2.25.2 red-team fix 1: a late response (or error) for a name the pop-up has moved off, or a closed pop-up, is dropped (null = no redraw).
+      // V2.25.3 red-team fix 1: a late response (or error) for a name the pop-up has moved off, or a closed pop-up, is dropped (null = no redraw).
       return fetchChart(ticker, nextTf).then(bars => {
         if (!isLive()) return null;
         handBackFocus();
@@ -6073,7 +6083,7 @@ document.addEventListener('click', event => {
   if (tickerButton) {
     if (state.selectedTheme) selectThemeChartTicker(tickerButton.dataset.ticker);
     else if (tickerButton.closest('#themeTapeDisclosure')) openRegimeChart(tickerButton.dataset.ticker);
-    else if (state.currentView === 'themes') {
+    else if (shownView() === 'themes') {
       const parentTheme = tickerButton.closest('[data-theme-card]')?.dataset.themeCard;
       if (parentTheme) openThemeOverview(parentTheme, { ticker: tickerButton.dataset.ticker });
       else {
@@ -6081,8 +6091,8 @@ document.addEventListener('click', event => {
         openDetail(tickerButton.dataset.ticker, { history: false });
         writeDashboardHistory();
       }
-    } else if (state.currentView === 'breadth' || state.currentView === 'calendar') openRegimeChart(tickerButton.dataset.ticker, { ctxRow: tickerButton });
-    else if (state.currentView === 'market') {
+    } else if (['breadth', 'calendar', 'spreads', 'history'].includes(shownView())) openRegimeChart(tickerButton.dataset.ticker, { ctxRow: tickerButton }); // F3: ER moves + History rows open the click-away chart (the tab stays)
+    else if (shownView() === 'market') {
       switchView('now', { history: false, scroll: 'top' });
       openDetail(tickerButton.dataset.ticker, { history: false });
       writeDashboardHistory();
@@ -6159,6 +6169,14 @@ els.detailBackdrop.addEventListener('click', () => {
 });
 els.themeOverviewClose.addEventListener('click', closeThemeOverview);
 
+// F1 (Dec 3 2026): after a real mouse click on a filter / timeframe / chart-tab button, the button gives up focus, so the
+// next Space walks the list (list-walk.mjs resumes from the last walked or clicked row). Keyboard presses (detail 0) keep focus.
+document.addEventListener('click', e => {
+  if (!e.detail) return;
+  const b = e.target.closest?.('button, [role="button"]');
+  if (b && !b.matches('[data-view]') && !b.closest(WALK_ROW_SELECTOR)) b.blur();
+}, true); // capture: chart-core's TF chips stopPropagation (chart-core.mjs:600), so a bubble listener never saw them
+
 function typingTarget(element) {
   return ['INPUT', 'TEXTAREA', 'SELECT'].includes(element?.tagName) || element?.isContentEditable === true;
 }
@@ -6177,6 +6195,10 @@ function interactiveSpaceOwner(element) {
 // (no reveal scroll); REGIME / CALENDAR names open the click-away chart; Sectors rows and heat tiles take focus only
 // (Enter expands / opens them); every other module row gets its own click, exactly as a mouse click would.
 function walkActivate(row, ticker) {
+  walking++;
+  try { return walkActivateRow(row, ticker); } finally { walking--; }
+}
+function walkActivateRow(row, ticker) {
   if (row.matches('.discovery-row[data-ticker], .radar-row[data-ticker], .ti-row[data-ticker]') && els.nowView.contains(row)) {
     const kind = row.classList.contains('ti-row') ? '.ti-row' : row.classList.contains('discovery-row') ? '.discovery-row' : '.radar-row';
     const rows = [...row.parentElement.querySelectorAll(`:scope > ${kind}[data-ticker]`)];
@@ -6208,14 +6230,52 @@ function advanceActiveList(delta = 1) {
   return walkList(root, delta, { activate: walkActivate, selectedTicker: state.selected?.ticker });
 }
 
+// The row's own action may re-render its list (now or a moment later): keep the walk and focus on the same row.
+function keepWalkFocus(panel) {
+  const keep = () => { const a = document.activeElement; if (!panel.hidden && (!a || a === document.body || !a.isConnected)) walkRefocus(panel); };
+  keep();
+  [80, 350, 900].forEach(ms => setTimeout(keep, ms));
+}
+
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && state.selectedTheme) { closeThemeOverview(); return; }
   if (event.key === 'Escape' && !els.regimeChartModal.hidden) { closeRegimeChart(); return; }
   if (typingTarget(event.target)) return;
+  // F10 (Dec 3 2026): a module re-render dropped focus to the page; Enter goes to the walked row on the tab in view.
+  if (event.key === 'Enter' && (event.target === document.body || event.target === document.documentElement)) {
+    const panel = document.querySelector('[data-view-panel]:not([hidden])');
+    const walked = panel?.querySelector('[data-walk-current]');
+    if (walked) {
+      event.preventDefault();
+      if (walked.tabIndex < 0 && !walked.hasAttribute('tabindex')) walked.setAttribute('tabindex', '-1');
+      walked.focus({ preventScroll: true });
+      walked.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      keepWalkFocus(panel);
+      return;
+    }
+  }
+  // F10: Enter on the focused walked row: its module (Gamma) re-renders the list on the click, which drops focus to the page.
+  if (event.key === 'Enter' && event.target?.hasAttribute?.('data-walk-current')) {
+    const panel = document.querySelector('[data-view-panel]:not([hidden])');
+    if (panel) keepWalkFocus(panel);
+  }
   // R1: Space walks the Sectors list like every other list; Enter expands a row.
   if (event.key === 'Enter' && event.target?.matches?.('tr[data-sector-row]')) {
     event.preventDefault();
     toggleSectorRow(event.target.dataset.sectorRow);
+    return;
+  }
+  // F17 (Dec 3 2026): Enter on a walked Sectors leader-list ETF does what a click does.
+  if (event.key === 'Enter' && event.target?.matches?.('li[data-sector-row]')) {
+    event.preventDefault();
+    event.target.click();
+    return;
+  }
+  // F2 (Dec 3 2026): Enter opens a focus-only walk row that carries a ticker (Market, ER moves, History), as a click does.
+  // Rows without data-ticker keep their own module Enter handler as the only opener.
+  if (event.key === 'Enter' && !event.defaultPrevented && event.target?.matches?.('[data-walk-focus][data-ticker]')) {
+    event.preventDefault();
+    event.target.click();
     return;
   }
   if ((event.key === 'Enter' || event.key === ' ') && event.target?.matches?.('tr[data-theme-row]')) {
@@ -6226,9 +6286,9 @@ document.addEventListener('keydown', event => {
   if (event.key === ' ') {
     const viewButton = event.target.closest?.('[data-view]');
     // Space on the tab already showing walks its list (a just-clicked tab keeps focus); on another tab it switches.
-    if (viewButton && viewButton.dataset.view !== state.currentView) {
+    if (viewButton && viewButton.dataset.view !== shownView()) {
       event.preventDefault();
-      switchView(viewButton.dataset.view);
+      viewButton.click(); // F19: Gamma / Smart money tabs open through their own click listeners
       return;
     }
     if (!viewButton && interactiveSpaceOwner(event.target)) return;
@@ -6336,7 +6396,7 @@ let mrMapLoad = null;
 function ensureMrMap() {
   if (mrMapLoad) return mrMapLoad;
   const host = document.getElementById('mrMapRoot');
-  mrMapLoad = import('./mr-map.mjs?v=V2.25.2')
+  mrMapLoad = import('./mr-map.mjs?v=V2.25.3')
     .then(mod => mod.mountMrMap(host, { exclude: ['SNDK', 'SENEA'], dataUrl: './data/mrmap.json', openTicker: openTickerFromMrMap, sub: state.marketSub === 'heat' ? 'mr' : state.marketSub }))
     .then(controller => { window.__mrMap = controller; return controller; })
     .catch(error => {
@@ -6353,7 +6413,7 @@ let calendarMrMod = null;
 function ensureCalendarMr() {
   const host = document.getElementById('calendarMrHost');
   if (!host) return null;
-  calendarMrMod = calendarMrMod || import('./calendar-mr.mjs?v=V2.25.2');
+  calendarMrMod = calendarMrMod || import('./calendar-mr.mjs?v=V2.25.3');
   if (!getErData()) fetch('./data/calendar-mr.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(d => { if (d) { setErData(d); renderSurface('CALENDAR', renderCalendarSurface); } }).catch(() => {});
   return calendarMrMod.then(mod => mod.mountCalendarMr(host, { dataUrl: './data/calendar-mr.json', openChart: openTickerFromMrMap, canChart: (t) => !!detailRowFor(t), legacy: () => calendarLegacy }))
     .catch(error => { calendarMrMod = null; host.innerHTML = `<div class="loading-card">Pre-earnings block could not load: ${esc(error?.message || String(error))}</div>`; });
@@ -6363,7 +6423,7 @@ let internalsTabLoad = null;
 function ensureInternalsTab() {
   if (internalsTabLoad) return internalsTabLoad;
   const host = document.getElementById('internalsTab');
-  internalsTabLoad = import('./internals-tab.mjs?v=V2.25.2')
+  internalsTabLoad = import('./internals-tab.mjs?v=V2.25.3')
     .then(mod => mod.mountInternals(host))
     .catch(error => {
       internalsTabLoad = null;
@@ -6377,7 +6437,7 @@ let spreadsTabLoad = null;
 function ensureSpreadsTab() {
   if (spreadsTabLoad) return spreadsTabLoad;
   const host = document.getElementById('spreadsTab');
-  spreadsTabLoad = import('./spreads-tab.mjs?v=V2.25.2')
+  spreadsTabLoad = import('./spreads-tab.mjs?v=V2.25.3')
     .then(mod => mod.mountSpreads(host, { dataUrl: './data/spreads.json' }))
     .catch(error => {
       spreadsTabLoad = null;
@@ -6393,7 +6453,7 @@ let historyTabController = null;
 function ensureHistoryTab() {
   if (historyTabLoad) return historyTabLoad;
   const host = document.getElementById('historyTab');
-  historyTabLoad = import('./history-tab.mjs?v=V2.25.2')
+  historyTabLoad = import('./history-tab.mjs?v=V2.25.3')
     .then(mod => {
       historyTabController = mod.mountHistory(host, { rc2: true, liveCount: () => (Array.isArray(state.trackedRuns) ? state.trackedRuns.length : null) });
       return historyTabController?.ready;
