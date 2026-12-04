@@ -1,26 +1,26 @@
 import { TI_DEFAULT_SORT, tiTimestamp } from './ti-sort.mjs?v=V2.16.2';
-import { attachChart, CHART_TIMEFRAMES, normalizeBars } from './chart-core.mjs?v=V2.25.3';
-import { contextHtml, dataFromRow } from './calendar-context.mjs?v=V2.25.3';
-import { WALK_ROW_SELECTOR, walkList, walkRefocus } from './list-walk.mjs?v=V2.25.3';
+import { attachChart, CHART_TIMEFRAMES, normalizeBars } from './chart-core.mjs?v=V2.25.4';
+import { contextHtml, dataFromRow } from './calendar-context.mjs?v=V2.25.4';
+import { WALK_ROW_SELECTOR, walkList, walkRefocus } from './list-walk.mjs?v=V2.25.4';
 import { dailyMetricDCount, dailyMetricSessionPresentation, marketCollectionPresentation, metricGenerationFreshness, themeContextPresentation } from './evidence-freshness.mjs?v=V2.11.84';
 import { marketSessionClock, previousTradingSession, sessionCloseMinute, tradingSessionGap } from './market-calendar.mjs';
-import { hm12, statusChip } from './mr-map.mjs?v=V2.25.3';
-import { floatVerdict, FLOAT_RULE_NOTE } from './float-rule.mjs?v=V2.25.3';
+import { hm12, statusChip } from './mr-map.mjs?v=V2.25.4';
+import { floatVerdict, FLOAT_RULE_NOTE } from './float-rule.mjs?v=V2.25.4';
 import { bandSortValue, defaultChangeOrder, numeric, wireStockList } from './list-sort.mjs?v=V2.16.2';
 import { formatAtr5d, atr5dTitle } from './atr5d.mjs?v=V2.11.55-LOCAL';
 import { activeRegistryTickers, attentionCoverage, reconcileAttentionCoverage, selectAttentionLane } from './theme-attention-coverage.mjs?v=V2.11.51';
 
-import { defaultChartTicker, etTime, nextThemeSort } from './theme-table.mjs?v=V2.25.3';
-import { buildSectorModel, nextSort as nextSectorSort, renderSectorBoard } from './sector-board.mjs?v=V2.25.3';
-import { enrichRows as enrichSectorRows, renderSectorsInsight, renderSectorsFootnote, barsFreshness, rs1mSnap } from './sectors-tab.mjs?v=V2.25.3';
-import { renderRegimeTab } from './regime-tab.mjs?v=V2.25.3';
+import { defaultChartTicker, etTime, nextThemeSort } from './theme-table.mjs?v=V2.25.4';
+import { buildSectorModel, nextSort as nextSectorSort, renderSectorBoard } from './sector-board.mjs?v=V2.25.4';
+import { enrichRows as enrichSectorRows, renderSectorsInsight, renderSectorsFootnote, barsFreshness, rs1mSnap } from './sectors-tab.mjs?v=V2.25.4';
+import { renderRegimeTab } from './regime-tab.mjs?v=V2.25.4';
 import { IN_PLAY_RULES, normalizeTicker, oneDayAtrMove, scDollarVolume, splitInPlay } from './in-play.mjs?v=V2.11.79';
 import { filterHistory, historyRows, offPeakPct, openRunFor, openRunsByKey, openTickersForBook, pendingTrackCalls, sessionsSinceFlag, sortHistory } from './tracked-runs.mjs?v=V2.11.79';
 import { buildThemeCatalystCompactCoverage, buildThemeCatalystMemberCoverage, buildThemeCatalystSessionChronology, buildThemeCatalystSessions, buildThemeCatalystTape } from './theme-catalyst-tape.mjs?v=V2.11.51';
 import { buildThemeStageReceipt } from './theme-stage-receipt.mjs?v=V2.11.51';
 import { getErData, overlayEarnings, setErData } from './er-overrides.mjs?v=V2.18.0';
 
-import { buildMarketHeatmapModel, mergeMarketHeatmapRows, renderMarketHeatmap } from './market-heatmap.mjs?v=V2.25.3';
+import { buildMarketHeatmapModel, mergeMarketHeatmapRows, renderMarketHeatmap } from './market-heatmap.mjs?v=V2.25.4';
 import { applyThemeQualityEvidence, enrichThemeQualityRows } from './theme-quality-inputs.mjs?v=V2.11.84';
 import { developingWatchInputUnknown, developingWatchReceipt, developingWatchRows, developingWatchStatus, developingWatchTrigger } from './developing-watch.mjs?v=V2.19.0';
 import { dashboardHealthKind, marketHeatmapStaleMessage, sectionWarningKind } from './dashboard-health.mjs?v=V2.11.69';
@@ -357,6 +357,12 @@ function readTiCapFilter() {
     return 'SC';
   }
 }
+
+// THREE-TAB BOARD (Austin, Dec 3 2026): index.html sets window.RADAR_VISIBLE_TABS (the one switch) and takes the other tab
+// buttons off the page. A hidden tab cannot be opened from here either: its hotkey and cross-links do nothing, and a deep
+// link, hash or Back / Forward entry for it lands on Watchlist. No list on the window = every tab visible (the 12-tab board).
+const VISIBLE_TABS = typeof window !== 'undefined' && Array.isArray(window.RADAR_VISIBLE_TABS) ? window.RADAR_VISIBLE_TABS : null;
+const tabVisible = view => !VISIBLE_TABS || VISIBLE_TABS.includes(view);
 
 const state = {
   tiCapture: null,
@@ -2938,13 +2944,14 @@ function renderThemeGlance() {
   const x = (v, u = '×') => (Number.isFinite(v) ? `${v.toFixed(2)}${u}` : 'not measured');
   const rows = d.groups.map(g => ({ g, mv: B.rows[g.t]?.mv })).filter(r => Number.isFinite(r.mv?.ratio))
     .sort((a, b) => b.mv.ratio - a.mv.ratio).slice(0, 4);
-  if (!rows.length) { els.themeGlance.innerHTML = '<div class="empty-state">The sector feed has no 1D ÷ swing yet. Open Sectors for the full view.</div>'; return; }
+  const link = tabVisible('sectors'); // three-tab board: with Sectors hidden the cards are a readout, not a link
+  if (!rows.length) { els.themeGlance.innerHTML = `<div class="empty-state">The sector feed has no 1D ÷ swing yet.${link ? ' Open Sectors for the full view.' : ''}</div>`; return; }
   els.themeGlance.innerHTML = rows.map(({ g, mv }) => {
     const d1 = mv.xs?.[mv.xs.length - 1];
     const lit = Array.isArray(mv.lit) && mv.lit.length ? ` · lit: ${mv.lit.map(k => (k === 'build3' ? '3-day build' : `rule ${k}`)).join(', ')}` : '';
     const ext = Number.isFinite(g.stretch?.p) && (g.stretch.p <= 5 || g.stretch.p >= 95);
     return `
-    <button class="theme-glance-card${ext ? ' sg-ext' : ''}" type="button" data-sector-glance="${esc(g.t)}" title="Open Sectors · ${esc(g.t)} ${esc(g.name)}">
+    <button class="theme-glance-card${ext ? ' sg-ext' : ''}" type="button" data-sector-glance="${esc(g.t)}"${link ? '' : ' aria-disabled="true" tabindex="-1" style="cursor:default"'} title="${link ? 'Open Sectors · ' : ''}${esc(g.t)} ${esc(g.name)}">
       <span class="theme-glance-top">
         <span class="theme-name-title">${esc(g.t)} · ${esc(g.name)}</span>
         <span class="theme-move ${moveClass(d1)}">${esc(pp(d1))} vs SPY</span>
@@ -5273,6 +5280,12 @@ const shownView = () => document.querySelector('[data-view-panel]:not([hidden])'
 // F12 (Dec 3 2026): while the Space walk opens rows, history entries are replaced, not pushed (Back never replays a walk).
 let walking = 0;
 if (typeof window !== 'undefined') window.radarWalking = () => walking > 0;
+// G1 (V2.25.4): Gamma and Smart money open through their own modules; their activate() calls this so the open writes ONE
+// history entry (the identical-payload check in writeDashboardHistory drops repeats). Silent while popstate restores a view.
+let restoringView = false;
+if (typeof window !== 'undefined') window.radarViewChanged = () => { if (!state.loadedOnce || restoringView) return; writeDashboardHistory(); };
+// G3 (V2.25.4): a name picked on Watchlist is remembered (no load, no history entry); Now opens it the next time it opens.
+if (typeof window !== 'undefined') window.radarSetSelected = (ticker) => { const t = String(ticker || '').trim().toUpperCase(); if (t) state.pendingPick = t; };
 
 function dashboardHistoryState() {
   return {
@@ -5299,6 +5312,7 @@ function writeDashboardHistory({ replace = false } = {}) {
 function switchView(view, { history = true, scroll = 'restore' } = {}) {
   if (view === 'themes') view = 'sectors'; // V2.22.0: Themes tab retired, its readouts live on Sectors
   if (!['today', 'now', 'sectors', 'breadth', 'calendar', 'market', 'history', 'internals', 'spreads', 'shortvol'].includes(view)) return;
+  if (!tabVisible(view)) return; // three-tab board: a hidden tab never opens (hotkeys and cross-links to it do nothing)
   const changed = state.currentView !== view;
   if (changed) state.viewScroll[state.currentView] = window.scrollY;
   state.currentView = view;
@@ -5312,7 +5326,16 @@ function switchView(view, { history = true, scroll = 'restore' } = {}) {
   if (view === 'spreads') ensureSpreadsTab();
   if (view === 'history') ensureHistoryTab();
   if (view === 'market') setMarketSub(state.marketSub, { persist: false });
-  if (changed && view === 'now' && state.selected) {
+  if (view === 'now' && state.pendingPick) {
+    const pick = state.pendingPick;
+    state.pendingPick = null;
+    // The Now desk links the pick the way a click on it does (its 10 panels follow); only if that hook is missing does the
+    // pickCarried guard have to stop the desk re-opening its default name.
+    let deskLinked = false;
+    try { deskLinked = window.radarNowLink?.(pick) === true; } catch { deskLinked = false; }
+    state.pickCarried = !deskLinked;
+    openDetail(pick, { history: false }); // loads the detail + chart; off-board names open in discovery mode
+  } else if (changed && view === 'now' && state.selected) {
     updateChartTabs();
     loadChart(state.selected.ticker, state.chartTf);
   }
@@ -5485,6 +5508,7 @@ function refreshSelectedDetail() {
 }
 
 function openDetail(ticker, { history = true } = {}) {
+  state.pendingPick = null; // G3: an explicit open wins over a remembered Watchlist pick
   const row = detailRowFor(ticker);
   if (!row) { openDiscovery(ticker, { history }); return; }
   state.selected = row;
@@ -5511,6 +5535,7 @@ function openDetail(ticker, { history = true } = {}) {
 // opens. The panel says it is off the board, market_data is looked up by ticker, and the chart loads from chart-bars;
 // a symbol with no bars says "not found" in plain words. Never a silent no-op.
 async function openDiscovery(input, { history = true } = {}) {
+  state.pendingPick = null;
   const ticker = normalizeTicker(input);
   if (!ticker) { setTickerSearchMessage(`"${String(input || '').trim().slice(0, 12)}" is not a ticker`); return; }
   const discoveryRow = () => {
@@ -5660,7 +5685,8 @@ try {
   window.__rc2Live = {
     has: (t) => { try { return !!detailRowFor(t); } catch { return false; } },
     ready: () => { try { return currentScannerRows().length > 0 || watchedRows('SC').length > 0 || watchedRows('ML').length > 0 || state.marketHeatmapRows.length > 0; } catch { return false; } },
-    open: (t) => { try { if (!detailRowFor(t)) return false; openDetail(t, { history: false }); return true; } catch { return false; } },
+    // G3 (V2.25.4): now-desk.mjs:533 re-opens its default name every 1.5 s until he clicks on Now; a carried Watchlist pick wins.
+    open: (t) => { try { if (state.pickCarried || !detailRowFor(t)) return false; openDetail(t, { history: false }); return true; } catch { return false; } },
   };
 } catch { /* no window */ }
 
@@ -5688,7 +5714,8 @@ function closeRegimeChart({ history = true, restoreFocus = true } = {}) {
       returnFocus?.focus({ preventScroll: true });
     });
   }
-  if (history) writeDashboardHistory();
+  // G2 (V2.25.4): closing replaces the entry (a walk had replaced the tab entry with the pop-up ticker), so Back leaves the tab.
+  if (history) writeDashboardHistory({ replace: true });
 }
 
 // V2.24.1: the Calendar's earnings strip in the pop-up header (calendar-context.mjs). ctx null = the plain Regime context pop-up.
@@ -5704,7 +5731,7 @@ async function openRegimeChart(ticker, { history = true, returnFocus = null, ctx
   if (!row) return;
   if (ctxRow !== undefined) state.regimeChartCtx = dataFromRow(ctxRow);
   else if (els.regimeChartModal.hidden || String(ticker).toUpperCase() !== String(state.regimeChartTicker || '').toUpperCase()) state.regimeChartCtx = null;
-  if (ctxRow !== undefined) state.regimeChartRow = ctxRow; else if (!state.regimeChartCtx) state.regimeChartRow = null; // V2.25.3: the row the pop-up opened from, for focus restore after a chip click
+  if (ctxRow !== undefined) state.regimeChartRow = ctxRow; else if (!state.regimeChartCtx) state.regimeChartRow = null; // V2.25.4: the row the pop-up opened from, for focus restore after a chip click
   const active = document.activeElement;
   const activeTickerControl = active?.closest?.(REGIME_TICKER_SCOPE);
   if (returnFocus?.dataset?.ticker) state.regimeChartReturnTicker = returnFocus.dataset.ticker;
@@ -5752,7 +5779,7 @@ function setChartTimeframe(tf) {
   } catch { /* The in-session choice still works when storage is unavailable. */ }
   updateChartTabs();
   updateThemeChartSelection();
-  // V2.25.3: module tabs (today-tab.mjs) repaint their chart from this; read the choice with window.radarChartTf().
+  // V2.25.4: module tabs (today-tab.mjs) repaint their chart from this; read the choice with window.radarChartTf().
   document.dispatchEvent(new CustomEvent('radar:charttf', { detail: { tf } }));
   return true;
 }
@@ -5822,6 +5849,7 @@ async function loadChart(ticker, tf, { notFoundTicker = null } = {}) {
     const bars = await fetchChart(ticker, tf);
     if (request !== state.chartRequest) return;
     if (notFoundTicker && !bars.length) {
+      cancelAnimationFrame(els.chartHost.__tvcFrame || 0); els.chartHost.__tvc = null; // drop the previous name's chart object, or the resize watcher in chart-core.mjs redraws it over this message
       els.chartHost.innerHTML = `<div class="empty-state">${esc(notFoundTicker)}: not found. No ${esc(tf)} bars for this symbol.</div>`;
       setTickerSearchMessage(`${notFoundTicker}: not found`);
       return;
@@ -5867,14 +5895,14 @@ function renderCandles(rawBars, tf, host = els.chartHost, ticker = state.selecte
   const missingVolume = valid.filter(bar => chartBarVolume(bar) == null).length;
   const note = [chartAgeReceipt(lastTimestamp, tf), missingVolume ? `${missingVolume} ${missingVolume === 1 ? 'bar has' : 'bars have'} no volume (left blank)` : '', tf === '2m' ? 'Delayed 2-minute evidence — execution stays on DAS.' : ''].filter(Boolean).join(' · ');
   const opts = { tf, ticker, key: ticker, fills: dasFillMarkers(ticker), note };
-  // V2.25.3: the click-away pop-up (Calendar / Regime names) had no timeframe switch; it gets the in-chart chips the TI chart uses,
+  // V2.25.4: the click-away pop-up (Calendar / Regime names) had no timeframe switch; it gets the in-chart chips the TI chart uses,
   // wired to the board's one shared choice. The NOW chart and theme charts keep their own external chips.
   if (host === els.regimeChartHost && ticker) {
     opts.timeframes = CHART_TIMEFRAMES;
     opts.onTimeframe = nextTf => {
       setChartTimeframe(nextTf);
       const req = state.chartRequest;
-      // V2.25.3 red-team fix 1: a late response for a name the pop-up has moved off (or a closed pop-up) is dropped (null = no redraw).
+      // V2.25.4 red-team fix 1: a late response for a name the pop-up has moved off (or a closed pop-up) is dropped (null = no redraw).
       const isLive = () => req === state.chartRequest && !els.regimeChartModal.hidden && state.regimeChartTicker === ticker;
       // Fix 2 (+ round 3): the chip click took focus and the redraw destroys it; after the redraw put it back where Space-walking
       // expects it. A board refresh replaces the Calendar rows, so a detached row is re-found by ticker; the X is focused only for
@@ -5886,7 +5914,7 @@ function renderCandles(rawBars, tf, host = els.chartHost, ticker = state.selecte
         if (r?.isConnected && r.closest?.('#view-calendar')) { state.regimeChartRow = r; if (r.tabIndex < 0 && !r.hasAttribute('tabindex')) r.setAttribute('tabindex', '-1'); r.focus({ preventScroll: true }); }
         else if (!state.regimeChartRow) els.detailClose.focus({ preventScroll: true });
       }, 0);
-      // V2.25.3 red-team fix 1: a late response (or error) for a name the pop-up has moved off, or a closed pop-up, is dropped (null = no redraw).
+      // V2.25.4 red-team fix 1: a late response (or error) for a name the pop-up has moved off, or a closed pop-up, is dropped (null = no redraw).
       return fetchChart(ticker, nextTf).then(bars => {
         if (!isLive()) return null;
         handBackFocus();
@@ -6321,10 +6349,18 @@ document.addEventListener('keydown', event => {
 
 window.addEventListener('popstate', event => {
   if (!state.loadedOnce) return;
-  const target = event.state?.radar ? event.state : { view: 'today' };
+  const entry = event.state?.radar ? event.state : { view: 'today' };
+  // Three-tab board: a Back / Forward entry recorded on a tab that is now hidden lands on Watchlist (and is rewritten below).
+  const target = tabVisible(entry.view || 'today') ? entry : { view: 'today' };
   if (state.selectedTheme) closeThemeOverview({ history: false });
   if (!els.regimeChartModal.hidden) closeRegimeChart({ history: false, restoreFocus: false });
-  switchView(target.view || 'today', { history: false });
+  state.pendingPick = null; // G3: Back / Forward restores the recorded entry; a remembered Watchlist pick is dropped
+  if (target.view === 'gamma' || target.view === 'smartmoney') {
+    // G1 (V2.25.4): these two panels open through their own tab button; the click is synchronous, so the flag stops a new entry.
+    restoringView = true;
+    try { document.querySelector(`.view-tab[data-view="${target.view}"]`)?.click(); } finally { restoringView = false; }
+  } else switchView(target.view || 'today', { history: false });
+  if (target !== entry) writeDashboardHistory({ replace: true }); // the hidden tab's entry now records Watchlist
   if (target.ticker) openDetail(target.ticker, { history: false });
   if (target.theme) state.themePageTheme = state.themes.find(theme => theme?.name === target.theme) || null;
   if (target.themeOverview) openThemeOverview(target.themeOverview, { history: false });
@@ -6396,7 +6432,7 @@ let mrMapLoad = null;
 function ensureMrMap() {
   if (mrMapLoad) return mrMapLoad;
   const host = document.getElementById('mrMapRoot');
-  mrMapLoad = import('./mr-map.mjs?v=V2.25.3')
+  mrMapLoad = import('./mr-map.mjs?v=V2.25.4')
     .then(mod => mod.mountMrMap(host, { exclude: ['SNDK', 'SENEA'], dataUrl: './data/mrmap.json', openTicker: openTickerFromMrMap, sub: state.marketSub === 'heat' ? 'mr' : state.marketSub }))
     .then(controller => { window.__mrMap = controller; return controller; })
     .catch(error => {
@@ -6413,7 +6449,7 @@ let calendarMrMod = null;
 function ensureCalendarMr() {
   const host = document.getElementById('calendarMrHost');
   if (!host) return null;
-  calendarMrMod = calendarMrMod || import('./calendar-mr.mjs?v=V2.25.3');
+  calendarMrMod = calendarMrMod || import('./calendar-mr.mjs?v=V2.25.4');
   if (!getErData()) fetch('./data/calendar-mr.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(d => { if (d) { setErData(d); renderSurface('CALENDAR', renderCalendarSurface); } }).catch(() => {});
   return calendarMrMod.then(mod => mod.mountCalendarMr(host, { dataUrl: './data/calendar-mr.json', openChart: openTickerFromMrMap, canChart: (t) => !!detailRowFor(t), legacy: () => calendarLegacy }))
     .catch(error => { calendarMrMod = null; host.innerHTML = `<div class="loading-card">Pre-earnings block could not load: ${esc(error?.message || String(error))}</div>`; });
@@ -6423,7 +6459,7 @@ let internalsTabLoad = null;
 function ensureInternalsTab() {
   if (internalsTabLoad) return internalsTabLoad;
   const host = document.getElementById('internalsTab');
-  internalsTabLoad = import('./internals-tab.mjs?v=V2.25.3')
+  internalsTabLoad = import('./internals-tab.mjs?v=V2.25.4')
     .then(mod => mod.mountInternals(host))
     .catch(error => {
       internalsTabLoad = null;
@@ -6437,7 +6473,7 @@ let spreadsTabLoad = null;
 function ensureSpreadsTab() {
   if (spreadsTabLoad) return spreadsTabLoad;
   const host = document.getElementById('spreadsTab');
-  spreadsTabLoad = import('./spreads-tab.mjs?v=V2.25.3')
+  spreadsTabLoad = import('./spreads-tab.mjs?v=V2.25.4')
     .then(mod => mod.mountSpreads(host, { dataUrl: './data/spreads.json' }))
     .catch(error => {
       spreadsTabLoad = null;
@@ -6453,7 +6489,7 @@ let historyTabController = null;
 function ensureHistoryTab() {
   if (historyTabLoad) return historyTabLoad;
   const host = document.getElementById('historyTab');
-  historyTabLoad = import('./history-tab.mjs?v=V2.25.3')
+  historyTabLoad = import('./history-tab.mjs?v=V2.25.4')
     .then(mod => {
       historyTabController = mod.mountHistory(host, { rc2: true, liveCount: () => (Array.isArray(state.trackedRuns) ? state.trackedRuns.length : null) });
       return historyTabController?.ready;
@@ -6486,7 +6522,12 @@ function applyBootLink() {
 
 applyBootLink();
 loadAll().then(applyBootLink);
-window.addEventListener('hashchange', () => { const target = hashView(); if (target) switchView(target, { history: false, scroll: 'top' }); });
+// Three-tab board: a hash that names a hidden tab (Gamma and Smart money included; their own modules are off) lands on Watchlist.
+window.addEventListener('hashchange', () => {
+  const target = hashView();
+  if (target) switchView(tabVisible(target) ? target : 'today', { history: false, scroll: 'top' });
+  else if (VISIBLE_TABS && /^#(gamma|smartmoney)$/i.test(window.location.hash)) switchView('today', { history: false, scroll: 'top' });
+});
 setInterval(() => {
   if (document.visibilityState === 'visible') loadAll({ quiet: true });
 }, 120000);

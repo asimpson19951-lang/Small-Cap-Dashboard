@@ -1,10 +1,10 @@
 // RC2 C3b Short vol block (Austin: "use your best judgement"): T2 sample's best pieces, notes fixed.
 // Stretch beside short-volume share, long and short side by side; a short card (short interest, days to cover, settlement
 // date printed); daily candles + short-volume share bars for the picked name (every NOW name has bars in rc2-t2.json).
-import { isNum, esc, px, pc, xx, int, shares, dayLbl, daysBetween, candleSvg, EXCLUDE } from './rc2-t2-lib.mjs?v=V2.25.3';
-import { loadJson } from './rc2-t2-data.mjs?v=V2.25.3';
+import { isNum, esc, px, pc, xx, int, shares, dayLbl, daysBetween, candleSvg, EXCLUDE } from './rc2-t2-lib.mjs?v=V2.25.4';
+import { loadJson } from './rc2-t2-data.mjs?v=V2.25.4';
 
-import { infoChip } from './info-chip.mjs?v=V2.25.3';
+import { infoChip } from './info-chip.mjs?v=V2.25.4';
 const LS = 'rc2.shortvol';
 const S = Object.assign({ sym: null, all: false }, (() => { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch { return {}; } })());
 const cls = (v) => (!isNum(v) || v === 0 ? '' : v > 0 ? 'up' : 'dn');
@@ -67,6 +67,7 @@ function render() {
   <div class="r2t2-rule">Short-volume board</div></div>`;
 }
 async function show() {
+  if (Array.isArray(globalThis.RADAR_VISIBLE_TABS) && !globalThis.RADAR_VISIBLE_TABS.includes('shortvol')) return; // three-tab board switch (index.html): tab hidden, nothing loads
   const panel = document.getElementById('view-shortvol'); if (!panel) return;
   if (!host) {
     host = document.createElement('div'); host.id = 'r2Shortvol'; panel.insertBefore(host, panel.firstChild);

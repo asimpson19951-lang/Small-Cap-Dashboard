@@ -6,7 +6,7 @@
 // (GAMMA), regime-2y.json + breadth-tape.json (REGIME). No network call other than those static files.
 // Laws: bright text only (#e0e5e7 / #bec7cd), every number unit-marked, gold = fill / edge only (never text),
 // D4 palette (#51c083 / #e17272), times in MT, raw primitives (no grades).
-import { decode, rails, median, candleSpark, hm12 } from './mr-map.mjs?v=V2.25.3';
+import { decode, rails, median, candleSpark, hm12 } from './mr-map.mjs?v=V2.25.4';
 import { marketSessionClock, previousTradingSession, sessionCloseMinute } from './market-calendar.mjs';
 
 export const VERSION = 'V2.18.0';
@@ -435,7 +435,8 @@ export function renderRegime(m) {
 
 // ---------- MORE ----------
 export function renderMore() {
-  const links = [['Sectors', 'sectors', 'quadrant + heat map'], ['Calendar', 'calendar', 'catalysts + event odds'], ['Internals', 'internals', 'breadth, flows, fear/greed'], ['Smart money', 'smartmoney', 'insiders, 13D/G, 13F'], ['History', 'history', 'resolved runs']];
+  const vis = globalThis.RADAR_VISIBLE_TABS; // three-tab board switch (index.html): no links to board tabs that are hidden
+  const links = [['Sectors', 'sectors', 'quadrant + heat map'], ['Calendar', 'calendar', 'catalysts + event odds'], ['Internals', 'internals', 'breadth, flows, fear/greed'], ['Smart money', 'smartmoney', 'insiders, 13D/G, 13F'], ['History', 'history', 'resolved runs']].filter(([, h]) => !Array.isArray(vis) || vis.includes(h));
   return `${panel('Other board tabs', 'Each opens in the full board', `<ul class="lk">${links.map(([n, h, d]) => `<li><a href="?layout=full${h === 'smartmoney' ? '&view=smartmoney' : ''}#${h}">${n}<span>${d} →</span></a></li>`).join('')}<li><a href="?layout=full#now">Full board (desktop layout)<span>whole board, pinch to zoom →</span></a></li><li><a href="../mobile.html">Legacy radar (mobile.html)<span>alerts, theme stages, morning brief →</span></a></li></ul>`)}
 ${panel('This phone', 'Chrome PWA · Samsung Internet', `<ul class="ctx"><li><b>Install as app</b><br><span>Chrome menu → Add to home screen. Samsung Internet menu → Add page to → Home screen.</span></li><li><b>Freshness key</b><br><span>white dot = snapshot is current for the last close · gold dot = a source is behind · tap the badge to refresh</span></li></ul>`)}`;
 }

@@ -1,4 +1,4 @@
-// NOW tab stretch board (V2.18.0). Self-wiring ES module: <script type="module" src="./now-stretch.mjs?v=V2.25.3">.
+// NOW tab stretch board (V2.18.0). Self-wiring ES module: <script type="module" src="./now-stretch.mjs?v=V2.25.4">.
 // RC2 C2 (Nov 24 2026): opt-in desk hooks (attachDesk / setState / ctrlGroupsHtml). With no desk attached every export behaves as in V2.20.0.
 // Reads ./data/now-stretch.json (built offline by scripts/build-now-stretch.mjs). Raw primitives only: no scores, no grades.
 // Copies: the stretch triplet per row (8EMA xATR, VWAP xATR, z 20d), a percentile against the name's own history with a data bar,
@@ -6,9 +6,11 @@
 // Law: EVERY ranked value sits on the official RTH close of the data's session. After-hours is its own column and is never ranked.
 // Gold = row fill + edge bar only (percentile <= 5% or >= 95%), never text. Pure functions are exported for node tests.
 
-import { foldHead } from './info-chip.mjs?v=V2.25.3';
+import { foldHead } from './info-chip.mjs?v=V2.25.4';
 import { marketSessionClock, previousTradingSession } from './market-calendar.mjs';
-import { candleSpark, hm12, mt12 } from './mr-map.mjs?v=V2.25.3';
+import { candleSpark, hm12, mt12 } from './mr-map.mjs?v=V2.25.4';
+// G8 (V2.25.4): a caption clamped to two lines keeps its full text in a hover title (tags stripped, quotes escaped).
+const capTitle = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/"/g, '&quot;');
 
 export const VERSION = 'V2.18.0';
 export const NA = 'n/a';
@@ -285,7 +287,7 @@ export function cardHtml(r, nowMs = Date.now()) {
   const pc = pctOf(r);
   const gold = isExtreme(r);
   const notes = pctNotes(r).filter((x) => !x.endsWith(' sess.')).map((x) => ` · ${esc(x)}`).join('');
-  const tile = (k, v, s, cls = '') => `<div class="tile${cls}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  const tile = (k, v, s, cls = '') => `<div class="tile${cls}"><div class="k">${k}</div><div class="v">${v}</div><div class="s" title="${capTitle(s)}">${s}</div></div>`;
   const pTile = ml
     ? tile(`2-yr stretch pctl <span class="t2">${sessOf(r) ?? 504} sess.</span>`, fmtPctl(pc), `2-yr ×ATR range ${fmtX(r.lo2, 1)} → ${fmtX(r.hi2, 1)} · today ${fmtX(r.x2)}${notes}`, gold ? ' ext' : '')
     : tile(`1-yr stretch pctl <span class="t2">${sessOf(r) ?? 252} sess.</span>`, fmtPctl(pc), `8EMA % distance vs its own year · 2-yr history n/a for small caps${r.ca ? ` · split/CA guard ${esc(dayLabel(r.ca.d))}, pctl skipped` : ''}${notes}`, gold ? ' ext' : '');
@@ -339,7 +341,7 @@ export function badgesHtml(doc, nowMs = Date.now(), extra = []) {
   const mmOld = !!doc.mrmap_asof_date && doc.mrmap_asof_date !== doc.session;
   const live = rows.filter((r) => r.live_only).length;
   const D = nsDrills(rows);
-  const tile = (k, v, s, cls = '', dk = '') => `<div class="tile${cls}${dk && D[dk].list.length ? nsDt(dk) : '"'}><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  const tile = (k, v, s, cls = '', dk = '') => `<div class="tile${cls}${dk && D[dk].list.length ? nsDt(dk) : '"'}><div class="k">${k}</div><div class="v">${v}</div><div class="s" title="${capTitle(s)}">${s}</div></div>`;
   return `<div class="strip">${[
     tile('Ranked on', esc(dayLabel(doc.session)), 'RTH close 2:00 PM MT · stretch, pctl, gold + sort'),
     tile('Data', f.ok ? 'Current' : 'Behind', f.ok ? `${esc(dayLabel(doc.session))} close · built ${mtWhen(doc.built_mt)}` : `expected ${esc(dayLabel(f.expected))} close · gold off until the next close build`),

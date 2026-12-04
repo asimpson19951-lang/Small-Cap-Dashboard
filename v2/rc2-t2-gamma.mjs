@@ -1,9 +1,9 @@
 // RC2 C3b Gamma block (TG1, TG5, TG6, TG7, TG10). Self-wiring: mounts #r2Gamma above #gammaRoot in the Gamma tab.
 // Reads static files only (gamma.json, mrmap.json, rc2-t2.json), so a Supabase 500 / 503 never blanks it.
-import { isNum, esc, px, usd, pc, xx, int, tMT, dMT, dtMT, dayLbl, etDay, isExt, maxPain, heldCount, candleSvg, EXCLUDE } from './rc2-t2-lib.mjs?v=V2.25.3';
-import { loadJson } from './rc2-t2-data.mjs?v=V2.25.3';
+import { isNum, esc, px, usd, pc, xx, int, tMT, dMT, dtMT, dayLbl, etDay, isExt, maxPain, heldCount, candleSvg, EXCLUDE } from './rc2-t2-lib.mjs?v=V2.25.4';
+import { loadJson } from './rc2-t2-data.mjs?v=V2.25.4';
 
-import { infoChip } from './info-chip.mjs?v=V2.25.3';
+import { infoChip } from './info-chip.mjs?v=V2.25.4';
 const LS = 'rc2.gamma';
 const S = Object.assign({ sym: 'SPY', chart: 'SPY', sess: null, ext: false, cap: 'all', all: false, build: null }, (() => { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch { return {}; } })());
 const save = () => { try { const { sym, chart, ext, cap } = S; localStorage.setItem(LS, JSON.stringify({ sym, chart, ext, cap })); } catch { /* private mode */ } };
@@ -196,6 +196,7 @@ function wire() {
   host.addEventListener('input', (e) => { if (!e.target.matches('[data-r2g-replay]')) return; const bl = buildsFor(M, S.sym); const b = bl[+e.target.value]; if (b) { S.build = b.i; if (CHART_SYMS.includes(S.sym)) { S.chart = S.sym; S.sess = b.sess; } render(); host.querySelector('[data-r2g-replay]')?.focus(); } });
 }
 async function show() {
+  if (Array.isArray(globalThis.RADAR_VISIBLE_TABS) && !globalThis.RADAR_VISIBLE_TABS.includes('gamma')) return; // three-tab board switch (index.html): tab hidden, nothing loads
   const panel = document.getElementById('view-gamma'); if (!panel) return;
   if (!host) { host = document.createElement('div'); host.id = 'r2Gamma'; panel.insertBefore(host, panel.firstChild); wire(); }
   if (!M) {

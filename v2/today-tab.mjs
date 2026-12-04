@@ -5,7 +5,7 @@
 // and the chart-bars endpoint through window.radarFetchBars. No new backend, no new data file, no secret.
 // Blocks: market line, 1 Watching, 2 Scheduled, 3 My numbers, 4 Ticker box + chart (2M / 10M / 1H / D, the board's shared choice), 5 Why it's moving.
 // Pure helpers are exported and covered by the lab test (tests/today-tab.test.mjs); the DOM part runs only in a browser.
-import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.25.3';
+import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.25.4';
 import { marketSessionClock, isTradingSession, sessionCloseMinute } from './market-calendar.mjs';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
@@ -482,7 +482,7 @@ if (hasDom) {
       for (const e of ev) h += `<tr><td class="l">${esc(e.event_time_mt || '')}</td><th colspan="5">${esc(String(e.event).replace('Unemployment Insurance Weekly Claims (jobless claims)', 'Jobless claims (weekly)'))} <span class="t2" style="font-weight:400">${esc(String(e.source || '').replace(/ \(.*\)/, ''))}${e.previous ? ' · previous ' + esc(e.previous) : ''}</span></th></tr>`;
       const shown = er.slice(0, 6);
       for (const e of shown) h += `<tr class="pick ${watch.includes(e.t) ? 'sel' : ''}" data-t="${e.t}" tabindex="-1" title="${esc(e.name)}"><td class="l">${e.when}</td><th>${e.t}<span class="chip">${capf(e.cap)}</span></th><td class="${ud(e.d5)}">${pct(e.d5)}</td><td class="opt ${ud(e.x)}">${xa(e.x)}</td><td class="opt">${e.impl == null ? '<span class="t2">no chain</span>' : e.impl.toFixed(2) + '%'}</td><td class="opt">${e.past == null ? '<span class="t2">n/a</span>' : e.past.toFixed(2) + '%'}</td></tr>`;
-      if (er.length > shown.length) h += `<tr><td class="l t2" colspan="6">+${er.length - shown.length} more reports that day (ER moves tab)</td></tr>`;
+      if (er.length > shown.length) h += `<tr><td class="l t2" colspan="6">+${er.length - shown.length} more reports that day${Array.isArray(globalThis.RADAR_VISIBLE_TABS) && !globalThis.RADAR_VISIBLE_TABS.includes('spreads') ? '' : ' (ER moves tab)'}</td></tr>`;
       if (!er.length) h += '<tr><td class="l t2">—</td><td class="l t2" colspan="5">No reports from $2B+ caps or your listed names</td></tr>';
     }
     st.innerHTML = h + '</tbody>';
@@ -576,7 +576,7 @@ if (hasDom) {
       attachChart(host, bars, { tf, ticker: t, key: t, fills: [], note: '' });
     } catch (e) { if (t === S.sel && tf === chartTf()) host.innerHTML = `<div class="chart-error">${esc(e?.message || 'Chart unavailable.')}</div>`; }
   }
-  // V2.25.3: the chart timeframe is the board's one shared choice (app.js state.chartTf, localStorage radar.v2.chartTimeframe).
+  // V2.25.4: the chart timeframe is the board's one shared choice (app.js state.chartTf, localStorage radar.v2.chartTimeframe).
   // The market line above keeps reading 2m prices regardless of this switch.
   const TFS = ['2m', '10m', '1h', 'D'];
   function chartTf() { const v = typeof window.radarChartTf === 'function' ? window.radarChartTf() : '2m'; return TFS.includes(v) ? v : '2m'; }
@@ -585,6 +585,7 @@ if (hasDom) {
     t = String(t || '').trim().toUpperCase();
     if (!/^[A-Z][A-Z0-9.\-]{0,9}$/.test(t)) return;
     S.sel = t;
+    window.radarSetSelected?.(t); // G3 (V2.25.4): a real pick carries to Now when Now opens (the auto first selection does not)
     const inp = $('tdTick'); if (inp && inp.value !== t) inp.value = t;
     paintWatchSel(); paintCard(); paintNews();
     if (S.overlay) ensureDayBars([t]);
