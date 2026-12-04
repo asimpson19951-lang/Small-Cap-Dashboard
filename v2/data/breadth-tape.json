@@ -1,33 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-04T11:11:17.218Z",
+  "generated_at": "2026-12-04T19:48:33.843Z",
   "breadth": {
     "source": "monster_day_breadth",
     "definition": "Daily entries beyond the calibrated 8EMA extension band in the mid/large-cap study universe.",
     "status": "current",
-    "as_of": "2026-12-03",
+    "as_of": "2026-12-04",
     "expected_session": "2026-12-03",
     "rows": [
-      {
-        "et_date": "2026-08-17",
-        "above": 43,
-        "below": 42,
-        "side_max": 43,
-        "side_max_side": "ABOVE",
-        "total": 85,
-        "universe_evaluated": 2104,
-        "universe_warm": 2101,
-        "themes_burning": 3,
-        "theme_names": [
-          "Cooling",
-          "Precious Metals",
-          "Miner Pivot"
-        ],
-        "percentile_reached": null,
-        "monster": false,
-        "trigger_kind": null,
-        "measured_at": "2026-08-17T20:05:16.13+00:00"
-      },
       {
         "et_date": "2026-08-18",
         "above": 22,
@@ -1156,6 +1136,24 @@
         "monster": false,
         "trigger_kind": null,
         "measured_at": "2026-12-03T21:05:07.654+00:00"
+      },
+      {
+        "et_date": "2026-12-04",
+        "above": 47,
+        "below": 15,
+        "side_max": 47,
+        "side_max_side": "ABOVE",
+        "total": 62,
+        "universe_evaluated": 2070,
+        "universe_warm": 2068,
+        "themes_burning": 1,
+        "theme_names": [
+          "Precious Metals"
+        ],
+        "percentile_reached": 50,
+        "monster": false,
+        "trigger_kind": null,
+        "measured_at": "2026-12-04T19:45:08.438+00:00"
       }
     ]
   },
@@ -1163,13 +1161,13 @@
     "source": "rail_state",
     "definition": "Distinct RTH HOD/LOD re-anchors after the opening session anchor; delayed board rail, not a market-wide execution feed.",
     "status": "current",
-    "as_of": "2026-12-03",
+    "as_of": "2026-12-04",
     "expected_session": "2026-12-03",
-    "et_date": "2026-12-03",
-    "latest_bar": "2026-12-03T20:43:00.000Z",
-    "median_lag_sec": 843,
-    "tickers_measured": 138,
-    "mapped_tickers": 11,
+    "et_date": "2026-12-04",
+    "latest_bar": "2026-12-04T19:33:00.000Z",
+    "median_lag_sec": 844,
+    "tickers_measured": 111,
+    "mapped_tickers": 2,
     "unmapped_tickers": [
       "ABOS",
       "ADGM",
@@ -1188,7 +1186,6 @@
       "AMOD",
       "AMR",
       "APUS",
-      "ARBB",
       "ARTL",
       "AUID",
       "AZI",
@@ -1202,8 +1199,10 @@
       "BKYI",
       "BMGL",
       "BNAI",
-      "BRLS",
+      "BRUN",
+      "BTBT",
       "BTCT",
+      "BTDR",
       "BTTC",
       "BURU",
       "BWET",
@@ -1234,6 +1233,7 @@
       "EDSA",
       "EHGO",
       "ELAB",
+      "EROC",
       "EZGO",
       "FCUV",
       "FEMY",
@@ -1252,6 +1252,7 @@
       "GIPR",
       "GMEX",
       "GOLD",
+      "GOVX",
       "GPRO",
       "GRML",
       "GYGY",
@@ -1274,209 +1275,39 @@
       "JDZG",
       "JEM",
       "JUNS",
-      "JXG",
       "JZ",
       "JZXN",
-      "KUST",
-      "LABT",
-      "LAC",
-      "LBGJ",
-      "LHSW",
-      "LIDR",
-      "LNKS",
-      "LOOP",
-      "LUCY",
-      "MEDS",
-      "MFI",
-      "MI",
-      "MMA",
-      "MNDR",
-      "MOVE",
-      "MRNO",
-      "MSS",
-      "MTEN",
-      "MYSZ",
-      "NCI",
-      "NCPL"
+      "KEEL"
     ],
-    "hod_hits": 657,
-    "lod_hits": 443,
+    "hod_hits": 321,
+    "lod_hits": 508,
     "themes": [
       {
-        "name": "AI Infra",
-        "stage": "BUILDING",
-        "members_measured": 2,
-        "members_expected": 17,
-        "hod_hits": 49,
-        "lod_hits": 4,
-        "hod_names": 2,
-        "lod_names": 1,
-        "highs": [
-          {
-            "ticker": "BRUN",
-            "hits": 31,
-            "mins_since": 0
-          },
-          {
-            "ticker": "EROC",
-            "hits": 18,
-            "mins_since": 192
-          }
-        ],
-        "lows": [
-          {
-            "ticker": "EROC",
-            "hits": 4,
-            "mins_since": 356
-          }
-        ]
-      },
-      {
-        "name": "Miner Pivot",
-        "stage": "BUILDING",
-        "members_measured": 3,
-        "members_expected": 11,
-        "hod_hits": 34,
-        "lod_hits": 12,
-        "hod_names": 3,
-        "lod_names": 3,
-        "highs": [
-          {
-            "ticker": "BTBT",
-            "hits": 20,
-            "mins_since": 220
-          },
-          {
-            "ticker": "BTDR",
-            "hits": 8,
-            "mins_since": 278
-          },
-          {
-            "ticker": "KEEL",
-            "hits": 6,
-            "mins_since": 158
-          }
-        ],
-        "lows": [
-          {
-            "ticker": "KEEL",
-            "hits": 6,
-            "mins_since": 12
-          },
-          {
-            "ticker": "BTDR",
-            "hits": 5,
-            "mins_since": 330
-          },
-          {
-            "ticker": "BTBT",
-            "hits": 1,
-            "mins_since": 334
-          }
-        ]
-      },
-      {
         "name": "Rare Earths",
-        "stage": "PARABOLIC",
-        "members_measured": 3,
+        "stage": "CRACKING",
+        "members_measured": 2,
         "members_expected": 6,
-        "hod_hits": 7,
-        "lod_hits": 17,
-        "hod_names": 2,
-        "lod_names": 3,
-        "highs": [
-          {
-            "ticker": "ALOY",
-            "hits": 4,
-            "mins_since": 272
-          },
-          {
-            "ticker": "CRML",
-            "hits": 3,
-            "mins_since": 274
-          }
-        ],
-        "lows": [
-          {
-            "ticker": "ALOY",
-            "hits": 8,
-            "mins_since": 352
-          },
-          {
-            "ticker": "NB",
-            "hits": 5,
-            "mins_since": 6
-          },
-          {
-            "ticker": "CRML",
-            "hits": 4,
-            "mins_since": 356
-          }
-        ]
-      },
-      {
-        "name": "Space",
-        "stage": "BUILDING",
-        "members_measured": 1,
-        "members_expected": 7,
-        "hod_hits": 11,
-        "lod_hits": 4,
+        "hod_hits": 1,
+        "lod_hits": 22,
         "hod_names": 1,
-        "lod_names": 1,
+        "lod_names": 2,
         "highs": [
           {
-            "ticker": "LUNR",
-            "hits": 11,
-            "mins_since": 4
+            "ticker": "CRML",
+            "hits": 1,
+            "mins_since": 300
           }
         ],
         "lows": [
           {
-            "ticker": "LUNR",
-            "hits": 4,
-            "mins_since": 138
-          }
-        ]
-      },
-      {
-        "name": "Biotech",
-        "stage": "EMERGING",
-        "members_measured": 1,
-        "members_expected": 4,
-        "hod_hits": 0,
-        "lod_hits": 12,
-        "hod_names": 0,
-        "lod_names": 1,
-        "highs": [],
-        "lows": [
-          {
-            "ticker": "MBOT",
+            "ticker": "CRML",
             "hits": 12,
-            "mins_since": 26
-          }
-        ]
-      },
-      {
-        "name": "Nuclear",
-        "stage": "MATURE",
-        "members_measured": 1,
-        "members_expected": 7,
-        "hod_hits": 7,
-        "lod_hits": 2,
-        "hod_names": 1,
-        "lod_names": 1,
-        "highs": [
+            "mins_since": 258
+          },
           {
-            "ticker": "LEU",
-            "hits": 7,
-            "mins_since": 98
-          }
-        ],
-        "lows": [
-          {
-            "ticker": "LEU",
-            "hits": 2,
-            "mins_since": 180
+            "ticker": "ALOY",
+            "hits": 10,
+            "mins_since": 238
           }
         ]
       }
@@ -1705,12 +1536,12 @@
   "calendar": {
     "definition": "Official U.S. macro release schedules plus the existing Finnhub-backed theme-member earnings calendar.",
     "window": {
-      "from": "2026-12-01T11:11:17.218Z",
-      "to": "2027-01-18T11:11:17.218Z"
+      "from": "2026-12-01T19:48:33.843Z",
+      "to": "2027-01-18T19:48:33.843Z"
     },
     "sources": [
-      "BLS",
       "finnhub",
+      "BLS",
       "BEA",
       "Federal Reserve"
     ],
@@ -1718,12 +1549,12 @@
       {
         "source": "BLS",
         "mode": "last_verified",
-        "verified_at": "2026-12-03T21:42:31.907Z"
+        "verified_at": "2026-12-04T11:11:17.218Z"
       },
       {
         "source": "BEA",
         "mode": "live",
-        "verified_at": "2026-12-04T11:11:17.218Z"
+        "verified_at": "2026-12-04T19:48:33.843Z"
       },
       {
         "source": "Federal Reserve",
@@ -1732,13 +1563,6 @@
       }
     ],
     "events": [
-      {
-        "starts_at": "2026-12-01T10:00:00-05:00",
-        "kind": "MACRO",
-        "title": "Job Openings and Labor Turnover Survey",
-        "source": "BLS",
-        "source_url": "https://www.bls.gov/schedule/news_release/bls.ics"
-      },
       {
         "starts_at": "2026-12-01T16:05:00-05:00",
         "kind": "EARNINGS",
@@ -3139,82 +2963,6 @@
   "earnings_digest": {
     "definition": "Theme-member earnings dates/results plus matched news evidence. Transcript text remains unavailable until a licensed source is connected.",
     "transcript_source": null,
-    "themes": [
-      {
-        "name": "AI Infra",
-        "events": [
-          {
-            "ticker": "MRVL",
-            "report_date": "2026-12-01",
-            "session": "AMC",
-            "eps_estimate": 1.1133,
-            "eps_actual": 1.11,
-            "surprise_pct": -0.3,
-            "status": "REPORTED",
-            "source": "finnhub",
-            "headlines": [],
-            "transcript_status": "UNAVAILABLE"
-          },
-          {
-            "ticker": "AVGO",
-            "report_date": "2026-12-09",
-            "session": "AMC",
-            "eps_estimate": 3.8908,
-            "eps_actual": null,
-            "surprise_pct": null,
-            "status": "SCHEDULED",
-            "source": "finnhub",
-            "headlines": [],
-            "transcript_status": "UNAVAILABLE"
-          },
-          {
-            "ticker": "ORCL",
-            "report_date": "2026-12-14",
-            "session": null,
-            "eps_estimate": 1.9338,
-            "eps_actual": null,
-            "surprise_pct": null,
-            "status": "SCHEDULED",
-            "source": "finnhub",
-            "headlines": [],
-            "transcript_status": "UNAVAILABLE"
-          }
-        ]
-      },
-      {
-        "name": "Memory",
-        "events": [
-          {
-            "ticker": "MU",
-            "report_date": "2026-12-17",
-            "session": "AMC",
-            "eps_estimate": 39.3915,
-            "eps_actual": null,
-            "surprise_pct": null,
-            "status": "SCHEDULED",
-            "source": "finnhub",
-            "headlines": [],
-            "transcript_status": "UNAVAILABLE"
-          }
-        ]
-      },
-      {
-        "name": "Space",
-        "events": [
-          {
-            "ticker": "PL",
-            "report_date": "2026-12-10",
-            "session": "AMC",
-            "eps_estimate": -0.0262,
-            "eps_actual": null,
-            "surprise_pct": null,
-            "status": "SCHEDULED",
-            "source": "finnhub",
-            "headlines": [],
-            "transcript_status": "UNAVAILABLE"
-          }
-        ]
-      }
-    ]
+    "themes": []
   }
 }
