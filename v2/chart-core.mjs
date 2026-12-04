@@ -17,7 +17,7 @@
 // Module charts keep returning their own static SVG string (the no-JS / node fallback); they add
 // data-tvc="<id>" via registerChart(), and the hydrator below swaps that static SVG for the shared interactive chart.
 
-import { renderTvChart, indicators as tvIndicators } from './tv-chart.mjs?v=V2.25.3';
+import { renderTvChart, indicators as tvIndicators } from './tv-chart.mjs?v=V2.25.4';
 
 export const CHART_TOKENS = Object.freeze({
   bg: '#000000',          // pane

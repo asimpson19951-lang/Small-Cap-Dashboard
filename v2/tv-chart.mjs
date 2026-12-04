@@ -469,7 +469,19 @@ export function renderTvChart(opts = {}) {
     }
     const parts = [];
     const add = (letter, val, color) => parts.push({ letter, val, color });
-    const wide = width >= 700;
+    // V2.25.4 (G5): show O H L when the full legend (pill + O H L C + change + Vol) fits inside the plot pane, measured with the same
+    // textWidth used to place it; replaces the fixed width >= 700 cutoff (the Watchlist chart is 698 px at 1920).
+    const legendNeed = (withOHL) => {
+      let w = 4;
+      if (pill) w += Math.ceil(textWidth(pill, fsL)) + 30 + 8;
+      const seg = (letter, val) => { if (letter) w += textWidth(letter, fsL) * 0.9 + (letter === 'Vol' ? 2 : 0); w += textWidth(val, fsL) + 7; };
+      if (withOHL) { seg('O', money(last.o)); seg('H', money(last.h)); seg('L', money(last.l)); }
+      seg('C', money(last.c));
+      if (ch != null) seg('', `${signed(ch, `$${Math.abs(ch).toFixed(2)}`)} (${signed(chp, `${Math.abs(chp).toFixed(2)}%`)})`);
+      if (last.v != null && width >= 420) seg('Vol', volShort(last.v, 2, ' '));
+      return w;
+    };
+    const wide = width >= 700 || legendNeed(true) <= paneW - 8;
     if (wide) { add('O', money(last.o), vcol); add('H', money(last.h), vcol); add('L', money(last.l), vcol); }
     add('C', money(last.c), vcol);
     if (ch != null) add('', `${signed(ch, `$${Math.abs(ch).toFixed(2)}`)} (${signed(chp, `${Math.abs(chp).toFixed(2)}%`)})`, vcol);

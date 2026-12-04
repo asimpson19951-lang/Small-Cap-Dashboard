@@ -15,7 +15,7 @@
 .tvc-host svg.tvc path.chart-line-sma200 { stroke: #8b1e3f !important; }
 
 .tvc-bar { position: absolute; top: 26px; left: 8px; z-index: 3; display: flex; gap: 4px; align-items: center; }
-/* V2.25.3: in the click-away pop-up the chips ride the OHLC legend row on the right (left of the price scale) so they never sit on candles. */
+/* V2.25.4: in the click-away pop-up the chips ride the OHLC legend row on the right (left of the price scale) so they never sit on candles. */
 #regimeChartHost .tvc-bar { top: 3px; left: auto; right: 96px; }
 @media (max-width: 960px) { #regimeChartHost .tvc-bar { top: 26px; left: 8px; right: auto; } } /* narrow: below the legend, as on the TI chart */
 .tvc-bar .tvc-tf, .tvc-bar .tvc-btn, .tvc-bar .tvc-help {
@@ -80,3 +80,10 @@
 
 /* ---- list walk (R1-R6): the row Space / j / k landed on ---- */
 [data-walk-current] { outline: 1px solid #e0e5e7; outline-offset: -1px; }
+
+/* V2.25.4 (G6): at 1280 the Watchlist "Scheduled" table was 603 px in a 505 px box (Implied % and Past ER % behind an inner scrollbar).
+   Cause: the long nowrap event names (e.g. the University of Michigan line) set the table min-width. They wrap, and cell padding goes 8 to 5 px, below 1400 px; 1920 and 2560 are untouched. */
+@media (max-width: 1400px) and (min-width: 761px) {
+  #view-today #tdSt tbody th[colspan] { white-space: normal; }
+  #view-today #tdSt th, #view-today #tdSt td { padding-left: 5px; padding-right: 5px; }
+}

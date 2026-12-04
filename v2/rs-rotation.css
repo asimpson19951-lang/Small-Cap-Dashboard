@@ -191,3 +191,6 @@
 .sk.rs .head.rs-headrow { align-items: center; gap: 8px 18px; margin: 0 0 12px; }
 .sk.rs .head.rs-headrow .info-chip { margin-left: -10px; }
 .sk.rs .head.rs-headrow .rs-ctlrow { margin: 0 0 0 10px; }
+
+/* V2.25.4 (G7): the two mean-reversion evidence tables need ~830 px each (7 columns with sub-lines), more than half the page at 1920 and 2560, so they always stack. */
+.sk.rs .rs-evgrid { grid-template-columns: minmax(0, 1fr); gap: 14px; }

@@ -183,3 +183,8 @@ body.nd-on #nsCard { display: none !important; }
 #selectedStockPanel .selected-stock-metrics .fact-value.fact-float { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: normal; word-break: normal; }
 #selectedStockPanel .selected-stock-metrics .fact-value.fact-float .fact-asof { display: block; margin-top: 1px; color: var(--text-2, #bec7cd); font: 400 11.5px/1.2 var(--sans, "Segoe UI", sans-serif); }
 #selectedStockPanel .selected-stock-metrics .fact-value.fact-float .float-flag { display: inline-block; }
+
+/* V2.25.4 (G8): stat-block captions wrap to a second line instead of cutting mid-word; the stretch tiles' captions wrap to at most 2 lines
+   (the very long "since ..." line ends in an ellipsis there; the full text needs a title from now-stretch.mjs). */
+.nd-sc .s, .nd-sc .v small:not(.nd-u) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+#nowStretch .tile .s { white-space: normal; overflow: hidden; text-overflow: ellipsis; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
