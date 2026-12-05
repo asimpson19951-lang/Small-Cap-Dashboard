@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-04T19:48:33.843Z",
+  "generated_at": "2026-12-05T03:45:00.339Z",
   "breadth": {
     "source": "monster_day_breadth",
     "definition": "Daily entries beyond the calibrated 8EMA extension band in the mid/large-cap study universe.",
     "status": "current",
     "as_of": "2026-12-04",
-    "expected_session": "2026-12-03",
+    "expected_session": "2026-12-04",
     "rows": [
       {
         "et_date": "2026-08-18",
@@ -1139,13 +1139,13 @@
       },
       {
         "et_date": "2026-12-04",
-        "above": 47,
-        "below": 15,
-        "side_max": 47,
+        "above": 66,
+        "below": 14,
+        "side_max": 66,
         "side_max_side": "ABOVE",
-        "total": 62,
-        "universe_evaluated": 2070,
-        "universe_warm": 2068,
+        "total": 80,
+        "universe_evaluated": 2072,
+        "universe_warm": 2069,
         "themes_burning": 1,
         "theme_names": [
           "Precious Metals"
@@ -1153,7 +1153,7 @@
         "percentile_reached": 50,
         "monster": false,
         "trigger_kind": null,
-        "measured_at": "2026-12-04T19:45:08.438+00:00"
+        "measured_at": "2026-12-04T21:05:02.774+00:00"
       }
     ]
   },
@@ -1162,12 +1162,12 @@
     "definition": "Distinct RTH HOD/LOD re-anchors after the opening session anchor; delayed board rail, not a market-wide execution feed.",
     "status": "current",
     "as_of": "2026-12-04",
-    "expected_session": "2026-12-03",
+    "expected_session": "2026-12-04",
     "et_date": "2026-12-04",
-    "latest_bar": "2026-12-04T19:33:00.000Z",
-    "median_lag_sec": 844,
-    "tickers_measured": 111,
-    "mapped_tickers": 2,
+    "latest_bar": "2026-12-04T20:43:00.000Z",
+    "median_lag_sec": 845,
+    "tickers_measured": 113,
+    "mapped_tickers": 3,
     "unmapped_tickers": [
       "ABOS",
       "ADGM",
@@ -1186,6 +1186,7 @@
       "AMOD",
       "AMR",
       "APUS",
+      "ARBB",
       "ARTL",
       "AUID",
       "AZI",
@@ -1205,7 +1206,6 @@
       "BTDR",
       "BTTC",
       "BURU",
-      "BWET",
       "CENN",
       "CHAI",
       "CHOW",
@@ -1234,6 +1234,7 @@
       "EHGO",
       "ELAB",
       "EROC",
+      "EVRL",
       "EZGO",
       "FCUV",
       "FEMY",
@@ -1279,8 +1280,8 @@
       "JZXN",
       "KEEL"
     ],
-    "hod_hits": 321,
-    "lod_hits": 508,
+    "hod_hits": 336,
+    "lod_hits": 599,
     "themes": [
       {
         "name": "Rare Earths",
@@ -1288,28 +1289,46 @@
         "members_measured": 2,
         "members_expected": 6,
         "hod_hits": 1,
-        "lod_hits": 22,
+        "lod_hits": 27,
         "hod_names": 1,
         "lod_names": 2,
         "highs": [
           {
             "ticker": "CRML",
             "hits": 1,
-            "mins_since": 300
+            "mins_since": 370
           }
         ],
         "lows": [
           {
-            "ticker": "CRML",
-            "hits": 12,
-            "mins_since": 258
+            "ticker": "ALOY",
+            "hits": 15,
+            "mins_since": 16
           },
           {
-            "ticker": "ALOY",
-            "hits": 10,
-            "mins_since": 238
+            "ticker": "CRML",
+            "hits": 12,
+            "mins_since": 328
           }
         ]
+      },
+      {
+        "name": "Oil Tanker Freight Squeeze",
+        "stage": "EMERGING",
+        "members_measured": 1,
+        "members_expected": 5,
+        "hod_hits": 2,
+        "lod_hits": 0,
+        "hod_names": 1,
+        "lod_names": 0,
+        "highs": [
+          {
+            "ticker": "BWET",
+            "hits": 2,
+            "mins_since": 354
+          }
+        ],
+        "lows": []
       }
     ]
   },
@@ -1317,7 +1336,7 @@
     "source": "CFTC Commitments of Traders Public Reporting Environment",
     "source_url": "https://publicreporting.cftc.gov/stories/s/r4w3-av2u",
     "cadence": "Weekly; Friday release using positions as of Tuesday close.",
-    "report_date": "2026-11-24",
+    "report_date": "2026-12-01",
     "contracts_expected": 14,
     "contracts_measured": 14,
     "contracts": [
@@ -1326,235 +1345,235 @@
         "label": "S&P 500",
         "dataset": "TFF",
         "market": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
-        "report_date": "2026-11-24",
-        "open_interest": 2177354,
+        "report_date": "2026-12-01",
+        "open_interest": 2093279,
         "primary_label": "Leveraged funds",
-        "primary_net": -232437,
-        "primary_net_pct_oi": -10.67520485874139,
-        "primary_weekly_change": 2541,
+        "primary_net": -248360,
+        "primary_net_pct_oi": -11.864639161812638,
+        "primary_weekly_change": -15923,
         "secondary_label": "Asset managers",
-        "secondary_net": 916550,
-        "secondary_net_pct_oi": 42.09467087115829
+        "secondary_net": 931356,
+        "secondary_net_pct_oi": 44.49268348844087
       },
       {
         "key": "NQ",
         "label": "Nasdaq 100",
         "dataset": "TFF",
         "market": "NASDAQ MINI - CHICAGO MERCANTILE EXCHANGE",
-        "report_date": "2026-11-24",
-        "open_interest": 316859,
+        "report_date": "2026-12-01",
+        "open_interest": 311327,
         "primary_label": "Leveraged funds",
-        "primary_net": -8937,
-        "primary_net_pct_oi": -2.8204974452358935,
-        "primary_weekly_change": 1991,
+        "primary_net": -18061,
+        "primary_net_pct_oi": -5.801295743703565,
+        "primary_weekly_change": -9124,
         "secondary_label": "Asset managers",
-        "secondary_net": 86470,
-        "secondary_net_pct_oi": 27.289740862654998
+        "secondary_net": 82414,
+        "secondary_net_pct_oi": 26.471844716327205
       },
       {
         "key": "RTY",
         "label": "Russell 2000",
         "dataset": "TFF",
         "market": "RUSSELL E-MINI - CHICAGO MERCANTILE EXCHANGE",
-        "report_date": "2026-11-24",
-        "open_interest": 466294,
+        "report_date": "2026-12-01",
+        "open_interest": 452051,
         "primary_label": "Leveraged funds",
-        "primary_net": -8539,
-        "primary_net_pct_oi": -1.83124809669436,
-        "primary_weekly_change": 33814,
+        "primary_net": -31168,
+        "primary_net_pct_oi": -6.894797268449798,
+        "primary_weekly_change": -22629,
         "secondary_label": "Asset managers",
-        "secondary_net": 19996,
-        "secondary_net_pct_oi": 4.288281642054155
+        "secondary_net": 15536,
+        "secondary_net_pct_oi": 3.4367803632775944
       },
       {
         "key": "VIX",
         "label": "VIX",
         "dataset": "TFF",
         "market": "VIX FUTURES - CBOE FUTURES EXCHANGE",
-        "report_date": "2026-11-24",
-        "open_interest": 357608,
+        "report_date": "2026-12-01",
+        "open_interest": 318554,
         "primary_label": "Leveraged funds",
-        "primary_net": -54477,
-        "primary_net_pct_oi": -15.233719603588286,
-        "primary_weekly_change": 18439,
+        "primary_net": -35622,
+        "primary_net_pct_oi": -11.182405494829762,
+        "primary_weekly_change": 18855,
         "secondary_label": "Asset managers",
-        "secondary_net": 46455,
-        "secondary_net_pct_oi": 12.99048119728865
+        "secondary_net": 56238,
+        "secondary_net_pct_oi": 17.65414968890675
       },
       {
         "key": "DXY",
         "label": "U.S. Dollar",
         "dataset": "TFF",
         "market": "USD INDEX - ICE FUTURES U.S.",
-        "report_date": "2026-11-24",
-        "open_interest": 53875,
+        "report_date": "2026-12-01",
+        "open_interest": 52686,
         "primary_label": "Leveraged funds",
-        "primary_net": -565,
-        "primary_net_pct_oi": -1.048723897911833,
-        "primary_weekly_change": 686,
+        "primary_net": -1546,
+        "primary_net_pct_oi": -2.9343658656948715,
+        "primary_weekly_change": -981,
         "secondary_label": "Asset managers",
-        "secondary_net": 18381,
-        "secondary_net_pct_oi": 34.11786542923434
+        "secondary_net": 19554,
+        "secondary_net_pct_oi": 37.114223892495154
       },
       {
         "key": "EUR",
         "label": "Euro FX",
         "dataset": "TFF",
         "market": "EURO FX - CHICAGO MERCANTILE EXCHANGE",
-        "report_date": "2026-11-24",
-        "open_interest": 926089,
+        "report_date": "2026-12-01",
+        "open_interest": 914133,
         "primary_label": "Leveraged funds",
-        "primary_net": -56223,
-        "primary_net_pct_oi": -6.0710147728782005,
-        "primary_weekly_change": 20364,
+        "primary_net": -62701,
+        "primary_net_pct_oi": -6.859067553627317,
+        "primary_weekly_change": -6478,
         "secondary_label": "Asset managers",
-        "secondary_net": 150562,
-        "secondary_net_pct_oi": 16.25783267051007
+        "secondary_net": 188237,
+        "secondary_net_pct_oi": 20.59186135934268
       },
       {
         "key": "10Y",
         "label": "10Y Treasury",
         "dataset": "TFF",
         "market": "UST 10Y NOTE - CHICAGO BOARD OF TRADE",
-        "report_date": "2026-11-24",
-        "open_interest": 6595402,
+        "report_date": "2026-12-01",
+        "open_interest": 6256437,
         "primary_label": "Leveraged funds",
-        "primary_net": -2566916,
-        "primary_net_pct_oi": -38.919780780610495,
-        "primary_weekly_change": -84473,
+        "primary_net": -2468464,
+        "primary_net_pct_oi": -39.45478872399738,
+        "primary_weekly_change": 98452,
         "secondary_label": "Asset managers",
-        "secondary_net": 3333092,
-        "secondary_net_pct_oi": 50.536601104830304
+        "secondary_net": 3246975,
+        "secondary_net_pct_oi": 51.89814905832185
       },
       {
         "key": "BTC",
         "label": "Bitcoin",
         "dataset": "TFF",
         "market": "BITCOIN - CHICAGO MERCANTILE EXCHANGE",
-        "report_date": "2026-11-24",
-        "open_interest": 16679,
+        "report_date": "2026-12-01",
+        "open_interest": 16424,
         "primary_label": "Leveraged funds",
-        "primary_net": -941,
-        "primary_net_pct_oi": -5.641825049463397,
-        "primary_weekly_change": 270,
+        "primary_net": -868,
+        "primary_net_pct_oi": -5.284948855333658,
+        "primary_weekly_change": 73,
         "secondary_label": "Asset managers",
-        "secondary_net": 1205,
-        "secondary_net_pct_oi": 7.2246537562203965
+        "secondary_net": 963,
+        "secondary_net_pct_oi": 5.863370677057964
       },
       {
         "key": "ETH",
         "label": "Ether",
         "dataset": "TFF",
         "market": "ETHER CASH SETTLED - CHICAGO MERCANTILE EXCHANGE",
-        "report_date": "2026-11-24",
-        "open_interest": 24721,
+        "report_date": "2026-12-01",
+        "open_interest": 21721,
         "primary_label": "Leveraged funds",
-        "primary_net": -1376,
-        "primary_net_pct_oi": -5.566117875490473,
-        "primary_weekly_change": 357,
+        "primary_net": -1252,
+        "primary_net_pct_oi": -5.76400718198978,
+        "primary_weekly_change": 124,
         "secondary_label": "Asset managers",
-        "secondary_net": -1876,
-        "secondary_net_pct_oi": -7.588689777921605
+        "secondary_net": -1905,
+        "secondary_net_pct_oi": -8.770314442244832
       },
       {
         "key": "GC",
         "label": "Gold",
         "dataset": "DCOT",
         "market": "GOLD - COMMODITY EXCHANGE INC.",
-        "report_date": "2026-11-24",
-        "open_interest": 373563,
+        "report_date": "2026-12-01",
+        "open_interest": 349733,
         "primary_label": "Managed money",
-        "primary_net": 101411,
-        "primary_net_pct_oi": 27.14696048591536,
-        "primary_weekly_change": -1531,
+        "primary_net": 92294,
+        "primary_net_pct_oi": 26.389845968210036,
+        "primary_weekly_change": -9117,
         "secondary_label": "Producers",
-        "secondary_net": -7121,
-        "secondary_net_pct_oi": -1.9062380374930066
+        "secondary_net": -545,
+        "secondary_net_pct_oi": -0.15583316415665663
       },
       {
         "key": "SI",
         "label": "Silver",
         "dataset": "DCOT",
         "market": "SILVER - COMMODITY EXCHANGE INC.",
-        "report_date": "2026-11-24",
-        "open_interest": 116578,
+        "report_date": "2026-12-01",
+        "open_interest": 107794,
         "primary_label": "Managed money",
-        "primary_net": -915,
-        "primary_net_pct_oi": -0.7848822247765446,
-        "primary_weekly_change": -2195,
+        "primary_net": -1137,
+        "primary_net_pct_oi": -1.0547896914485035,
+        "primary_weekly_change": -222,
         "secondary_label": "Producers",
-        "secondary_net": -10671,
-        "secondary_net_pct_oi": -9.153528109934978
+        "secondary_net": -11214,
+        "secondary_net_pct_oi": -10.403176429114792
       },
       {
         "key": "HG",
         "label": "Copper",
         "dataset": "DCOT",
         "market": "COPPER- #1 - COMMODITY EXCHANGE INC.",
-        "report_date": "2026-11-24",
-        "open_interest": 293181,
+        "report_date": "2026-12-01",
+        "open_interest": 287487,
         "primary_label": "Managed money",
-        "primary_net": 23581,
-        "primary_net_pct_oi": 8.043154228957539,
-        "primary_weekly_change": -5111,
+        "primary_net": 18341,
+        "primary_net_pct_oi": 6.379766737278556,
+        "primary_weekly_change": -5240,
         "secondary_label": "Producers",
-        "secondary_net": -27135,
-        "secondary_net_pct_oi": -9.255374666161858
+        "secondary_net": -28547,
+        "secondary_net_pct_oi": -9.929840305822523
       },
       {
         "key": "CL",
         "label": "WTI Crude",
         "dataset": "DCOT",
         "market": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
-        "report_date": "2026-11-24",
-        "open_interest": 1823549,
+        "report_date": "2026-12-01",
+        "open_interest": 1850112,
         "primary_label": "Managed money",
-        "primary_net": 11914,
-        "primary_net_pct_oi": 0.65334136894594,
-        "primary_weekly_change": -3900,
+        "primary_net": 11962,
+        "primary_net_pct_oi": 0.6465554517780545,
+        "primary_weekly_change": 48,
         "secondary_label": "Producers",
-        "secondary_net": 380687,
-        "secondary_net_pct_oi": 20.876159620607947
+        "secondary_net": 388686,
+        "secondary_net_pct_oi": 21.008782171025324
       },
       {
         "key": "NG",
         "label": "Natural Gas",
         "dataset": "DCOT",
         "market": "NAT GAS NYME - NEW YORK MERCANTILE EXCHANGE",
-        "report_date": "2026-11-24",
-        "open_interest": 1570129,
+        "report_date": "2026-12-01",
+        "open_interest": 1596726,
         "primary_label": "Managed money",
-        "primary_net": -240300,
-        "primary_net_pct_oi": -15.304474982628816,
-        "primary_weekly_change": -28755,
+        "primary_net": -250649,
+        "primary_net_pct_oi": -15.697683885651012,
+        "primary_weekly_change": -10349,
         "secondary_label": "Producers",
-        "secondary_net": 18368,
-        "secondary_net_pct_oi": 1.1698401851058098
+        "secondary_net": 20638,
+        "secondary_net_pct_oi": 1.2925198186789717
       }
     ]
   },
   "calendar": {
     "definition": "Official U.S. macro release schedules plus the existing Finnhub-backed theme-member earnings calendar.",
     "window": {
-      "from": "2026-12-01T19:48:33.843Z",
-      "to": "2027-01-18T19:48:33.843Z"
+      "from": "2026-12-02T03:45:00.339Z",
+      "to": "2027-01-19T03:45:00.339Z"
     },
     "sources": [
-      "finnhub",
       "BLS",
       "BEA",
-      "Federal Reserve"
+      "Federal Reserve",
+      "finnhub"
     ],
     "source_status": [
       {
         "source": "BLS",
         "mode": "last_verified",
-        "verified_at": "2026-12-04T11:11:17.218Z"
+        "verified_at": "2026-12-04T19:48:33.843Z"
       },
       {
         "source": "BEA",
         "mode": "live",
-        "verified_at": "2026-12-04T19:48:33.843Z"
+        "verified_at": "2026-12-05T03:45:00.339Z"
       },
       {
         "source": "Federal Reserve",
@@ -1563,20 +1582,6 @@
       }
     ],
     "events": [
-      {
-        "starts_at": "2026-12-01T16:05:00-05:00",
-        "kind": "EARNINGS",
-        "title": "MRVL earnings",
-        "ticker": "MRVL",
-        "themes": [
-          "AI Infra"
-        ],
-        "session": "AMC",
-        "source": "finnhub",
-        "eps_estimate": 1.1133,
-        "eps_actual": 1.11,
-        "surprise_pct": -0.3
-      },
       {
         "starts_at": "2026-12-04T08:30:00-05:00",
         "kind": "MACRO",
@@ -1698,300 +1703,6 @@
       }
     ],
     "earnings_all": [
-      {
-        "ticker": "AGX",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 4116075045.96,
-        "eps_estimate": 3.1899
-      },
-      {
-        "ticker": "BF.B",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 13435545679.2,
-        "eps_estimate": 0.4712
-      },
-      {
-        "ticker": "BWTL",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": null,
-        "eps_estimate": null
-      },
-      {
-        "ticker": "CHPT",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 239773393.32,
-        "eps_estimate": -0.5202
-      },
-      {
-        "ticker": "CSIQ",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 373432119.5,
-        "eps_estimate": -0.8486
-      },
-      {
-        "ticker": "CURV",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 234340672.25,
-        "eps_estimate": 0.0051
-      },
-      {
-        "ticker": "DG",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 30630435123.6,
-        "eps_estimate": 1.4569
-      },
-      {
-        "ticker": "DOCU",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 15084896900.92,
-        "eps_estimate": 1.2009
-      },
-      {
-        "ticker": "DSC",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 314305032.284,
-        "eps_estimate": -0.0404
-      },
-      {
-        "ticker": "DXLG",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 27682412.16,
-        "eps_estimate": -0.0204
-      },
-      {
-        "ticker": "FIZZ",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": 3511509978.02,
-        "eps_estimate": 0.459
-      },
-      {
-        "ticker": "GCO",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 332178666.4,
-        "eps_estimate": 0.9696
-      },
-      {
-        "ticker": "GWRE",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 12453347398.45,
-        "eps_estimate": 0.7576
-      },
-      {
-        "ticker": "HOV",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 573877808.1,
-        "eps_estimate": 2.828
-      },
-      {
-        "ticker": "HQL",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": null,
-        "eps_estimate": null
-      },
-      {
-        "ticker": "HRL",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 11144603700,
-        "eps_estimate": 0.376
-      },
-      {
-        "ticker": "HUCK",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": 158511862.57,
-        "eps_estimate": 0.0306
-      },
-      {
-        "ticker": "IDT",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 1677633462.36,
-        "eps_estimate": 1.0403
-      },
-      {
-        "ticker": "IOT",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 21954339285.41,
-        "eps_estimate": 0.1903
-      },
-      {
-        "ticker": "JANL",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": null,
-        "eps_estimate": null
-      },
-      {
-        "ticker": "KR",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 40963232232,
-        "eps_estimate": 1.1953
-      },
-      {
-        "ticker": "LE",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 303123020.04,
-        "eps_estimate": 0.0961
-      },
-      {
-        "ticker": "LX",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": null,
-        "eps_estimate": null
-      },
-      {
-        "ticker": "M",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": 6377933695.32,
-        "eps_estimate": -0.1725
-      },
-      {
-        "ticker": "MEI",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": 397442340.95,
-        "eps_estimate": -0.1414
-      },
-      {
-        "ticker": "MNY",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 29683462.27413,
-        "eps_estimate": 0
-      },
-      {
-        "ticker": "MPU",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": 9453585.9995,
-        "eps_estimate": null
-      },
-      {
-        "ticker": "PATH",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 6592615923.85,
-        "eps_estimate": 0.1954
-      },
-      {
-        "ticker": "PAVS",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": 3822970.39,
-        "eps_estimate": null
-      },
-      {
-        "ticker": "PD",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 1197051067.06,
-        "eps_estimate": 0.3674
-      },
-      {
-        "ticker": "PNBI",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": null,
-        "eps_estimate": null
-      },
-      {
-        "ticker": "REX",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 1301812113.6,
-        "eps_estimate": 0.4636
-      },
-      {
-        "ticker": "S",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 8802162168.93,
-        "eps_estimate": 0.0941
-      },
-      {
-        "ticker": "SAIC",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 6390646266.55,
-        "eps_estimate": 2.3959
-      },
-      {
-        "ticker": "SWBI",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 639413836.8,
-        "eps_estimate": 0.0918
-      },
-      {
-        "ticker": "TORO",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": 182473262.4,
-        "eps_estimate": null
-      },
-      {
-        "ticker": "TTAN",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 5599961769.15,
-        "eps_estimate": 0.2681
-      },
-      {
-        "ticker": "ULTA",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 23311373189.2,
-        "eps_estimate": 5.7928
-      },
-      {
-        "ticker": "VEEV",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 43974443660,
-        "eps_estimate": 2.3901
-      },
-      {
-        "ticker": "VSXY",
-        "report_date": "2026-12-03",
-        "session": "BMO",
-        "market_cap": 6613236473.49,
-        "eps_estimate": 0.0085
-      },
-      {
-        "ticker": "WLTH",
-        "report_date": "2026-12-03",
-        "session": "AMC",
-        "market_cap": 1589876159.2,
-        "eps_estimate": 0.0972
-      },
-      {
-        "ticker": "WYTC",
-        "report_date": "2026-12-03",
-        "session": null,
-        "market_cap": null,
-        "eps_estimate": null
-      },
       {
         "ticker": "BBW",
         "report_date": "2026-12-04",
