@@ -1,28 +1,28 @@
 {
  "meta": {
-  "generated_at_mt": "2026-12-03 21:48 MT",
+  "generated_at_mt": "2026-12-04 21:49 MT",
   "flows_week": {
    "from": "2026-11-19",
    "to": "2026-11-25",
    "label": "Thu 2026-11-19 to Thu 2026-11-25"
   },
-  "flows_snapshot_date": "2026-12-03",
-  "feargreed_as_of": "2026-12-03",
+  "flows_snapshot_date": "2026-12-04",
+  "feargreed_as_of": "2026-12-04",
   "private": true,
   "sources": {
-   "flows.buckets": "2026-12-03 rotation.json",
-   "flows.total": "2026-12-03 rotation.json (all_buckets_total)",
-   "flows.top_inflows": "2026-12-03 etf-flows.json (summary.top_inflows)",
-   "flows.top_outflows": "2026-12-03 etf-flows.json (summary.top_outflows)",
-   "feargreed.components": "history/*.json via feargreed.mjs report(); 2026-12-03 feargreed.json",
+   "flows.buckets": "2026-12-04 rotation.json",
+   "flows.total": "2026-12-04 rotation.json (all_buckets_total)",
+   "flows.top_inflows": "2026-12-04 etf-flows.json (summary.top_inflows)",
+   "flows.top_outflows": "2026-12-04 etf-flows.json (summary.top_outflows)",
+   "feargreed.components": "history/*.json via feargreed.mjs report(); 2026-12-04 feargreed.json",
    "feargreed.skipped": "pc-missing.json + feargreed README skipped list",
    "superinvestors": "sbr/13f/diffs/<cik>.json transitions[to=2026-06-30]; filing date from 13f/<cik>/2026-06-30.json filings[]",
-   "insiders": "sbr/events/clusters/2026-12-02.json; suspect rules from builds/alerts ipoAllocationSuspect"
+   "insiders": "sbr/events/clusters/2026-12-03.json; suspect rules from builds/alerts ipoAllocationSuspect"
   },
-  "breadth_as_of": "2026-12-03",
+  "breadth_as_of": "2026-12-04",
   "page_name": "Market Internals",
   "superinvestors_quarter": "Q2 2026",
-  "insiders_as_of": "2026-12-02"
+  "insiders_as_of": "2026-12-03"
  },
  "flows": {
   "caveats": [
@@ -39,7 +39,7 @@
    "net_usd": 0,
    "pct_aum": 0,
    "net_ex_suspect_usd": 0,
-   "fund_count": 2979,
+   "fund_count": 2977,
    "stale_count": 1023
   },
   "universe_size": 2981,
@@ -215,14 +215,14 @@
     "pct_aum": 0,
     "net_ex_suspect_usd": 0,
     "pct_aum_ex_suspect": 0,
-    "start_aum_usd": 504360883114,
-    "fund_count": 311,
+    "start_aum_usd": 504350560684,
+    "fund_count": 310,
     "stale_count": 122,
     "excluded": {
      "split": 0,
      "split_suspect": 0,
      "multi_week_step": 0,
-     "no_data": 1
+     "no_data": 2
     },
     "flagged": {
      "large_pct_aum": 0,
@@ -244,11 +244,11 @@
      },
      {
       "as_of": "2026-09-24",
-      "net_usd": -4455500411
+      "net_usd": -4454233211
      },
      {
       "as_of": "2026-10-01",
-      "net_usd": 915239505
+      "net_usd": 913216055
      },
      {
       "as_of": "2026-10-08",
@@ -303,7 +303,7 @@
      "large_pct_aum": 0,
      "reversal_suspect": 0
     },
-    "net_4w_usd": 1154743098,
+    "net_4w_usd": 1179025998,
     "history": [
      {
       "as_of": "2026-09-03",
@@ -347,7 +347,7 @@
      },
      {
       "as_of": "2026-11-12",
-      "net_usd": -2463454411
+      "net_usd": -2439171511
      },
      {
       "as_of": "2026-11-19",
@@ -365,14 +365,14 @@
     "pct_aum": 0,
     "net_ex_suspect_usd": 0,
     "pct_aum_ex_suspect": 0,
-    "start_aum_usd": 4550804524239,
-    "fund_count": 314,
+    "start_aum_usd": 4550765419779,
+    "fund_count": 313,
     "stale_count": 92,
     "excluded": {
      "split": 0,
      "split_suspect": 0,
      "multi_week_step": 0,
-     "no_data": 0
+     "no_data": 1
     },
     "flagged": {
      "large_pct_aum": 0,
@@ -394,7 +394,7 @@
      },
      {
       "as_of": "2026-09-24",
-      "net_usd": 67096165566
+      "net_usd": 67095748366
      },
      {
       "as_of": "2026-10-01",
@@ -1578,7 +1578,7 @@
      "large_pct_aum": 0,
      "reversal_suspect": 0
     },
-    "net_4w_usd": -2515836135,
+    "net_4w_usd": -2500367435,
     "history": [
      {
       "as_of": "2026-09-03",
@@ -1622,7 +1622,7 @@
      },
      {
       "as_of": "2026-11-12",
-      "net_usd": -1058687550
+      "net_usd": -1043218850
      },
      {
       "as_of": "2026-11-19",
@@ -2746,18 +2746,14 @@
    {
     "id": "pct_above_50dma",
     "label": "Stocks above 50-day MA",
-    "value": 48.5,
+    "value": 48.1,
     "unit": "%",
-    "as_of": "2026-12-03",
-    "percentile_pct": 38.5,
+    "as_of": "2026-12-04",
+    "percentile_pct": 37.6,
     "history_n": 502,
-    "window_from": "2024-12-03",
-    "eligible_n": 2994,
+    "window_from": "2024-12-04",
+    "eligible_n": 2996,
     "spark": [
-     {
-      "date": "2026-09-10",
-      "value": 36.2
-     },
      {
       "date": "2026-09-11",
       "value": 38.3
@@ -2993,6 +2989,10 @@
      {
       "date": "2026-12-03",
       "value": 48.5
+     },
+     {
+      "date": "2026-12-04",
+      "value": 48.1
      }
     ],
     "source": "feargreed/history/pct_above_50dma.json"
@@ -3000,18 +3000,14 @@
    {
     "id": "pct_above_200dma",
     "label": "Stocks above 200-day MA",
-    "value": 45,
+    "value": 44.8,
     "unit": "%",
-    "as_of": "2026-12-03",
-    "percentile_pct": 20.3,
+    "as_of": "2026-12-04",
+    "percentile_pct": 19.6,
     "history_n": 502,
-    "window_from": "2024-12-03",
-    "eligible_n": 2848,
+    "window_from": "2024-12-04",
+    "eligible_n": 2850,
     "spark": [
-     {
-      "date": "2026-09-10",
-      "value": 54
-     },
      {
       "date": "2026-09-11",
       "value": 54.9
@@ -3247,6 +3243,10 @@
      {
       "date": "2026-12-03",
       "value": 45
+     },
+     {
+      "date": "2026-12-04",
+      "value": 44.8
      }
     ],
     "source": "feargreed/history/pct_above_200dma.json"
@@ -3254,18 +3254,14 @@
    {
     "id": "new_52w_highs",
     "label": "New 52-week highs",
-    "value": 79,
+    "value": 133,
     "unit": "tickers",
-    "as_of": "2026-12-03",
-    "percentile_pct": 42.3,
+    "as_of": "2026-12-04",
+    "percentile_pct": 69.9,
     "history_n": 502,
-    "window_from": "2024-12-03",
-    "eligible_n": 2870,
+    "window_from": "2024-12-04",
+    "eligible_n": 2871,
     "spark": [
-     {
-      "date": "2026-09-10",
-      "value": 43
-     },
      {
       "date": "2026-09-11",
       "value": 47
@@ -3501,6 +3497,10 @@
      {
       "date": "2026-12-03",
       "value": 79
+     },
+     {
+      "date": "2026-12-04",
+      "value": 133
      }
     ],
     "source": "feargreed/history/new_52w_highs.json"
@@ -3508,18 +3508,14 @@
    {
     "id": "new_52w_lows",
     "label": "New 52-week lows",
-    "value": 72,
+    "value": 45,
     "unit": "tickers",
-    "as_of": "2026-12-03",
-    "percentile_pct": 66,
+    "as_of": "2026-12-04",
+    "percentile_pct": 43.8,
     "history_n": 502,
-    "window_from": "2024-12-03",
-    "eligible_n": 2870,
+    "window_from": "2024-12-04",
+    "eligible_n": 2871,
     "spark": [
-     {
-      "date": "2026-09-10",
-      "value": 120
-     },
      {
       "date": "2026-09-11",
       "value": 78
@@ -3755,6 +3751,10 @@
      {
       "date": "2026-12-03",
       "value": 72
+     },
+     {
+      "date": "2026-12-04",
+      "value": 45
      }
     ],
     "source": "feargreed/history/new_52w_lows.json"
@@ -3762,18 +3762,14 @@
    {
     "id": "new_52w_highs_minus_lows",
     "label": "New highs minus new lows",
-    "value": 7,
+    "value": 88,
     "unit": "tickers",
-    "as_of": "2026-12-03",
-    "percentile_pct": 34.2,
+    "as_of": "2026-12-04",
+    "percentile_pct": 69.5,
     "history_n": 502,
-    "window_from": "2024-12-03",
-    "eligible_n": 2870,
+    "window_from": "2024-12-04",
+    "eligible_n": 2871,
     "spark": [
-     {
-      "date": "2026-09-10",
-      "value": -77
-     },
      {
       "date": "2026-09-11",
       "value": -31
@@ -4009,6 +4005,10 @@
      {
       "date": "2026-12-03",
       "value": 7
+     },
+     {
+      "date": "2026-12-04",
+      "value": 88
      }
     ],
     "source": "feargreed/history/new_52w_highs_minus_lows.json"
@@ -4022,341 +4022,341 @@
    {
     "id": "vix",
     "label": "VIX",
-    "value": 18.46,
+    "value": 21.67,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 64.5,
+    "as_of": "2026-12-04",
+    "percentile_pct": 82.9,
     "window_n": 517,
     "history_n": 517,
     "window_min": 12.77,
-    "window_median": 17.24,
+    "window_median": 17.26,
     "window_max": 52.33,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/vix.json"
    },
    {
     "id": "vix3m",
     "label": "VIX3M",
-    "value": 20.31,
+    "value": 22.54,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 59.1,
+    "as_of": "2026-12-04",
+    "percentile_pct": 83.2,
     "window_n": 502,
     "history_n": 502,
-    "window_min": 16.24,
-    "window_median": 19.835,
+    "window_min": 16.32,
+    "window_median": 19.84,
     "window_max": 41.5,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/vix3m.json"
    },
    {
     "id": "vix9d",
     "label": "VIX9D",
-    "value": 17.99,
+    "value": 22.55,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 68.4,
+    "as_of": "2026-12-04",
+    "percentile_pct": 84.2,
     "window_n": 502,
     "history_n": 502,
     "window_min": 9.17,
-    "window_median": 15.605,
+    "window_median": 15.62,
     "window_max": 67.63,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/vix9d.json"
    },
    {
     "id": "vix_over_vix3m",
     "label": "VIX / VIX3M",
-    "value": 0.9089,
+    "value": 0.9614,
     "unit": "×",
     "unit_note": "ratio (x); <1 = contango",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 66,
+    "as_of": "2026-12-04",
+    "percentile_pct": 82.6,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.758,
-    "window_median": 0.874,
+    "window_median": 0.8744,
     "window_max": 1.2739,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/vix_over_vix3m.json"
    },
    {
     "id": "vix9d_over_vix",
     "label": "VIX9D / VIX",
-    "value": 0.9745,
+    "value": 1.0406,
     "unit": "×",
     "unit_note": "ratio (x); >1 = short-term stress",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 75.1,
+    "as_of": "2026-12-04",
+    "percentile_pct": 89.7,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.6808,
-    "window_median": 0.9101,
+    "window_median": 0.9107,
     "window_max": 1.3321,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/vix9d_over_vix.json"
    },
    {
     "id": "cboe_put_call_total",
     "label": "Cboe put/call, total",
-    "value": 0.8,
+    "value": 0.91,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 21.6,
+    "as_of": "2026-12-04",
+    "percentile_pct": 68.3,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.64,
     "window_median": 0.87,
     "window_max": 1.23,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/cboe_put_call_total.json"
    },
    {
     "id": "cboe_put_call_equity",
     "label": "Cboe put/call, equity",
-    "value": 0.47,
+    "value": 0.64,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 9,
+    "as_of": "2026-12-04",
+    "percentile_pct": 77.2,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.38,
     "window_median": 0.57,
     "window_max": 1.02,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/cboe_put_call_equity.json"
    },
    {
     "id": "cboe_put_call_index",
     "label": "Cboe put/call, index",
-    "value": 0.93,
+    "value": 1.08,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 12.1,
+    "as_of": "2026-12-04",
+    "percentile_pct": 64.2,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.7,
     "window_median": 1.04,
     "window_max": 1.58,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/cboe_put_call_index.json"
    },
    {
     "id": "hyg_ief_ratio",
     "label": "HYG / IEF price ratio",
-    "value": 0.8445,
+    "value": 0.8401,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 54.7,
+    "as_of": "2026-12-04",
+    "percentile_pct": 36,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.7949,
     "window_median": 0.8429,
     "window_max": 0.8684,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/hyg_ief_ratio.json"
    },
    {
     "id": "hyg_ief_ratio_change_20d",
     "label": "HYG / IEF, 20-session change",
-    "value": -0.142,
+    "value": -0.024,
     "unit": "%",
     "unit_note": "% (20 sessions)",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 42.6,
+    "as_of": "2026-12-04",
+    "percentile_pct": 45.5,
     "window_n": 502,
     "history_n": 502,
     "window_min": -5.56,
-    "window_median": 0.1195,
+    "window_median": 0.113,
     "window_max": 4.479,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/hyg_ief_ratio_change_20d.json"
    },
    {
     "id": "lqd_ief_ratio",
     "label": "LQD / IEF price ratio",
-    "value": 1.1392,
+    "value": 1.136,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 12.9,
+    "as_of": "2026-12-04",
+    "percentile_pct": 8.3,
     "window_n": 502,
     "history_n": 502,
     "window_min": 1.1093,
     "window_median": 1.147,
     "window_max": 1.1636,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/lqd_ief_ratio.json"
    },
    {
     "id": "lqd_ief_ratio_change_20d",
     "label": "LQD / IEF, 20-session change",
-    "value": -0.079,
+    "value": -0.176,
     "unit": "%",
     "unit_note": "% (20 sessions)",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 44.5,
+    "as_of": "2026-12-04",
+    "percentile_pct": 40.9,
     "window_n": 502,
     "history_n": 502,
     "window_min": -2.702,
-    "window_median": 0,
+    "window_median": -0.0045,
     "window_max": 1.695,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/lqd_ief_ratio_change_20d.json"
    },
    {
     "id": "spy_tlt_20d_return_spread",
     "label": "SPY minus TLT, 20-day return spread",
-    "value": -1.292,
+    "value": 1.062,
     "unit": "pts",
     "unit_note": "pct pts (SPY 20d ret minus TLT 20d ret)",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 25.4,
+    "as_of": "2026-12-04",
+    "percentile_pct": 48.6,
     "window_n": 502,
     "history_n": 502,
     "window_min": -15.306,
-    "window_median": 1.185,
+    "window_median": 1.1555,
     "window_max": 17.566,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/spy_tlt_20d_return_spread.json"
    },
    {
     "id": "pct_above_50dma",
     "label": "Stocks above 50-day MA",
-    "value": 48.5,
+    "value": 48.1,
     "unit": "%",
     "unit_note": "% of universe",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 38.5,
+    "as_of": "2026-12-04",
+    "percentile_pct": 37.6,
     "window_n": 502,
     "history_n": 502,
     "window_min": 4.2,
-    "window_median": 53.5,
+    "window_median": 53.45,
     "window_max": 79.2,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/pct_above_50dma.json"
    },
    {
     "id": "pct_above_200dma",
     "label": "Stocks above 200-day MA",
-    "value": 45,
+    "value": 44.8,
     "unit": "%",
     "unit_note": "% of universe",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 20.3,
+    "as_of": "2026-12-04",
+    "percentile_pct": 19.6,
     "window_n": 502,
     "history_n": 502,
     "window_min": 12.7,
-    "window_median": 55.6,
+    "window_median": 55.55,
     "window_max": 67.6,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/pct_above_200dma.json"
    },
    {
     "id": "new_52w_highs",
     "label": "New 52-week highs",
-    "value": 79,
+    "value": 133,
     "unit": "tickers",
     "unit_note": "count of tickers",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 42.3,
+    "as_of": "2026-12-04",
+    "percentile_pct": 69.9,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0,
     "window_median": 94.5,
     "window_max": 391,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/new_52w_highs.json"
    },
    {
     "id": "new_52w_lows",
     "label": "New 52-week lows",
-    "value": 72,
+    "value": 45,
     "unit": "tickers",
     "unit_note": "count of tickers",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 66,
+    "as_of": "2026-12-04",
+    "percentile_pct": 43.8,
     "window_n": 502,
     "history_n": 502,
     "window_min": 5,
     "window_median": 49,
     "window_max": 1031,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/new_52w_lows.json"
    },
    {
     "id": "new_52w_highs_minus_lows",
     "label": "New highs minus new lows",
-    "value": 7,
+    "value": 88,
     "unit": "tickers",
     "unit_note": "count of tickers (NH minus NL)",
     "frequency": "daily",
-    "as_of": "2026-12-03",
-    "percentile_pct": 34.2,
+    "as_of": "2026-12-04",
+    "percentile_pct": 69.5,
     "window_n": 502,
     "history_n": 502,
     "window_min": -1019,
     "window_median": 50,
     "window_max": 375,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-04",
     "source": "feargreed/history/new_52w_highs_minus_lows.json"
    },
    {
     "id": "cot_sp500_emini_noncomm_net",
     "label": "COT S&P 500 E-mini, non-commercial net",
-    "value": -52246,
+    "value": -41410,
     "unit": "contracts",
     "unit_note": "contracts (non-commercial long minus short)",
     "frequency": "weekly (Tuesday as-of)",
-    "as_of": "2026-11-24",
-    "percentile_pct": 78.4,
+    "as_of": "2026-12-01",
+    "percentile_pct": 81.3,
     "window_n": 104,
     "history_n": 104,
     "window_min": -225074,
-    "window_median": -107349,
+    "window_median": -105608.5,
     "window_max": 80613,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-10",
     "source": "feargreed/history/cot_sp500_emini_noncomm_net.json"
    },
    {
     "id": "cot_vix_futures_noncomm_net",
     "label": "COT VIX futures, non-commercial net",
-    "value": -33674,
+    "value": -27583,
     "unit": "contracts",
     "unit_note": "contracts (non-commercial long minus short)",
     "frequency": "weekly (Tuesday as-of)",
-    "as_of": "2026-11-24",
-    "percentile_pct": 71.6,
+    "as_of": "2026-12-01",
+    "percentile_pct": 77.4,
     "window_n": 104,
     "history_n": 104,
     "window_min": -120434,
     "window_median": -60052,
     "window_max": 10943,
-    "window_from": "2024-12-03",
+    "window_from": "2024-12-10",
     "source": "feargreed/history/cot_vix_futures_noncomm_net.json"
    },
    {
@@ -5595,10 +5595,10 @@
   "source": "sbr/13f/diffs/<cik>.json transitions[to=2026-06-30]; filing date from 13f/<cik>/2026-06-30.json filings[]"
  },
  "insiders": {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "window_days": 10,
   "recent_days": 10,
-  "clusters_in_file": 76,
+  "clusters_in_file": 85,
   "clusters": [
    {
     "ticker": "BPRE",
@@ -5627,6 +5627,36 @@
       "shares": 9600,
       "avg_price": 11.36,
       "value_usd": 109056
+     }
+    ]
+   },
+   {
+    "ticker": "ABTC",
+    "issuer_name": "American Bitcoin Corp.",
+    "n_insiders": 2,
+    "n_buys": 2,
+    "total_usd": 4307674.5,
+    "window_start": "2026-12-02",
+    "window_end": "2026-12-02",
+    "first_filed": "2026-12-03",
+    "last_filed": "2026-12-03",
+    "market_cap": 364839753.06,
+    "cap_tag": "small",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Mateen Justin",
+      "role": "director",
+      "shares": 675000,
+      "avg_price": 5.98,
+      "value_usd": 4038592.5
+     },
+     {
+      "name": "Busch Richard",
+      "role": "director",
+      "shares": 45000,
+      "avg_price": 5.98,
+      "value_usd": 269082
      }
     ]
    },
@@ -5701,6 +5731,36 @@
       "shares": 27000,
       "avg_price": 4.06,
       "value_usd": 109530
+     }
+    ]
+   },
+   {
+    "ticker": "FIVN",
+    "issuer_name": "Five9, Inc.",
+    "n_insiders": 2,
+    "n_buys": 2,
+    "total_usd": 1783772.41,
+    "window_start": "2026-11-27",
+    "window_end": "2026-12-02",
+    "first_filed": "2026-11-30",
+    "last_filed": "2026-12-03",
+    "market_cap": 1923171603.04,
+    "cap_tag": "small",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Mathradas Amit",
+      "role": "officer, Chief Executive Officer",
+      "shares": 61957,
+      "avg_price": 24.13,
+      "value_usd": 1495022.41
+     },
+     {
+      "name": "Ramakrishna Sudhakar",
+      "role": "director",
+      "shares": 11000,
+      "avg_price": 26.25,
+      "value_usd": 288750
      }
     ]
    },
@@ -5897,14 +5957,14 @@
    {
     "ticker": "PED",
     "issuer_name": "PEDEVCO CORP",
-    "n_insiders": 4,
-    "n_buys": 6,
-    "total_usd": 728120.83,
+    "n_insiders": 5,
+    "n_buys": 7,
+    "total_usd": 747020.83,
     "window_start": "2026-11-13",
-    "window_end": "2026-11-23",
+    "window_end": "2026-12-02",
     "first_filed": "2026-11-16",
-    "last_filed": "2026-11-24",
-    "market_cap": 115960013.82000001,
+    "last_filed": "2026-12-03",
+    "market_cap": 127383337.06,
     "cap_tag": "micro",
     "identical_lots_flag": true,
     "insiders": [
@@ -5935,6 +5995,13 @@
       "shares": 10000,
       "avg_price": 10.2,
       "value_usd": 101950
+     },
+     {
+      "name": "DUKES REAGAN TUCK",
+      "role": "officer, COO, Interim CEO and President",
+      "shares": 2000,
+      "avg_price": 9.45,
+      "value_usd": 18900
      }
     ]
    },
@@ -6159,6 +6226,50 @@
     ]
    },
    {
+    "ticker": "BHR",
+    "issuer_name": "Braemar Hotels & Resorts Inc.",
+    "n_insiders": 4,
+    "n_buys": 10,
+    "total_usd": 470263.34,
+    "window_start": "2026-11-27",
+    "window_end": "2026-12-03",
+    "first_filed": "2026-12-01",
+    "last_filed": "2026-12-03",
+    "market_cap": 127743531.48,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Stockton Richard J",
+      "role": "officer, director, President and CEO",
+      "shares": 60000,
+      "avg_price": 3.81,
+      "value_usd": 228800
+     },
+     {
+      "name": "Haiman Robert G.",
+      "role": "officer, Chief Legal Officer",
+      "shares": 30510,
+      "avg_price": 3.24,
+      "value_usd": 98988.7
+     },
+     {
+      "name": "Hirsch Daniel J.",
+      "role": "director",
+      "shares": 50000,
+      "avg_price": 1.85,
+      "value_usd": 92450
+     },
+     {
+      "name": "Coe Justin",
+      "role": "officer, CFO and CAO",
+      "shares": 15784,
+      "avg_price": 3.17,
+      "value_usd": 50024.64
+     }
+    ]
+   },
+   {
     "ticker": "FLNA",
     "issuer_name": "FILANA THERAPEUTICS, INC.",
     "n_insiders": 4,
@@ -6199,6 +6310,64 @@
       "shares": 20000,
       "avg_price": 0.42,
       "value_usd": 8400
+     }
+    ]
+   },
+   {
+    "ticker": "GPRE",
+    "issuer_name": "Green Plains Inc.",
+    "n_insiders": 6,
+    "n_buys": 6,
+    "total_usd": 452613.22,
+    "window_start": "2026-12-02",
+    "window_end": "2026-12-02",
+    "first_filed": "2026-12-02",
+    "last_filed": "2026-12-03",
+    "market_cap": 851671025.2800001,
+    "cap_tag": "small",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "GRASSI CARL J.",
+      "role": "director",
+      "shares": 10000,
+      "avg_price": 11.69,
+      "value_usd": 116900
+     },
+     {
+      "name": "Sweeney Patrick Francis",
+      "role": "director",
+      "shares": 9000,
+      "avg_price": 11.76,
+      "value_usd": 105840
+     },
+     {
+      "name": "Havasi Imre",
+      "role": "officer, SVP Trading and Commercial Ops",
+      "shares": 8983,
+      "avg_price": 11.74,
+      "value_usd": 105460.42
+     },
+     {
+      "name": "Anderson James D",
+      "role": "director",
+      "shares": 5000,
+      "avg_price": 11.87,
+      "value_usd": 59350
+     },
+     {
+      "name": "Osowski Chris",
+      "role": "officer, director, President and CEO",
+      "shares": 4287,
+      "avg_price": 11.66,
+      "value_usd": 49986.42
+     },
+     {
+      "name": "Reis Ann",
+      "role": "officer, Chief Financial Officer",
+      "shares": 1293,
+      "avg_price": 11.66,
+      "value_usd": 15076.38
      }
     ]
    },
@@ -6307,43 +6476,6 @@
     ]
    },
    {
-    "ticker": "BHR",
-    "issuer_name": "Braemar Hotels & Resorts Inc.",
-    "n_insiders": 3,
-    "n_buys": 8,
-    "total_usd": 377813.34,
-    "window_start": "2026-11-27",
-    "window_end": "2026-12-01",
-    "first_filed": "2026-12-01",
-    "last_filed": "2026-12-01",
-    "market_cap": 118128426.96,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Stockton Richard J",
-      "role": "officer, director, President and CEO",
-      "shares": 60000,
-      "avg_price": 3.81,
-      "value_usd": 228800
-     },
-     {
-      "name": "Haiman Robert G.",
-      "role": "officer, Chief Legal Officer",
-      "shares": 30510,
-      "avg_price": 3.24,
-      "value_usd": 98988.7
-     },
-     {
-      "name": "Coe Justin",
-      "role": "officer, CFO and CAO",
-      "shares": 15784,
-      "avg_price": 3.17,
-      "value_usd": 50024.64
-     }
-    ]
-   },
-   {
     "ticker": "INR",
     "issuer_name": "INFINITY NATURAL RESOURCES, INC.",
     "n_insiders": 2,
@@ -6437,6 +6569,36 @@
       "shares": 500,
       "avg_price": 61.25,
       "value_usd": 30625
+     }
+    ]
+   },
+   {
+    "ticker": "URSB",
+    "issuer_name": "URSB Bancorp, Inc.",
+    "n_insiders": 2,
+    "n_buys": 2,
+    "total_usd": 341049.17,
+    "window_start": "2026-12-02",
+    "window_end": "2026-12-02",
+    "first_filed": "2026-12-03",
+    "last_filed": "2026-12-03",
+    "market_cap": 34828875,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Totten Kenneth R.",
+      "role": "officer, director, other, President & CEO",
+      "shares": 21516,
+      "avg_price": 14.92,
+      "value_usd": 321068.21
+     },
+     {
+      "name": "Van Steyn David",
+      "role": "officer, CFO & Treasurer",
+      "shares": 1339,
+      "avg_price": 14.92,
+      "value_usd": 19980.96
      }
     ]
    },
@@ -6545,7 +6707,7 @@
     "window_end": "2026-11-25",
     "first_filed": "2026-11-17",
     "last_filed": "2026-11-30",
-    "market_cap": 276935630.34,
+    "market_cap": 278942410.27,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
@@ -6596,6 +6758,36 @@
     ]
    },
    {
+    "ticker": "ADEA",
+    "issuer_name": "Adeia Inc.",
+    "n_insiders": 2,
+    "n_buys": 2,
+    "total_usd": 260971,
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-02",
+    "first_filed": "2026-12-03",
+    "last_filed": "2026-12-03",
+    "market_cap": 1764777300.39,
+    "cap_tag": "small",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "MOLONEY DANIEL M",
+      "role": "director",
+      "shares": 10000,
+      "avg_price": 16.27,
+      "value_usd": 162700
+     },
+     {
+      "name": "VIJ SANDEEP",
+      "role": "director",
+      "shares": 6100,
+      "avg_price": 16.11,
+      "value_usd": 98271
+     }
+    ]
+   },
+   {
     "ticker": "AVEX",
     "issuer_name": "AEVEX Corp.",
     "n_insiders": 2,
@@ -6635,7 +6827,7 @@
     "window_end": "2026-11-23",
     "first_filed": "2026-11-19",
     "last_filed": "2026-11-23",
-    "market_cap": 326511498.3,
+    "market_cap": 327385107.66,
     "cap_tag": "small",
     "identical_lots_flag": false,
     "insiders": [
@@ -6850,6 +7042,43 @@
     ]
    },
    {
+    "ticker": "BNGO",
+    "issuer_name": "Bionano Genomics, Inc.",
+    "n_insiders": 3,
+    "n_buys": 3,
+    "total_usd": 149998.39,
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-01",
+    "first_filed": "2026-12-03",
+    "last_filed": "2026-12-03",
+    "market_cap": 14128890,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Luderer Albert",
+      "role": "officer, director, Interim Chief Executive",
+      "shares": 127439,
+      "avg_price": 0.87,
+      "value_usd": 110999.37
+     },
+     {
+      "name": "Adamchak Mark",
+      "role": "officer, Chief Accounting Officer",
+      "shares": 27554,
+      "avg_price": 0.87,
+      "value_usd": 23999.53
+     },
+     {
+      "name": "Hastie Alex Reid",
+      "role": "officer, Chief Scientific Officer",
+      "shares": 17221,
+      "avg_price": 0.87,
+      "value_usd": 14999.49
+     }
+    ]
+   },
+   {
     "ticker": "SRTA",
     "issuer_name": "Strata Critical Medical, Inc.",
     "n_insiders": 3,
@@ -7021,6 +7250,50 @@
     ]
    },
    {
+    "ticker": "DRIO",
+    "issuer_name": "DarioHealth Corp.",
+    "n_insiders": 4,
+    "n_buys": 14,
+    "total_usd": 122441.92,
+    "window_start": "2026-11-23",
+    "window_end": "2026-12-02",
+    "first_filed": "2026-11-25",
+    "last_filed": "2026-12-03",
+    "market_cap": 22009692.9,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Raphael Erez",
+      "role": "officer, director, Chief Executive Officer",
+      "shares": 27500,
+      "avg_price": 1.49,
+      "value_usd": 41110
+     },
+     {
+      "name": "Matheis Dennis",
+      "role": "director",
+      "shares": 25000,
+      "avg_price": 1.61,
+      "value_usd": 40297
+     },
+     {
+      "name": "PALUMBO JOHN R",
+      "role": "director",
+      "shares": 16123,
+      "avg_price": 1.55,
+      "value_usd": 24999.92
+     },
+     {
+      "name": "MCGRATH DENNIS M",
+      "role": "director",
+      "shares": 9000,
+      "avg_price": 1.78,
+      "value_usd": 16035
+     }
+    ]
+   },
+   {
     "ticker": "TGEN",
     "issuer_name": "TECOGEN INC.",
     "n_insiders": 6,
@@ -7079,60 +7352,16 @@
     ]
    },
    {
-    "ticker": "DRIO",
-    "issuer_name": "DarioHealth Corp.",
-    "n_insiders": 4,
-    "n_buys": 13,
-    "total_usd": 119741.92,
-    "window_start": "2026-11-23",
-    "window_end": "2026-11-30",
-    "first_filed": "2026-11-25",
-    "last_filed": "2026-11-30",
-    "market_cap": 19300807.62,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Matheis Dennis",
-      "role": "director",
-      "shares": 25000,
-      "avg_price": 1.61,
-      "value_usd": 40297
-     },
-     {
-      "name": "Raphael Erez",
-      "role": "officer, director, Chief Executive Officer",
-      "shares": 26000,
-      "avg_price": 1.48,
-      "value_usd": 38410
-     },
-     {
-      "name": "PALUMBO JOHN R",
-      "role": "director",
-      "shares": 16123,
-      "avg_price": 1.55,
-      "value_usd": 24999.92
-     },
-     {
-      "name": "MCGRATH DENNIS M",
-      "role": "director",
-      "shares": 9000,
-      "avg_price": 1.78,
-      "value_usd": 16035
-     }
-    ]
-   },
-   {
     "ticker": "EONR",
     "issuer_name": "EON Resources Inc.",
-    "n_insiders": 5,
-    "n_buys": 7,
-    "total_usd": 113974.48,
+    "n_insiders": 6,
+    "n_buys": 8,
+    "total_usd": 115894.48,
     "window_start": "2026-11-27",
     "window_end": "2026-11-30",
     "first_filed": "2026-12-01",
-    "last_filed": "2026-12-02",
-    "market_cap": 13305975.1136,
+    "last_filed": "2026-12-03",
+    "market_cap": 15683636.774000002,
     "cap_tag": "micro",
     "identical_lots_flag": false,
     "insiders": [
@@ -7170,6 +7399,13 @@
       "shares": 10000,
       "avg_price": 0.21,
       "value_usd": 2119
+     },
+     {
+      "name": "Caravaggio Dante",
+      "role": "officer, director, Chief Executive Officer",
+      "shares": 8000,
+      "avg_price": 0.24,
+      "value_usd": 1920
      }
     ]
    },
@@ -7440,6 +7676,36 @@
     ]
    },
    {
+    "ticker": "OXBR",
+    "issuer_name": "OXBRIDGE RE HOLDINGS Ltd",
+    "n_insiders": 2,
+    "n_buys": 2,
+    "total_usd": 91594.98,
+    "window_start": "2026-12-02",
+    "window_end": "2026-12-02",
+    "first_filed": "2026-12-03",
+    "last_filed": "2026-12-03",
+    "market_cap": 6748961.7404000005,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Madhu Sanjay",
+      "role": "officer, director, CEO, President",
+      "shares": 100000,
+      "avg_price": 0.49,
+      "value_usd": 49220
+     },
+     {
+      "name": "TIMOTHY WRENDON",
+      "role": "officer, director, CFO & Secretary",
+      "shares": 79250,
+      "avg_price": 0.53,
+      "value_usd": 42374.98
+     }
+    ]
+   },
+   {
     "ticker": "NMAD",
     "issuer_name": "NOMAD POWER SOLUTIONS, INC.",
     "n_insiders": 3,
@@ -7544,6 +7810,50 @@
     ]
    },
    {
+    "ticker": "WVVI",
+    "issuer_name": "WILLAMETTE VALLEY VINEYARDS INC",
+    "n_insiders": 4,
+    "n_buys": 8,
+    "total_usd": 71220.91,
+    "window_start": "2026-11-13",
+    "window_end": "2026-12-02",
+    "first_filed": "2026-11-17",
+    "last_filed": "2026-12-03",
+    "market_cap": 8266018.14,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "BERNAU JAMES W",
+      "role": "officer, director, President",
+      "shares": 16353,
+      "avg_price": 1.61,
+      "value_usd": 26262.3
+     },
+     {
+      "name": "Voorhies Gregory William",
+      "role": "director",
+      "shares": 12101,
+      "avg_price": 1.71,
+      "value_usd": 20672.71
+     },
+     {
+      "name": "RICCARDI CHRIS",
+      "role": "director",
+      "shares": 9959,
+      "avg_price": 1.6,
+      "value_usd": 15934.4
+     },
+     {
+      "name": "Osborn Michael Jordan",
+      "role": "officer, Chief Executive Officer",
+      "shares": 5000,
+      "avg_price": 1.67,
+      "value_usd": 8351.5
+     }
+    ]
+   },
+   {
     "ticker": "BMR",
     "issuer_name": "Beamr Imaging Ltd.",
     "n_insiders": 2,
@@ -7634,46 +7944,32 @@
     ]
    },
    {
-    "ticker": "WVVI",
-    "issuer_name": "WILLAMETTE VALLEY VINEYARDS INC",
-    "n_insiders": 4,
-    "n_buys": 7,
-    "total_usd": 62251.31,
-    "window_start": "2026-11-13",
-    "window_end": "2026-11-30",
-    "first_filed": "2026-11-17",
-    "last_filed": "2026-12-02",
-    "market_cap": 8514994.59,
-    "cap_tag": "micro",
+    "ticker": "GRNT",
+    "issuer_name": "Granite Ridge Resources, Inc.",
+    "n_insiders": 2,
+    "n_buys": 4,
+    "total_usd": 62090,
+    "window_start": "2026-11-23",
+    "window_end": "2026-12-02",
+    "first_filed": "2026-11-24",
+    "last_filed": "2026-12-03",
+    "market_cap": 724401344.07,
+    "cap_tag": "small",
     "identical_lots_flag": false,
     "insiders": [
      {
-      "name": "Voorhies Gregory William",
+      "name": "MCCARTNEY JOHN",
       "role": "director",
-      "shares": 12101,
-      "avg_price": 1.71,
-      "value_usd": 20672.71
+      "shares": 6000,
+      "avg_price": 5.77,
+      "value_usd": 34640
      },
      {
-      "name": "BERNAU JAMES W",
-      "role": "officer, director, President",
-      "shares": 10747,
-      "avg_price": 1.61,
-      "value_usd": 17292.7
-     },
-     {
-      "name": "RICCARDI CHRIS",
-      "role": "director",
-      "shares": 9959,
-      "avg_price": 1.6,
-      "value_usd": 15934.4
-     },
-     {
-      "name": "Osborn Michael Jordan",
-      "role": "officer, Chief Executive Officer",
+      "name": "Kettler Ronald Kyle",
+      "role": "officer, Chief Financial Officer",
       "shares": 5000,
-      "avg_price": 1.67,
-      "value_usd": 8351.5
+      "avg_price": 5.49,
+      "value_usd": 27450
      }
     ]
    },
@@ -7748,36 +8044,6 @@
       "shares": 100,
       "avg_price": 6.36,
       "value_usd": 636
-     }
-    ]
-   },
-   {
-    "ticker": "GRNT",
-    "issuer_name": "Granite Ridge Resources, Inc.",
-    "n_insiders": 2,
-    "n_buys": 3,
-    "total_usd": 50350,
-    "window_start": "2026-11-23",
-    "window_end": "2026-11-30",
-    "first_filed": "2026-11-24",
-    "last_filed": "2026-12-01",
-    "market_cap": 762666624.5400001,
-    "cap_tag": "small",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Kettler Ronald Kyle",
-      "role": "officer, Chief Financial Officer",
-      "shares": 5000,
-      "avg_price": 5.49,
-      "value_usd": 27450
-     },
-     {
-      "name": "MCCARTNEY JOHN",
-      "role": "director",
-      "shares": 4000,
-      "avg_price": 5.73,
-      "value_usd": 22900
      }
     ]
    },
@@ -7969,6 +8235,64 @@
     ]
    },
    {
+    "ticker": "ATLO",
+    "issuer_name": "AMES NATIONAL CORP",
+    "n_insiders": 6,
+    "n_buys": 6,
+    "total_usd": 36259.95,
+    "window_start": "2026-11-17",
+    "window_end": "2026-12-01",
+    "first_filed": "2026-11-19",
+    "last_filed": "2026-12-03",
+    "market_cap": 284936767.40000004,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Johnson Dan E",
+      "role": "other",
+      "shares": 200,
+      "avg_price": 33.15,
+      "value_usd": 6630
+     },
+     {
+      "name": "Rieck Amy F",
+      "role": "director",
+      "shares": 200,
+      "avg_price": 32.9,
+      "value_usd": 6580
+     },
+     {
+      "name": "Trost Scot A.",
+      "role": "director",
+      "shares": 200,
+      "avg_price": 32.57,
+      "value_usd": 6514.22
+     },
+     {
+      "name": "Swartz Kevin L",
+      "role": "director",
+      "shares": 200,
+      "avg_price": 32.33,
+      "value_usd": 6466
+     },
+     {
+      "name": "Cassabaum Michelle R",
+      "role": "director",
+      "shares": 195,
+      "avg_price": 32.26,
+      "value_usd": 6289.73
+     },
+     {
+      "name": "Bauer Scott T",
+      "role": "other",
+      "shares": 112,
+      "avg_price": 33.75,
+      "value_usd": 3780
+     }
+    ]
+   },
+   {
     "ticker": "AUNA",
     "issuer_name": "AUNA S.A.",
     "n_insiders": 2,
@@ -7995,57 +8319,6 @@
       "shares": 2675,
       "avg_price": 3.65,
       "value_usd": 9763.75
-     }
-    ]
-   },
-   {
-    "ticker": "ATLO",
-    "issuer_name": "AMES NATIONAL CORP",
-    "n_insiders": 5,
-    "n_buys": 5,
-    "total_usd": 29745.73,
-    "window_start": "2026-11-17",
-    "window_end": "2026-12-01",
-    "first_filed": "2026-11-19",
-    "last_filed": "2026-12-01",
-    "market_cap": 289365377.40000004,
-    "cap_tag": "micro",
-    "identical_lots_flag": false,
-    "insiders": [
-     {
-      "name": "Johnson Dan E",
-      "role": "other",
-      "shares": 200,
-      "avg_price": 33.15,
-      "value_usd": 6630
-     },
-     {
-      "name": "Rieck Amy F",
-      "role": "director",
-      "shares": 200,
-      "avg_price": 32.9,
-      "value_usd": 6580
-     },
-     {
-      "name": "Swartz Kevin L",
-      "role": "director",
-      "shares": 200,
-      "avg_price": 32.33,
-      "value_usd": 6466
-     },
-     {
-      "name": "Cassabaum Michelle R",
-      "role": "director",
-      "shares": 195,
-      "avg_price": 32.26,
-      "value_usd": 6289.73
-     },
-     {
-      "name": "Bauer Scott T",
-      "role": "other",
-      "shares": 112,
-      "avg_price": 33.75,
-      "value_usd": 3780
      }
     ]
    },
@@ -8083,6 +8356,36 @@
       "shares": 25000,
       "avg_price": 0.32,
       "value_usd": 8073.2
+     }
+    ]
+   },
+   {
+    "ticker": "FRST",
+    "issuer_name": "Primis Financial Corp.",
+    "n_insiders": 2,
+    "n_buys": 4,
+    "total_usd": 27550,
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-03",
+    "first_filed": "2026-12-03",
+    "last_filed": "2026-12-03",
+    "market_cap": 337267379.2,
+    "cap_tag": "small",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Saunders Jason Brock",
+      "role": "director",
+      "shares": 1500,
+      "avg_price": 13.88,
+      "value_usd": 20815
+     },
+     {
+      "name": "Weichert Margaret M",
+      "role": "director",
+      "shares": 500,
+      "avg_price": 13.47,
+      "value_usd": 6735
      }
     ]
    },
@@ -8376,12 +8679,42 @@
       "value_usd": 1561.56
      }
     ]
+   },
+   {
+    "ticker": "RGCO",
+    "issuer_name": "RGC RESOURCES INC",
+    "n_insiders": 2,
+    "n_buys": 2,
+    "total_usd": 449.99,
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-01",
+    "first_filed": "2026-12-03",
+    "last_filed": "2026-12-03",
+    "market_cap": 228634504.89000002,
+    "cap_tag": "micro",
+    "identical_lots_flag": false,
+    "insiders": [
+     {
+      "name": "Oliver Lawrence T.",
+      "role": "officer, Senior VP and Secretary",
+      "shares": 13.556,
+      "avg_price": 22.13,
+      "value_usd": 299.99
+     },
+     {
+      "name": "Miles Christen Brooke",
+      "role": "officer, VP, Human Resources",
+      "shares": 6.778,
+      "avg_price": 22.13,
+      "value_usd": 150
+     }
+    ]
    }
   ],
   "excluded_ipo_suspects": [],
-  "latest_event_day": "2026-12-02",
-  "built_from_mt": "2026-12-03 21:48 MT",
+  "latest_event_day": "2026-12-03",
+  "built_from_mt": "2026-12-04 21:49 MT",
   "rule": "2 or more distinct insiders with open-market Form 4 code P buys of the same ticker, each link within 10 days; latest buy within 10 days of the as-of date. IPO/SPAC-allocation suspects removed (first daily bar within 30 days before the first buy, or a code C conversion in the same filing with a shared price).",
-  "source": "sbr/events/clusters/2026-12-02.json; suspect rules from builds/alerts ipoAllocationSuspect"
+  "source": "sbr/events/clusters/2026-12-03.json; suspect rules from builds/alerts ipoAllocationSuspect"
  }
 }
