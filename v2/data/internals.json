@@ -1,25 +1,25 @@
 {
  "meta": {
-  "generated_at_mt": "2026-12-10 21:32 MT",
+  "generated_at_mt": "2026-12-11 21:34 MT",
   "flows_week": {
    "from": "2026-11-25",
    "to": "2026-12-03",
    "label": "Thu 2026-11-25 to Thu 2026-12-03"
   },
-  "flows_snapshot_date": "2026-12-10",
-  "feargreed_as_of": "2026-12-10",
+  "flows_snapshot_date": "2026-12-11",
+  "feargreed_as_of": "2026-12-11",
   "private": true,
   "sources": {
-   "flows.buckets": "2026-12-10 rotation.json",
-   "flows.total": "2026-12-10 rotation.json (all_buckets_total)",
-   "flows.top_inflows": "2026-12-10 etf-flows.json (summary.top_inflows)",
-   "flows.top_outflows": "2026-12-10 etf-flows.json (summary.top_outflows)",
-   "feargreed.components": "history/*.json via feargreed.mjs report(); 2026-12-10 feargreed.json",
+   "flows.buckets": "2026-12-11 rotation.json",
+   "flows.total": "2026-12-11 rotation.json (all_buckets_total)",
+   "flows.top_inflows": "2026-12-11 etf-flows.json (summary.top_inflows)",
+   "flows.top_outflows": "2026-12-11 etf-flows.json (summary.top_outflows)",
+   "feargreed.components": "history/*.json via feargreed.mjs report(); 2026-12-11 feargreed.json",
    "feargreed.skipped": "pc-missing.json + feargreed README skipped list",
    "superinvestors": "sbr/13f/diffs/<cik>.json transitions[to=2026-06-30]; filing date from 13f/<cik>/2026-06-30.json filings[]",
    "insiders": "sbr/events/clusters/2026-12-04.json; suspect rules from builds/alerts ipoAllocationSuspect"
   },
-  "breadth_as_of": "2026-12-10",
+  "breadth_as_of": "2026-12-11",
   "page_name": "Market Internals",
   "superinvestors_quarter": "Q2 2026",
   "insiders_as_of": "2026-12-04"
@@ -303,7 +303,7 @@
      "large_pct_aum": 0,
      "reversal_suspect": 0
     },
-    "net_4w_usd": -94565546,
+    "net_4w_usd": -70282646,
     "history": [
      {
       "as_of": "2026-09-10",
@@ -343,7 +343,7 @@
      },
      {
       "as_of": "2026-11-12",
-      "net_usd": -2463454411
+      "net_usd": -2439171511
      },
      {
       "as_of": "2026-11-19",
@@ -1578,7 +1578,7 @@
      "large_pct_aum": 0,
      "reversal_suspect": 0
     },
-    "net_4w_usd": -1579487590,
+    "net_4w_usd": -1564018890,
     "history": [
      {
       "as_of": "2026-09-10",
@@ -1618,7 +1618,7 @@
      },
      {
       "as_of": "2026-11-12",
-      "net_usd": -1058687550
+      "net_usd": -1043218850
      },
      {
       "as_of": "2026-11-19",
@@ -2756,18 +2756,14 @@
    {
     "id": "pct_above_50dma",
     "label": "Stocks above 50-day MA",
-    "value": 34.2,
+    "value": 33.9,
     "unit": "%",
-    "as_of": "2026-12-10",
-    "percentile_pct": 19.6,
+    "as_of": "2026-12-11",
+    "percentile_pct": 19,
     "history_n": 502,
-    "window_from": "2024-12-10",
-    "eligible_n": 2995,
+    "window_from": "2024-12-11",
+    "eligible_n": 2994,
     "spark": [
-     {
-      "date": "2026-09-17",
-      "value": 34.1
-     },
      {
       "date": "2026-09-18",
       "value": 31.8
@@ -3003,6 +2999,10 @@
      {
       "date": "2026-12-10",
       "value": 34.2
+     },
+     {
+      "date": "2026-12-11",
+      "value": 33.9
      }
     ],
     "source": "feargreed/history/pct_above_50dma.json"
@@ -3010,18 +3010,14 @@
    {
     "id": "pct_above_200dma",
     "label": "Stocks above 200-day MA",
-    "value": 37.6,
+    "value": 36.8,
     "unit": "%",
-    "as_of": "2026-12-10",
-    "percentile_pct": 8.8,
+    "as_of": "2026-12-11",
+    "percentile_pct": 7.9,
     "history_n": 502,
-    "window_from": "2024-12-10",
-    "eligible_n": 2846,
+    "window_from": "2024-12-11",
+    "eligible_n": 2841,
     "spark": [
-     {
-      "date": "2026-09-17",
-      "value": 50.8
-     },
      {
       "date": "2026-09-18",
       "value": 50.4
@@ -3257,6 +3253,10 @@
      {
       "date": "2026-12-10",
       "value": 37.6
+     },
+     {
+      "date": "2026-12-11",
+      "value": 36.8
      }
     ],
     "source": "feargreed/history/pct_above_200dma.json"
@@ -3264,18 +3264,14 @@
    {
     "id": "new_52w_highs",
     "label": "New 52-week highs",
-    "value": 17,
+    "value": 23,
     "unit": "tickers",
-    "as_of": "2026-12-10",
-    "percentile_pct": 2.6,
+    "as_of": "2026-12-11",
+    "percentile_pct": 4.9,
     "history_n": 502,
-    "window_from": "2024-12-10",
-    "eligible_n": 2870,
+    "window_from": "2024-12-11",
+    "eligible_n": 2865,
     "spark": [
-     {
-      "date": "2026-09-17",
-      "value": 78
-     },
      {
       "date": "2026-09-18",
       "value": 38
@@ -3511,6 +3507,10 @@
      {
       "date": "2026-12-10",
       "value": 17
+     },
+     {
+      "date": "2026-12-11",
+      "value": 23
      }
     ],
     "source": "feargreed/history/new_52w_highs.json"
@@ -3518,18 +3518,14 @@
    {
     "id": "new_52w_lows",
     "label": "New 52-week lows",
-    "value": 153,
+    "value": 181,
     "unit": "tickers",
-    "as_of": "2026-12-10",
-    "percentile_pct": 90,
+    "as_of": "2026-12-11",
+    "percentile_pct": 93.5,
     "history_n": 502,
-    "window_from": "2024-12-10",
-    "eligible_n": 2870,
+    "window_from": "2024-12-11",
+    "eligible_n": 2865,
     "spark": [
-     {
-      "date": "2026-09-17",
-      "value": 74
-     },
      {
       "date": "2026-09-18",
       "value": 133
@@ -3765,6 +3761,10 @@
      {
       "date": "2026-12-10",
       "value": 153
+     },
+     {
+      "date": "2026-12-11",
+      "value": 181
      }
     ],
     "source": "feargreed/history/new_52w_lows.json"
@@ -3772,18 +3772,14 @@
    {
     "id": "new_52w_highs_minus_lows",
     "label": "New highs minus new lows",
-    "value": -136,
+    "value": -158,
     "unit": "tickers",
-    "as_of": "2026-12-10",
-    "percentile_pct": 5.9,
+    "as_of": "2026-12-11",
+    "percentile_pct": 4.7,
     "history_n": 502,
-    "window_from": "2024-12-10",
-    "eligible_n": 2870,
+    "window_from": "2024-12-11",
+    "eligible_n": 2865,
     "spark": [
-     {
-      "date": "2026-09-17",
-      "value": 4
-     },
      {
       "date": "2026-09-18",
       "value": -95
@@ -4019,6 +4015,10 @@
      {
       "date": "2026-12-10",
       "value": -136
+     },
+     {
+      "date": "2026-12-11",
+      "value": -158
      }
     ],
     "source": "feargreed/history/new_52w_highs_minus_lows.json"
@@ -4032,341 +4032,341 @@
    {
     "id": "vix",
     "label": "VIX",
-    "value": 26.23,
+    "value": 23.25,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 93.3,
+    "as_of": "2026-12-11",
+    "percentile_pct": 85.8,
     "window_n": 517,
     "history_n": 517,
     "window_min": 13.47,
-    "window_median": 17.3,
+    "window_median": 17.31,
     "window_max": 52.33,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/vix.json"
    },
    {
     "id": "vix3m",
     "label": "VIX3M",
-    "value": 25.83,
+    "value": 24.22,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 94.3,
+    "as_of": "2026-12-11",
+    "percentile_pct": 87.7,
     "window_n": 502,
     "history_n": 502,
     "window_min": 16.88,
-    "window_median": 19.875,
+    "window_median": 19.89,
     "window_max": 41.5,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/vix3m.json"
    },
    {
     "id": "vix9d",
     "label": "VIX9D",
-    "value": 28.34,
+    "value": 23.29,
     "unit": "pts",
     "unit_note": "index pts",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 95.1,
+    "as_of": "2026-12-11",
+    "percentile_pct": 85.2,
     "window_n": 502,
     "history_n": 502,
     "window_min": 9.17,
-    "window_median": 15.75,
+    "window_median": 15.76,
     "window_max": 67.63,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/vix9d.json"
    },
    {
     "id": "vix_over_vix3m",
     "label": "VIX / VIX3M",
-    "value": 1.0155,
+    "value": 0.96,
     "unit": "×",
     "unit_note": "ratio (x); <1 = contango",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 93.1,
+    "as_of": "2026-12-11",
+    "percentile_pct": 81.8,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.758,
-    "window_median": 0.8754,
+    "window_median": 0.8759,
     "window_max": 1.2739,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/vix_over_vix3m.json"
    },
    {
     "id": "vix9d_over_vix",
     "label": "VIX9D / VIX",
-    "value": 1.0804,
+    "value": 1.0017,
     "unit": "×",
     "unit_note": "ratio (x); >1 = short-term stress",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 95.1,
+    "as_of": "2026-12-11",
+    "percentile_pct": 83,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.6808,
     "window_median": 0.9113,
     "window_max": 1.3321,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/vix9d_over_vix.json"
    },
    {
     "id": "cboe_put_call_total",
     "label": "Cboe put/call, total",
-    "value": 0.83,
+    "value": 0.91,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 30.9,
+    "as_of": "2026-12-11",
+    "percentile_pct": 67.6,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.64,
     "window_median": 0.87,
     "window_max": 1.23,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/cboe_put_call_total.json"
    },
    {
     "id": "cboe_put_call_equity",
     "label": "Cboe put/call, equity",
-    "value": 0.63,
+    "value": 0.58,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 73.8,
+    "as_of": "2026-12-11",
+    "percentile_pct": 53.4,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.38,
-    "window_median": 0.575,
+    "window_median": 0.58,
     "window_max": 1.02,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/cboe_put_call_equity.json"
    },
    {
     "id": "cboe_put_call_index",
     "label": "Cboe put/call, index",
-    "value": 0.95,
+    "value": 1.11,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 15.6,
+    "as_of": "2026-12-11",
+    "percentile_pct": 72.8,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.7,
     "window_median": 1.04,
     "window_max": 1.58,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/cboe_put_call_index.json"
    },
    {
     "id": "hyg_ief_ratio",
     "label": "HYG / IEF price ratio",
-    "value": 0.8299,
+    "value": 0.8298,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 12.1,
+    "as_of": "2026-12-11",
+    "percentile_pct": 11.8,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0.7949,
     "window_median": 0.8429,
     "window_max": 0.8684,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/hyg_ief_ratio.json"
    },
    {
     "id": "hyg_ief_ratio_change_20d",
     "label": "HYG / IEF, 20-session change",
-    "value": -2.434,
+    "value": -2.754,
     "unit": "%",
     "unit_note": "% (20 sessions)",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 3.7,
+    "as_of": "2026-12-11",
+    "percentile_pct": 1.5,
     "window_n": 502,
     "history_n": 502,
     "window_min": -5.56,
     "window_median": 0.113,
     "window_max": 4.479,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/hyg_ief_ratio_change_20d.json"
    },
    {
     "id": "lqd_ief_ratio",
     "label": "LQD / IEF price ratio",
-    "value": 1.1336,
+    "value": 1.1315,
     "unit": "×",
     "unit_note": "ratio (x)",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 6.5,
+    "as_of": "2026-12-11",
+    "percentile_pct": 4.8,
     "window_n": 502,
     "history_n": 502,
     "window_min": 1.1093,
     "window_median": 1.1469,
     "window_max": 1.1636,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/lqd_ief_ratio.json"
    },
    {
     "id": "lqd_ief_ratio_change_20d",
     "label": "LQD / IEF, 20-session change",
-    "value": -0.84,
+    "value": -0.945,
     "unit": "%",
     "unit_note": "% (20 sessions)",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 13.6,
+    "as_of": "2026-12-11",
+    "percentile_pct": 10.3,
     "window_n": 502,
     "history_n": 502,
     "window_min": -2.702,
     "window_median": -0.017,
     "window_max": 1.695,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/lqd_ief_ratio_change_20d.json"
    },
    {
     "id": "spy_tlt_20d_return_spread",
     "label": "SPY minus TLT, 20-day return spread",
-    "value": -8.19,
+    "value": -9.43,
     "unit": "pts",
     "unit_note": "pct pts (SPY 20d ret minus TLT 20d ret)",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 3.9,
+    "as_of": "2026-12-11",
+    "percentile_pct": 1.7,
     "window_n": 502,
     "history_n": 502,
     "window_min": -15.306,
     "window_median": 1.144,
     "window_max": 17.566,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/spy_tlt_20d_return_spread.json"
    },
    {
     "id": "pct_above_50dma",
     "label": "Stocks above 50-day MA",
-    "value": 34.2,
+    "value": 33.9,
     "unit": "%",
     "unit_note": "% of universe",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 19.6,
+    "as_of": "2026-12-11",
+    "percentile_pct": 19,
     "window_n": 502,
     "history_n": 502,
     "window_min": 4.2,
-    "window_median": 53.2,
+    "window_median": 53.15,
     "window_max": 79.2,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/pct_above_50dma.json"
    },
    {
     "id": "pct_above_200dma",
     "label": "Stocks above 200-day MA",
-    "value": 37.6,
+    "value": 36.8,
     "unit": "%",
     "unit_note": "% of universe",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 8.8,
+    "as_of": "2026-12-11",
+    "percentile_pct": 7.9,
     "window_n": 502,
     "history_n": 502,
     "window_min": 12.7,
     "window_median": 55.4,
     "window_max": 67.6,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/pct_above_200dma.json"
    },
    {
     "id": "new_52w_highs",
     "label": "New 52-week highs",
-    "value": 17,
+    "value": 23,
     "unit": "tickers",
     "unit_note": "count of tickers",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 2.6,
+    "as_of": "2026-12-11",
+    "percentile_pct": 4.9,
     "window_n": 502,
     "history_n": 502,
     "window_min": 0,
     "window_median": 92.5,
     "window_max": 391,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/new_52w_highs.json"
    },
    {
     "id": "new_52w_lows",
     "label": "New 52-week lows",
-    "value": 153,
+    "value": 181,
     "unit": "tickers",
     "unit_note": "count of tickers",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 90,
+    "as_of": "2026-12-11",
+    "percentile_pct": 93.5,
     "window_n": 502,
     "history_n": 502,
     "window_min": 5,
     "window_median": 49,
     "window_max": 1031,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/new_52w_lows.json"
    },
    {
     "id": "new_52w_highs_minus_lows",
     "label": "New highs minus new lows",
-    "value": -136,
+    "value": -158,
     "unit": "tickers",
     "unit_note": "count of tickers (NH minus NL)",
     "frequency": "daily",
-    "as_of": "2026-12-10",
-    "percentile_pct": 5.9,
+    "as_of": "2026-12-11",
+    "percentile_pct": 4.7,
     "window_n": 502,
     "history_n": 502,
     "window_min": -1019,
     "window_median": 49.5,
     "window_max": 375,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-11",
     "source": "feargreed/history/new_52w_highs_minus_lows.json"
    },
    {
     "id": "cot_sp500_emini_noncomm_net",
     "label": "COT S&P 500 E-mini, non-commercial net",
-    "value": -41410,
+    "value": -68495,
     "unit": "contracts",
     "unit_note": "contracts (non-commercial long minus short)",
     "frequency": "weekly (Tuesday as-of)",
-    "as_of": "2026-12-01",
-    "percentile_pct": 81.3,
+    "as_of": "2026-12-08",
+    "percentile_pct": 68.8,
     "window_n": 104,
     "history_n": 104,
     "window_min": -225074,
     "window_median": -105608.5,
     "window_max": 80613,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-17",
     "source": "feargreed/history/cot_sp500_emini_noncomm_net.json"
    },
    {
     "id": "cot_vix_futures_noncomm_net",
     "label": "COT VIX futures, non-commercial net",
-    "value": -27583,
+    "value": -28156,
     "unit": "contracts",
     "unit_note": "contracts (non-commercial long minus short)",
     "frequency": "weekly (Tuesday as-of)",
-    "as_of": "2026-12-01",
-    "percentile_pct": 77.4,
+    "as_of": "2026-12-08",
+    "percentile_pct": 74.5,
     "window_n": 104,
     "history_n": 104,
     "window_min": -120434,
     "window_median": -60052,
     "window_max": 10943,
-    "window_from": "2024-12-10",
+    "window_from": "2024-12-17",
     "source": "feargreed/history/cot_vix_futures_noncomm_net.json"
    },
    {
@@ -8432,7 +8432,7 @@
   ],
   "excluded_ipo_suspects": [],
   "latest_event_day": "2026-12-04",
-  "built_from_mt": "2026-12-10 21:32 MT",
+  "built_from_mt": "2026-12-11 21:34 MT",
   "rule": "2 or more distinct insiders with open-market Form 4 code P buys of the same ticker, each link within 10 days; latest buy within 10 days of the as-of date. IPO/SPAC-allocation suspects removed (first daily bar within 30 days before the first buy, or a code C conversion in the same filing with a shared price).",
   "source": "sbr/events/clusters/2026-12-04.json; suspect rules from builds/alerts ipoAllocationSuspect"
  }
