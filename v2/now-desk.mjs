@@ -1,4 +1,4 @@
-// NOW tab "Linked Desk" (RC2 step C2, V2.21.0-rc2). Self-wiring ES module: <script type="module" src="./now-desk.mjs?v=V2.25.4">.
+// NOW tab "Linked Desk" (RC2 step C2, V2.21.0-rc2). Self-wiring ES module: <script type="module" src="./now-desk.mjs?v=V2.25.5">.
 // Long-side rail | his chart | short-side rail, a stat block and linked panels under it, then a first-class Small cap
 // section and a Mid / large section (table | chart wall | heat map). One click on any name retargets every panel.
 // Data: ./data/now-stretch.json (through now-stretch.mjs, unchanged feed) + ./data/rc2-now-desk.json (float, share volume,
@@ -6,10 +6,10 @@
 // Raw primitives only: no scores, no grades. The live chart, live detail tiles, news and Ask Edgar stay app.js (Supabase).
 // Pure helpers are exported for node tests (tests/rc2-now.test.mjs).
 
-import { floatVerdict } from './float-rule.mjs?v=V2.25.4';
-import * as NS from './now-stretch.mjs?v=V2.25.4';
-import { mtMinuteToMs, tvcAttr, tvStaticSvg } from './chart-core.mjs?v=V2.25.4';
-import * as SF from './spec-feeds.mjs?v=V2.25.4';
+import { floatVerdict } from './float-rule.mjs?v=V2.25.5';
+import * as NS from './now-stretch.mjs?v=V2.25.5';
+import { mtMinuteToMs, tvcAttr, tvStaticSvg } from './chart-core.mjs?v=V2.25.5';
+import * as SF from './spec-feeds.mjs?v=V2.25.5';
 
 export const NM = 'not measured';
 export const DESK_KEY = 'rc2.nowDesk';
@@ -353,13 +353,13 @@ export function sectionTableHtml(book, vis, ctx) {
   const { st, desk, D, linked } = ctx;
   const U = desk.units, L = UNIT_LABEL[U], isSc = book === 'SC';
   const m8 = colMax(vis, 'x8', U, D), mv = colMax(vis, 'xv', U, D);
-  const th = `<thead><tr><th class="l">Name</th><th>Close</th><th>Day<small>${L}</small></th><th class="opt">Gap<small>${L}</small></th><th class="opt">Pre<small>${L} · not ranked</small></th><th class="opt">AH<small>${L} · not ranked</small></th><th>8 EMA<small>${L}</small></th><th>VWAP<small>${L}</small></th><th class="opt">Z 20D<small>σ</small></th><th>${isSc ? '1-yr pctl' : '2-yr pctl'}<small>own stretch</small></th><th>$ vol</th><th class="opt">Share vol</th>${isSc ? '<th>Float<small>feed, as-of</small></th><th>Rotation<small>vol ÷ float</small></th><th>Short % float<small>days to cover · SI + float dates</small></th>' : '<th>Market cap</th>'}<th class="l opt">Found by</th><th class="opt">Poller last seen</th>${isSc ? '<th class="l">SEC / dilution<small>local evidence</small></th>' : ''}</tr></thead>`;
+  const th = `<thead><tr><th class="l">Name</th><th>Close</th><th>Day<small>${L}</small></th><th class="opt">Gap<small>${L}</small></th><th class="opt">Pre<small>${L} · not ranked</small></th><th>8 EMA<small>${L}</small></th><th>VWAP<small>${L}</small></th><th class="opt">Z 20D<small>σ</small></th><th>${isSc ? '1-yr pctl' : '2-yr pctl'}<small>own stretch</small></th><th>$ vol</th><th class="opt">Share vol</th>${isSc ? '<th>Float<small>feed, as-of</small></th><th>Rotation<small>vol ÷ float</small></th><th>Short % float<small>days to cover · SI + float dates</small></th>' : '<th>Market cap</th>'}<th class="l opt">Found by</th><th class="opt">Poller last seen</th>${isSc ? '<th class="l">SEC / dilution<small>local evidence</small></th>' : ''}</tr></thead>`;
   const body = vis.map((r) => {
     const d = D[r.t] || null;
-    if (r.live_only || !fin(r.p)) return `<tr data-ticker="${esc(r.t)}" class="ns-row${linked === r.t ? ' nd-linked' : ''}"><th>${esc(r.t)}</th><td colspan="${isSc ? 17 : 14}" class="l">${r.live_only ? 'In the live in-play book, not in the last close build' : 'No bar for this session on file'} · not ranked</td></tr>`;
+    if (r.live_only || !fin(r.p)) return `<tr data-ticker="${esc(r.t)}" class="ns-row${linked === r.t ? ' nd-linked' : ''}"><th>${esc(r.t)}</th><td colspan="${isSc ? 16 : 13}" class="l">${r.live_only ? 'In the live in-play book, not in the last close build' : 'No bar for this session on file'} · not ranked</td></tr>`;
     const fc = isSc ? floatCell(d) : null;
     const state = [r.status ? r.status.charAt(0) + r.status.slice(1).toLowerCase() : '', r.dlab && r.dlab !== 'D—' ? r.dlab : ''].filter(Boolean).join(' · ');
-    return `<tr data-ticker="${esc(r.t)}" class="ns-row${NS.isExtreme(r) ? ' ext' : ''}${linked === r.t ? ' nd-linked' : ''}"><th>${esc(r.t)}${state ? `<small>${esc(state)}</small>` : ''}</th><td>${NS.fmtPx(r.p)}</td><td>${uCell(r, 'chg', U, d)}</td><td class="opt">${uCell(r, 'gap', U, d)}</td><td class="opt">${uCell(r, 'pre', U, d)}</td><td class="opt">${uCell(r, 'ah', U, d)}</td><td>${uCell(r, 'x8', U, d, m8)}</td><td>${uCell(r, 'xv', U, d, mv)}</td><td class="opt">${fin(r.z20) ? `<span class="${tone(r.z20)}">${NS.fmtZ(r.z20)}</span>` : nm()}</td><td>${pctlCell(r)}</td><td>${fin(r.dvol) ? NS.fmtUsd(r.dvol) : nm()}</td><td class="opt">${fin(d?.vol) ? esc(fmtShares(d.vol).replace(' shares', '')) + ' <small class="nd-u">sh.</small>' : nm()}</td>${isSc ? `<td>${fc.flt}</td><td>${fc.rot}</td><td>${SF.siCell(ctx.si?.get(r.t), !!ctx.si)}</td>` : `<td>${fin(d?.cap) ? `${fmtUsdBig(d.cap)}<small>${capBucket(d.cap)} cap</small>` : nm()}</td>`}<td class="l opt">${tagCell(d)}</td><td class="opt">${d?.seen ? esc(mtStamp(d.seen)) : nm()}</td>${isSc ? `<td class="l">${secCell(d)}</td>` : ''}</tr>`;
+    return `<tr data-ticker="${esc(r.t)}" class="ns-row${NS.isExtreme(r) ? ' ext' : ''}${linked === r.t ? ' nd-linked' : ''}"><th>${esc(r.t)}${state ? `<small>${esc(state)}</small>` : ''}</th><td>${NS.fmtPx(r.p)}</td><td>${uCell(r, 'chg', U, d)}</td><td class="opt">${uCell(r, 'gap', U, d)}</td><td class="opt">${uCell(r, 'pre', U, d)}</td><td>${uCell(r, 'x8', U, d, m8)}</td><td>${uCell(r, 'xv', U, d, mv)}</td><td class="opt">${fin(r.z20) ? `<span class="${tone(r.z20)}">${NS.fmtZ(r.z20)}</span>` : nm()}</td><td>${pctlCell(r)}</td><td>${fin(r.dvol) ? NS.fmtUsd(r.dvol) : nm()}</td><td class="opt">${fin(d?.vol) ? esc(fmtShares(d.vol).replace(' shares', '')) + ' <small class="nd-u">sh.</small>' : nm()}</td>${isSc ? `<td>${fc.flt}</td><td>${fc.rot}</td><td>${SF.siCell(ctx.si?.get(r.t), !!ctx.si)}</td>` : `<td>${fin(d?.cap) ? `${fmtUsdBig(d.cap)}<small>${capBucket(d.cap)} cap</small>` : nm()}</td>`}<td class="l opt">${tagCell(d)}</td><td class="opt">${d?.seen ? esc(mtStamp(d.seen)) : nm()}</td>${isSc ? `<td class="l">${secCell(d)}</td>` : ''}</tr>`;
   }).join('');
   return `<div class="tw"><table class="t nd-st" data-sk-cap="12" data-sk-cap-key="nd-sec-${book}">${th}<tbody>${body}</tbody></table></div>`;
 }
