@@ -1,26 +1,26 @@
 import { TI_DEFAULT_SORT, tiTimestamp } from './ti-sort.mjs?v=V2.16.2';
-import { attachChart, CHART_TIMEFRAMES, normalizeBars } from './chart-core.mjs?v=V2.25.5';
-import { contextHtml, dataFromRow } from './calendar-context.mjs?v=V2.25.5';
-import { WALK_ROW_SELECTOR, walkList, walkRefocus } from './list-walk.mjs?v=V2.25.5';
+import { attachChart, CHART_TIMEFRAMES, normalizeBars } from './chart-core.mjs?v=V2.25.6';
+import { contextHtml, dataFromRow } from './calendar-context.mjs?v=V2.25.6';
+import { WALK_ROW_SELECTOR, walkList, walkRefocus } from './list-walk.mjs?v=V2.25.6';
 import { dailyMetricDCount, dailyMetricSessionPresentation, marketCollectionPresentation, metricGenerationFreshness, themeContextPresentation } from './evidence-freshness.mjs?v=V2.11.84';
 import { marketSessionClock, previousTradingSession, sessionCloseMinute, tradingSessionGap } from './market-calendar.mjs';
-import { hm12, statusChip } from './mr-map.mjs?v=V2.25.5';
-import { floatVerdict, FLOAT_RULE_NOTE } from './float-rule.mjs?v=V2.25.5';
+import { hm12, statusChip } from './mr-map.mjs?v=V2.25.6';
+import { floatVerdict, FLOAT_RULE_NOTE } from './float-rule.mjs?v=V2.25.6';
 import { bandSortValue, defaultChangeOrder, numeric, wireStockList } from './list-sort.mjs?v=V2.16.2';
 import { formatAtr5d, atr5dTitle } from './atr5d.mjs?v=V2.11.55-LOCAL';
 import { activeRegistryTickers, attentionCoverage, reconcileAttentionCoverage, selectAttentionLane } from './theme-attention-coverage.mjs?v=V2.11.51';
 
-import { defaultChartTicker, etTime, nextThemeSort } from './theme-table.mjs?v=V2.25.5';
-import { buildSectorModel, nextSort as nextSectorSort, renderSectorBoard } from './sector-board.mjs?v=V2.25.5';
-import { enrichRows as enrichSectorRows, renderSectorsInsight, renderSectorsFootnote, barsFreshness, rs1mSnap } from './sectors-tab.mjs?v=V2.25.5';
-import { renderRegimeTab } from './regime-tab.mjs?v=V2.25.5';
+import { defaultChartTicker, etTime, nextThemeSort } from './theme-table.mjs?v=V2.25.6';
+import { buildSectorModel, nextSort as nextSectorSort, renderSectorBoard } from './sector-board.mjs?v=V2.25.6';
+import { enrichRows as enrichSectorRows, renderSectorsInsight, renderSectorsFootnote, barsFreshness, rs1mSnap } from './sectors-tab.mjs?v=V2.25.6';
+import { renderRegimeTab } from './regime-tab.mjs?v=V2.25.6';
 import { IN_PLAY_RULES, normalizeTicker, oneDayAtrMove, scDollarVolume, splitInPlay } from './in-play.mjs?v=V2.11.79';
 import { filterHistory, historyRows, offPeakPct, openRunFor, openRunsByKey, openTickersForBook, pendingTrackCalls, sessionsSinceFlag, sortHistory } from './tracked-runs.mjs?v=V2.11.79';
 import { buildThemeCatalystCompactCoverage, buildThemeCatalystMemberCoverage, buildThemeCatalystSessionChronology, buildThemeCatalystSessions, buildThemeCatalystTape } from './theme-catalyst-tape.mjs?v=V2.11.51';
 import { buildThemeStageReceipt } from './theme-stage-receipt.mjs?v=V2.11.51';
 import { getErData, overlayEarnings, setErData } from './er-overrides.mjs?v=V2.18.0';
 
-import { buildMarketHeatmapModel, mergeMarketHeatmapRows, renderMarketHeatmap } from './market-heatmap.mjs?v=V2.25.5';
+import { buildMarketHeatmapModel, mergeMarketHeatmapRows, renderMarketHeatmap } from './market-heatmap.mjs?v=V2.25.6';
 import { applyThemeQualityEvidence, enrichThemeQualityRows } from './theme-quality-inputs.mjs?v=V2.11.84';
 import { developingWatchInputUnknown, developingWatchReceipt, developingWatchRows, developingWatchStatus, developingWatchTrigger } from './developing-watch.mjs?v=V2.19.0';
 import { dashboardHealthKind, marketHeatmapStaleMessage, sectionWarningKind } from './dashboard-health.mjs?v=V2.11.69';
@@ -4975,54 +4975,26 @@ function breadthAsOfText({ snapshot, tape, latest }) {
   return `Through ${tape?.et_date || latest?.et_date || 'date unknown'} · snapshot ${relativeTime(snapshot?.generated_at)}`;
 }
 
-function renderBreadthSurface() {
-  if (!els.breadthSurface || !els.breadthAsOf) return;
+// V2.25.6: the view id stays "breadth"; the page is now the Breadth tab (breadth-tab.mjs). The old Regime render is kept as the
+// first section of its Deep view: this function is the callback the module calls, and the module re-calls it each data cycle.
+let breadthTabCtl = null;
+function breadthRegimeHtml() {
   const parts = breadthSnapshotParts();
-  const { snapshot, rows, latest } = parts;
-  if (!parts.available) {
-    els.breadthAsOf.textContent = 'Measured snapshot unavailable';
-    els.breadthSurface.innerHTML = '<div class="error-state">Breadth snapshot unavailable. Unknown remains unknown.</div>';
-    return;
-  }
-  // V2.18.0: the redesigned REGIME (2-yr past-only percentiles, after-similar-days with a random range).
-  // Falls back to the V2.15 panels below when the offline snapshot is unavailable.
-  if (state.regime2y) {
-    const out = renderRegimeTab(state.regime2y, snapshot, {
-      breadthFresh: !dataAgeIsStale(latest?.et_date, DATA_AGE_LANES.breadthEntryAge),
-      barsFresh: barsFreshness(state.regime2y.as_of).fresh,
-      cotFresh: !dataAgeIsStale(snapshot?.cot?.report_date, DATA_AGE_LANES.cotAge),
-    });
-    els.breadthAsOf.textContent = out.asOf;
-    els.breadthSurface.innerHTML = out.html;
-    return;
-  }
-  els.breadthAsOf.textContent = breadthAsOfText(parts);
-  const breadthRows = rows.slice(-20);
-  const cot = snapshot?.cot && typeof snapshot.cot === 'object' ? snapshot.cot : null;
-  els.breadthSurface.innerHTML = `
-    <section class="breadth-panel" aria-labelledby="entryBreadthTitle" data-stale-keys="breadthSnapshot breadthEntryAge">
-      <div class="breadth-panel-head">
-        <div><div class="book-kicker">Calibrated mid / large universe</div><h3 id="entryBreadthTitle">8EMA breadth</h3></div>
-        <span>${breadthRows.length} measured sessions</span>
-      </div>
-      <div class="breadth-kpis">
-        <div><span>Above entries</span><strong>${countLabel(latest?.above)}</strong><small>${latest?.side_max_side === 'ABOVE' && finite(latest?.percentile_reached) != null ? `P${Math.trunc(latest.percentile_reached)} heavy side` : 'latest session'}</small></div>
-        <div><span>Below entries</span><strong>${countLabel(latest?.below)}</strong><small>${latest?.side_max_side === 'BELOW' && finite(latest?.percentile_reached) != null ? `P${Math.trunc(latest.percentile_reached)} heavy side` : 'latest session'}</small></div>
-        <div><span>Total entries</span><strong>${countLabel(latest?.total)}</strong><small>both sides</small></div>
-        <div><span>Warm universe</span><strong>${countLabel(latest?.universe_warm)}/${countLabel(latest?.universe_evaluated)}</strong><small>honest denominator</small></div>
-      </div>
-      <p class="breadth-definition">${esc(snapshot?.breadth?.definition || '')}</p>
-      ${renderBreadthHistory(breadthRows)}
-    </section>
+  if (!parts.available) return '<div class="error-state">Breadth snapshot unavailable. Unknown remains unknown.</div>';
+  if (!state.regime2y) return '';
+  const { snapshot, latest } = parts;
+  const out = renderRegimeTab(state.regime2y, snapshot, {
+    breadthFresh: !dataAgeIsStale(latest?.et_date, DATA_AGE_LANES.breadthEntryAge),
+    barsFresh: barsFreshness(state.regime2y.as_of).fresh,
+    cotFresh: !dataAgeIsStale(snapshot?.cot?.report_date, DATA_AGE_LANES.cotAge),
+  });
+  return out.html;
+}
 
-    <section class="breadth-panel" aria-labelledby="cotTitle" data-stale-keys="breadthSnapshot cotAge">
-      <div class="breadth-panel-head">
-        <div><div class="book-kicker">Official cftc · weekly positioning</div><h3 id="cotTitle">Commitments of Traders</h3></div>
-        <span>Positions ${esc(cot?.report_date || 'date unknown')} · ${countLabel(cot?.contracts_measured)}/${countLabel(cot?.contracts_expected)} contracts</span>
-      </div>
-      <p class="breadth-definition">${esc(cot?.cadence || '')}</p>
-      ${renderCotPositioning(cot)}
-    </section>`;
+function renderBreadthSurface() {
+  if (!els.breadthSurface) return;
+  if (els.breadthAsOf) els.breadthAsOf.textContent = '';
+  if (breadthTabCtl) breadthTabCtl.refreshRegime();
 }
 
 let calendarLegacy = null;
@@ -5322,6 +5294,7 @@ function switchView(view, { history = true, scroll = 'restore' } = {}) {
     panel.classList.toggle('active', active);
   });
   document.querySelectorAll('.view-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.view === view));
+  if (view === 'breadth') ensureBreadthTab();
   if (view === 'internals') ensureInternalsTab();
   if (view === 'spreads') ensureSpreadsTab();
   if (view === 'history') ensureHistoryTab();
@@ -6432,7 +6405,7 @@ let mrMapLoad = null;
 function ensureMrMap() {
   if (mrMapLoad) return mrMapLoad;
   const host = document.getElementById('mrMapRoot');
-  mrMapLoad = import('./mr-map.mjs?v=V2.25.5')
+  mrMapLoad = import('./mr-map.mjs?v=V2.25.6')
     .then(mod => mod.mountMrMap(host, { exclude: ['SNDK', 'SENEA'], dataUrl: './data/mrmap.json', openTicker: openTickerFromMrMap, sub: state.marketSub === 'heat' ? 'mr' : state.marketSub }))
     .then(controller => { window.__mrMap = controller; return controller; })
     .catch(error => {
@@ -6449,17 +6422,35 @@ let calendarMrMod = null;
 function ensureCalendarMr() {
   const host = document.getElementById('calendarMrHost');
   if (!host) return null;
-  calendarMrMod = calendarMrMod || import('./calendar-mr.mjs?v=V2.25.5');
+  calendarMrMod = calendarMrMod || import('./calendar-mr.mjs?v=V2.25.6');
   if (!getErData()) fetch('./data/calendar-mr.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(d => { if (d) { setErData(d); renderSurface('CALENDAR', renderCalendarSurface); } }).catch(() => {});
   return calendarMrMod.then(mod => mod.mountCalendarMr(host, { dataUrl: './data/calendar-mr.json', openChart: openTickerFromMrMap, canChart: (t) => !!detailRowFor(t), legacy: () => calendarLegacy }))
     .catch(error => { calendarMrMod = null; host.innerHTML = `<div class="loading-card">Pre-earnings block could not load: ${esc(error?.message || String(error))}</div>`; });
+}
+
+// BREADTH tab (V2.25.6): the module and its data files load only the first time the tab opens.
+let breadthTabLoad = null;
+function ensureBreadthTab() {
+  if (breadthTabLoad) return breadthTabLoad;
+  if (els.breadthAsOf) els.breadthAsOf.textContent = '';
+  let host = document.getElementById('breadthHost');
+  if (!host && els.breadthSurface) { els.breadthSurface.innerHTML = ''; // drop the old loading card
+    host = document.createElement('div'); host.id = 'breadthHost'; els.breadthSurface.appendChild(host); }
+  breadthTabLoad = import('./breadth-tab.mjs?v=V2.25.6')
+    .then(mod => { breadthTabCtl = mod.mountBreadth(host, { regime: breadthRegimeHtml }); return breadthTabCtl?.ready; })
+    .catch(error => {
+      breadthTabLoad = null;
+      breadthTabCtl = null;
+      if (host) host.innerHTML = `<div class="loading-card">Breadth could not load: ${esc(error?.message || String(error))}</div>`;
+    });
+  return breadthTabLoad;
 }
 
 let internalsTabLoad = null;
 function ensureInternalsTab() {
   if (internalsTabLoad) return internalsTabLoad;
   const host = document.getElementById('internalsTab');
-  internalsTabLoad = import('./internals-tab.mjs?v=V2.25.5')
+  internalsTabLoad = import('./internals-tab.mjs?v=V2.25.6')
     .then(mod => mod.mountInternals(host))
     .catch(error => {
       internalsTabLoad = null;
@@ -6473,7 +6464,7 @@ let spreadsTabLoad = null;
 function ensureSpreadsTab() {
   if (spreadsTabLoad) return spreadsTabLoad;
   const host = document.getElementById('spreadsTab');
-  spreadsTabLoad = import('./spreads-tab.mjs?v=V2.25.5')
+  spreadsTabLoad = import('./spreads-tab.mjs?v=V2.25.6')
     .then(mod => mod.mountSpreads(host, { dataUrl: './data/spreads.json' }))
     .catch(error => {
       spreadsTabLoad = null;
@@ -6489,7 +6480,7 @@ let historyTabController = null;
 function ensureHistoryTab() {
   if (historyTabLoad) return historyTabLoad;
   const host = document.getElementById('historyTab');
-  historyTabLoad = import('./history-tab.mjs?v=V2.25.5')
+  historyTabLoad = import('./history-tab.mjs?v=V2.25.6')
     .then(mod => {
       historyTabController = mod.mountHistory(host, { rc2: true, liveCount: () => (Array.isArray(state.trackedRuns) ? state.trackedRuns.length : null) });
       return historyTabController?.ready;
@@ -6505,7 +6496,7 @@ function ensureHistoryTab() {
 // that theme's overview. Read once at boot; the URL is otherwise left alone.
 // V2.15.0: /v2/#calendar (and #regime, #sectors, #market, #history, #themes, #now) also opens that
 // tab; ?view= wins when both are present.
-const DEEP_LINK_VIEWS = { today: 'today', now: 'now', sectors: 'sectors', themes: 'sectors', regime: 'breadth', calendar: 'calendar', market: 'market', history: 'history', internals: 'internals', spreads: 'spreads', shortvol: 'shortvol' };
+const DEEP_LINK_VIEWS = { today: 'today', now: 'now', sectors: 'sectors', themes: 'sectors', regime: 'breadth', breadth: 'breadth', calendar: 'calendar', market: 'market', history: 'history', internals: 'internals', spreads: 'spreads', shortvol: 'shortvol' };
 function hashView() {
   return DEEP_LINK_VIEWS[String(window.location.hash || '').replace(/^#/, '').toLowerCase()] || null;
 }
