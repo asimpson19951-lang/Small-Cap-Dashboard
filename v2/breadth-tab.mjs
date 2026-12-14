@@ -1,11 +1,11 @@
-// BREADTH tab (V2.25.6). Loaded lazily by app.js the first time the tab opens.
-// Page, top to bottom: index + sector strip, market breadth (charts) beside his 25 groups, fear and greed (the seven
+// BREADTH tab (V2.25.7). Loaded lazily by app.js the first time the tab opens.
+// Page, top to bottom: index + sector strip, market breadth (charts) beside your 25 groups, fear and greed (the seven
 // components + VIX term structure, one chart each), leaders and laggards, then a Deep view that re-uses the old Regime page
 // and the Internals tables (render functions imported, not rewritten).
 // Data: ./data/breadth-groups.json (new) + internals.json, internals-series.json, breadth-tape.json, regime-2y.json, mrmap.json.
 // Display laws: numbers only, every number with its unit, times in 12-hour MT, a missing input says "not measured" (never a
 // blank, never a made-up number), no composite score. Charts are inline SVG bars (non-price series are bars, never lines).
-import { renderMonitor, renderForward, renderComponents, renderRotation, renderTopFlows, mtWallToIso, CSS as IX_CSS, CSS2 as IX_CSS2 } from './internals-tab.mjs?v=V2.25.6';
+import { renderMonitor, renderForward, renderComponents, renderRotation, renderTopFlows, mtWallToIso, CSS as IX_CSS, CSS2 as IX_CSS2 } from './internals-tab.mjs?v=V2.25.7';
 
 const MINUS = '−';
 const GRN = '#51c083', RED = '#e17272', GRY = '#bec7cd';
@@ -57,7 +57,7 @@ export function gname(g) {
 }
 const isExt = (p) => fin(p) && (p <= 5 || p >= 95);
 export function pcsk(p) {
-  if (!fin(p)) return '<span class="nm">2-yr percentile: not measured</span>';
+  if (!fin(p)) return '<span class="nm">2-yr: not measured</span>';
   return `<span class="fl">2-yr</span><span class="pc${isExt(p) ? ' ext' : ''}"><span class="trk"><i style="left:${Math.max(0, Math.min(100, p)).toFixed(1)}%"></i></span><b>${p.toFixed(1)}%</b></span>`;
 }
 
@@ -72,17 +72,17 @@ export function weekAgo(points, key = 'value') {
   const hit = [...pts].reverse().find((p) => p.date <= cut);
   return hit ? hit[key] : null;
 }
-function tri(now, wk, f) {
-  if (!fin(now) || !fin(wk)) return `vs 1 wk ${NM}`;
+function tri(now, wk, f, lab = 'vs 1 wk') {
+  if (!fin(now) || !fin(wk)) return `${lab} ${NM}`;
   const d = now - wk;
-  return `vs 1 wk <b class="${ud(d)}">${d > 0 ? '▲' : d < 0 ? '▼' : '■'} ${f(Math.abs(d))}</b>`;
+  return `${lab} <b class="${ud(d)}">${d > 0 ? '▲' : d < 0 ? '▼' : '■'} ${f(Math.abs(d))}</b>`;
 }
 
 // ---------- bar chart (SVG bars, HTML labels so text never scales) ----------
 /** vals: numbers; dates: ISO strings (same length) or []; opts: ref (reference line), down (mirrored series), colors, fmt, h. */
 export function bchart(vals, dates, { ref = null, down = null, colors = null, fmt = (v) => String(Math.round(v)), h = 70, title = '' } = {}) {
   const v = arr(vals).filter(fin);
-  if (v.length < 2) return `<div class="cplot empty" style="height:${h}px"><span>${NM}</span></div>`;
+  if (v.length < 2) return `<div class="cplot empty" style="--h:${h}px"><span>${NM}</span></div>`;
   const n = v.length;
   const dn = Array.isArray(down) && down.length === n ? down : null;
   let lo, hi, r;
@@ -114,21 +114,22 @@ export function bchart(vals, dates, { ref = null, down = null, colors = null, fm
   }
   const yl = labs.map(([p, t, c]) => `<span class="yl ${c}" style="top:${Math.min(100, Math.max(0, p)).toFixed(1)}%">${esc(t)}</span>`).join('');
   const xs = dd.length === n ? `<div class="cx"><span>${esc(dmd(dd[0]))}</span><span>${esc(dmd(dd[Math.floor(n / 2)]))}</span><span>${esc(dmd(dd[n - 1]))}</span></div>` : `<div class="cx"><span>${n - 1} sessions ago</span><span></span><span>latest</span></div>`;
-  return `<div class="cplot" style="height:${h}px"><div class="cbars">${svg}</div><div class="cy">${yl}</div></div>${xs}`;
+  return `<div class="cplot" style="--h:${h}px"><div class="cbars">${svg}</div><div class="cy">${yl}</div></div>${xs}`;
 }
 
-/** footer: percentile (or "not measured"), range, change vs 1 week, optional note, as-of. */
-function foot({ pc = null, rng = '', chg = '', note = '', ao = '', aoBehind = false }) {
-  const r = rng ? `<span class="rg">${rng}</span>` : '';
-  const a = ao ? `<div class="ao${aoBehind ? ' behind' : ''}">as of ${esc(dshort(ao))}${aoBehind ? ' · behind the session' : ''}</div>` : `<div class="ao behind">as of ${NM}</div>`;
-  return `<div class="cf"><div>${pcsk(pc)}</div><div>${chg}${chg && r ? ' · ' : ''}${r}</div>${note ? `<div class="nt">${note}</div>` : ''}${a}</div>`;
+/** footer: a fixed set of rows, one item per row, never wrapped: 2-yr percentile, change vs 1 week, range, [note], as-of.
+ *  note: null = no note row; a string (even '') = the note row is present so every card in the grid has the same height. */
+function foot({ pc = null, rng = '', chg = '', note = null, ao = '', aoBehind = false }) {
+  const row = (h, c = '') => `<div class="fr${c ? ` ${c}` : ''}">${h}</div>`;
+  const a = ao ? row(`as of ${esc(dshort(ao))}${aoBehind ? ' · behind session' : ''}`, `ao${aoBehind ? ' behind' : ''}`) : row(`as of ${NM}`, 'ao behind');
+  return `<div class="cf">${row(pcsk(pc))}${row(chg || `vs 1 wk ${NM}`)}${row(rng || `range ${NM}`)}${note === null ? '' : row(note || '&nbsp;', 'nt')}${a}</div>`;
 }
 function card({ title, what, value, plot, ft, pc = null, cls = '', tag = '' }) {
-  return `<div class="cc${isExt(pc) ? ' ext' : ''}${cls ? ` ${cls}` : ''}"><div class="ch"><h3>${title}${tag}</h3><span class="cv">${value}</span></div><p class="cm">${what}</p>${plot}${ft}</div>`;
+  return `<div class="cc${isExt(pc) ? ' ext' : ''}${cls ? ` ${cls}` : ''}"><div class="ch"><h3>${title}</h3><span class="cv">${value}</span></div><p class="cm">${tag}${what}</p>${plot}${ft}</div>`;
 }
 /** a card whose input is missing: says so, with the reason. */
 function missingCard(title, what, reason, cls = '') {
-  return `<div class="cc nmcard${cls ? ` ${cls}` : ''}"><div class="ch"><h3>${title}</h3><span class="cv nm">${NM}</span></div><p class="cm">${what}</p><div class="cplot empty" style="height:${cls === 'hero' ? 176 : 70}px"><span>${esc(reason)}</span></div><div class="cf"><div class="ao behind">as of ${NM}</div></div></div>`;
+  return `<div class="cc nmcard${cls ? ` ${cls}` : ''}"><div class="ch"><h3>${title}</h3><span class="cv nm">${NM}</span></div><p class="cm">${what}</p><div class="cplot empty" style="--h:${cls === 'hero' ? 176 : 70}px"><span>${esc(reason)}</span></div><div class="cf"><div class="fr"><span class="nm">2-yr: ${NM}</span></div><div class="fr">vs 1 wk ${NM}</div><div class="fr">range ${NM}</div><div class="fr ao behind">as of ${NM}</div></div></div>`;
 }
 const safe = (title, what, cls, fn) => { try { return fn(); } catch (e) { return missingCard(title, what, 'could not draw this card', cls); } };
 
@@ -175,8 +176,8 @@ function breadthCards(D) {
   });
   cards.c40 = safe('Above 40-day MA', 'Stockbee T2108', '', () => {
     const s60 = arr(mm?.series60?.t2108), hs = obj(mm?.history_stats?.t2108), r0 = obj(arr(mm?.rows)[0]);
-    if (s60.length < 2 || !r0 || !fin(r0.t2108)) return missingCard('Above 40-day MA <small>T2108</small>', 'Stockbee T2108, top 3,000 by $ volume', 'internals-series.json market monitor did not load');
-    return maCard('Above 40-day MA <small>T2108</small>', 'Stockbee T2108, top 3,000 by $ volume', s60, r0.t2108, weekAgo(s60), hs?.pct_latest, hs && fin(hs.min) && fin(hs.max) ? `${p0(hs.min)} → ${p0(hs.max)}` : '', r0.date);
+    if (s60.length < 2 || !r0 || !fin(r0.t2108)) return missingCard('Above 40-day MA', 'Stockbee T2108, top 3,000 by $ volume', 'internals-series.json market monitor did not load');
+    return maCard('Above 40-day MA', 'Stockbee T2108, top 3,000 by $ volume', s60, r0.t2108, weekAgo(s60), hs?.pct_latest, hs && fin(hs.min) && fin(hs.max) ? `${p0(hs.min)} → ${p0(hs.max)}` : '', r0.date);
   });
   const ibCard = (id, title, what) => safe(title, what, '', () => {
     const r = arr(inz?.breadth?.rows).find((x) => x?.id === id);
@@ -187,28 +188,28 @@ function breadthCards(D) {
   });
   cards.c50 = ibCard('pct_above_50dma', 'Above 50-day MA', 'Share of stocks above their 50-day average');
   cards.c200 = ibCard('pct_above_200dma', 'Above 200-day MA', 'Share of stocks above their 200-day average');
-  cards.nh = safe('Highs vs lows', '52-week highs (green, up) and lows (red, down)', '', () => {
+  cards.nh = safe('Highs vs lows', 'Stocks at 52-week highs (green) and lows (red)', '', () => {
     const f = (id) => arr(inz?.breadth?.rows).find((x) => x?.id === id);
     const nh = f('new_52w_highs'), nl = f('new_52w_lows'), net = f('new_52w_highs_minus_lows');
-    if (!nh || !nl || arr(nh.spark).length < 2 || arr(nh.spark).length !== arr(nl.spark).length) return missingCard('Highs vs lows <small>52-wk</small>', '52-week highs (green, up) and lows (red, down)', 'internals.json did not load');
+    if (!nh || !nl || arr(nh.spark).length < 2 || arr(nh.spark).length !== arr(nl.spark).length) return missingCard('Highs vs lows', 'Stocks at 52-week highs (green) and lows (red)', 'internals.json did not load');
     const wk = ser?.tiles?.new_52w_highs_minus_lows?.week_ago?.value;
     return card({
-      title: 'Highs vs lows <small>52-wk</small>', what: 'Stocks at 52-week highs (green, up) and lows (red, down)',
+      title: 'Highs vs lows', what: 'Stocks at 52-week highs (green) and lows (red)',
       value: `<b class="up">${cnt(nh.value)}</b> / <b class="dn">${cnt(nl.value)}</b>`,
       plot: bchart(nh.spark.map((x) => x.value), nh.spark.map((x) => x.date), { down: nl.spark.map((x) => x.value), fmt: cnt, title: 'new 52-week highs vs lows' }),
       ft: foot({ pc: net?.percentile_pct, rng: `net ${sgn0(net?.value)} stocks`, chg: tri(net?.value, fin(wk) ? wk : null, (d) => `${cnt(d)} net`), ao: nh.as_of, aoBehind: behind(nh.as_of) }), pc: net?.percentile_pct,
     });
   });
-  cards.ad = safe('Advance-decline line', 'Running total of advancers − decliners', '', () => {
+  cards.ad = safe('Advance-decline', 'Cumulative advancers − decliners (stocks)', '', () => {
     const s = lastN(rows.filter((r) => fin(r.ad_cum) && fin(r.adv) && fin(r.dec)), 60);
-    if (s.length < 2) return needBg('Advance-decline line', 'Running total of advancers − decliners');
+    if (s.length < 2) return needBg('Advance-decline', 'Cumulative advancers − decliners (stocks)');
     const last = s[s.length - 1];
     const cum = s.map((r) => ({ date: r.date, value: r.ad_cum }));
     return card({
-      title: 'Advance-decline line', what: `Running total of advancers − decliners (stocks) since ${dmd(bg.meta?.ad_cum_from)} · bar colour = that day up or down`,
+      title: 'Advance-decline', what: `Cumulative advancers − decliners since ${dmd(bg.meta?.ad_cum_from)} (stocks)`,
       value: `<b class="${ud(last.ad_cum)}">${sgn0(last.ad_cum)}</b>`,
       plot: bchart(s.map((r) => r.ad_cum), s.map((r) => r.date), { ref: 0, colors: s.map((r) => (r.adv > r.dec ? GRN : RED)), fmt: sgn0, title: 'advance-decline line' }),
-      ft: foot({ chg: tri(last.ad_cum, weekAgo(cum), (d) => `${cnt(d)} stocks`), ao: last.date, aoBehind: behind(last.date) }),
+      ft: foot({ rng: `${s.length}-session ${sgn0(Math.min(...s.map((x) => x.ad_cum)))} → ${sgn0(Math.max(...s.map((x) => x.ad_cum)))}`, chg: tri(last.ad_cum, weekAgo(cum), (d) => `${cnt(d)} stocks`), ao: last.date, aoBehind: behind(last.date) }),
     });
   });
   cards.net = safe('Advancers − decliners', 'Stocks up minus stocks down, each day', '', () => {
@@ -216,10 +217,10 @@ function breadthCards(D) {
     if (s.length < 2) return needBg('Advancers − decliners', 'Stocks up minus stocks down, each day');
     const last = s[s.length - 1];
     return card({
-      title: 'Advancers − decliners', what: 'Stocks up minus stocks down, each day (stocks)',
+      title: 'Advancers − decliners', what: 'Stocks up minus stocks down, each day',
       value: `<b class="${ud(last.adv - last.dec)}">${sgn0(last.adv - last.dec)}</b>`,
       plot: bchart(s.map((r) => r.adv - r.dec), s.map((r) => r.date), { ref: 0, fmt: sgn0, title: 'net advancers' }),
-      ft: foot({ rng: `${cnt(last.adv)} up / ${cnt(last.dec)} down today`, ao: last.date, aoBehind: behind(last.date) }),
+      ft: foot({ rng: `${cnt(last.adv)} up / ${cnt(last.dec)} down today`, chg: tri(last.adv - last.dec, weekAgo(s.map((x) => ({ date: x.date, value: x.adv - x.dec }))), (d) => `${cnt(d)} stocks`), ao: last.date, aoBehind: behind(last.date) }),
     });
   });
   cards.uv = safe('Up volume', '$ volume in rising stocks as a share of all $ volume', '', () => {
@@ -227,21 +228,21 @@ function breadthCards(D) {
     if (s.length < 2) return needBg('Up volume', '$ volume in rising stocks as a share of all $ volume');
     const v = s.map((x) => x.value), last = s[s.length - 1];
     return card({
-      title: 'Up volume', what: '$ volume in rising stocks as a share of all $ volume',
+      title: 'Up volume', what: '$ volume in rising stocks, % of all $ volume',
       value: `<b class="${dir(last.value, 50)}">${p1(last.value)}</b>`,
       plot: bchart(v, s.map((x) => x.date), { ref: 50, fmt: p0, title: 'up volume %' }),
       ft: foot({ rng: `${s.length}-session ${p1(Math.min(...v))} → ${p1(Math.max(...v))}`, chg: tri(last.value, weekAgo(s), (d) => `${d.toFixed(1)} pts`), ao: last.date, aoBehind: behind(last.date) }),
     });
   });
-  cards.u4 = safe('Up 4% vs down 4%', 'Stocks up 4%+ (green) and down 4%+ (red) on the day', '', () => {
+  cards.u4 = safe('Up / down 4%', 'Stocks up 4%+ (green) and down 4%+ (red) on the day', '', () => {
     const u = arr(mm?.series60?.up4), d = arr(mm?.series60?.down4), r0 = obj(arr(mm?.rows)[0]), hs = obj(mm?.history_stats?.ratio10);
-    if (u.length < 2 || u.length !== d.length || !r0) return missingCard('Up 4% vs down 4%', 'Stocks up 4%+ (green) and down 4%+ (red) on the day', 'internals-series.json market monitor did not load');
+    if (u.length < 2 || u.length !== d.length || !r0) return missingCard('Up / down 4%', 'Stocks up 4%+ (green) and down 4%+ (red) on the day', 'internals-series.json market monitor did not load');
     const pc = hs?.pct_latest;
     return card({
-      title: 'Up 4% vs down 4%', what: 'Stocks up 4%+ (green) and down 4%+ (red) on the day (stocks)',
+      title: 'Up / down 4%', what: 'Stocks up 4%+ (green) and down 4%+ (red) on the day',
       value: `<b class="up">${cnt(r0.up4)}</b> / <b class="dn">${cnt(r0.down4)}</b>`,
       plot: bchart(u.map((x) => x.value), u.map((x) => x.date), { down: d.map((x) => x.value), fmt: cnt, title: 'stocks up 4% vs down 4%' }),
-      ft: foot({ pc, rng: `10-day ratio ${fin(r0.ratio10) ? `${r0.ratio10.toFixed(2)}×` : NM}`, ao: r0.date, aoBehind: behind(r0.date) }), pc,
+      ft: foot({ pc, rng: `10-day ratio ${fin(r0.ratio10) ? `${r0.ratio10.toFixed(2)}×` : NM}`, chg: tri(r0.up4 - r0.down4, weekAgo(u.map((x, i) => ({ date: x.date, value: x.value - d[i].value }))), (q) => `${cnt(q)} net`, 'net vs 1 wk'), ao: r0.date, aoBehind: behind(r0.date) }), pc,
     });
   });
   cards.st = safe('±2 ATR stretch', 'Share of stocks 2 ATR above / below their 8 EMA', '', () => {
@@ -249,10 +250,10 @@ function breadthCards(D) {
     if (a.length < 2 || a.length !== b.length || !r0) return missingCard('±2 ATR stretch', 'Share of stocks 2 ATR above / below their 8 EMA', 'internals-series.json market monitor did not load');
     const pc = hs?.pct_latest;
     return card({
-      title: '±2 ATR stretch', tag: ' <span class="chip g">MR</span>', what: 'Share of stocks ≥2 ATR above (green) / below (red) their 8 EMA · the reversion read',
+      title: '±2 ATR stretch', tag: '<span class="chip g">MR</span> ', what: 'Stocks ≥2 ATR above (green) / below (red) their 8 EMA',
       value: `<b class="up">${plain(r0.ext_above2_pct, 1)}</b> / <b class="dn">${plain(r0.ext_below2_pct, 1)}</b>`,
       plot: bchart(a.map((x) => x.value), a.map((x) => x.date), { down: b.map((x) => x.value), fmt: (v) => `${v.toFixed(1)}%`, title: 'stocks stretched 2 ATR from their 8 EMA' }),
-      ft: foot({ pc, rng: hs && fin(hs.min) && fin(hs.max) ? `below: 2-yr ${plain(hs.min, 1)} → ${plain(hs.max, 1)}` : '', ao: r0.date, aoBehind: behind(r0.date) }), pc,
+      ft: foot({ pc, rng: hs && fin(hs.min) && fin(hs.max) ? `below, 2-yr ${plain(hs.min, 1)} → ${plain(hs.max, 1)}` : '', chg: tri(r0.ext_below2_pct, weekAgo(b), (q) => `${q.toFixed(1)} pts`, 'below, vs 1 wk'), ao: r0.date, aoBehind: behind(r0.date) }), pc,
     });
   });
   return cards;
@@ -275,7 +276,7 @@ function fearCards(D) {
     return card({
       title, what, value: `<b>${f(c.value)}</b>`,
       plot: bchart(t.spark.map((x) => x.value), t.spark.map((x) => x.date), { ref: rf, fmt: f, title }),
-      ft: foot({ pc: c.percentile_pct, rng: fin(c.window_min) && fin(c.window_max) ? `${f(c.window_min)} → ${f(c.window_max)}` : '', chg: tri(c.value, t.week_ago?.value, chf || f), note, ao: c.as_of, aoBehind: behind(c.as_of) }), pc: c.percentile_pct,
+      ft: foot({ pc: c.percentile_pct, rng: fin(c.window_min) && fin(c.window_max) ? `${f(c.window_min)} → ${f(c.window_max)}` : '', chg: tri(c.value, t.week_ago?.value, chf || f), note: note || '', ao: c.as_of, aoBehind: behind(c.as_of) }), pc: c.percentile_pct,
     });
   });
   // 1 momentum: regime-2y spy.v50 (its own as-of; dates are the session dates that end on that as-of)
@@ -287,7 +288,7 @@ function fearCards(D) {
     return card({
       title: '1 · Market momentum', what: 'SPY % above / below its 50-day average', value: `<b>${sgp(v.v)}</b>`,
       plot: bchart(v.spark, dates, { ref: 0, fmt: sgp, title: 'SPY vs its 50-day average' }),
-      ft: foot({ pc: v.p, rng: Array.isArray(v.range) ? `${sgp(v.range[0])} → ${sgp(v.range[1])}` : '', chg: tri(v.v, v.wk, (d) => `${d.toFixed(2)} pts`), note: 'CNN uses the S&amp;P 500 vs its 125-day average; this file holds the 50-day.', ao: reg.as_of, aoBehind: behind(reg.as_of) }), pc: v.p,
+      ft: foot({ pc: v.p, rng: Array.isArray(v.range) ? `${sgp(v.range[0])} → ${sgp(v.range[1])}` : '', chg: tri(v.v, v.wk, (d) => `${d.toFixed(2)} pts`), note: 'CNN: S&amp;P 500 vs 125-day; here SPY vs 50-day', ao: reg.as_of, aoBehind: behind(reg.as_of) }), pc: v.p,
     });
   }));
   // 2 price strength: new highs - new lows
@@ -297,7 +298,7 @@ function fearCards(D) {
     return card({
       title: '2 · Price strength', what: 'New 52-week highs − new lows (stocks)', value: `<b>${sgn0(c.value)}</b>`,
       plot: bchart(t.spark.map((x) => x.value), t.spark.map((x) => x.date), { ref: 0, fmt: sgn0, title: 'new highs minus new lows' }),
-      ft: foot({ pc: c.percentile_pct, rng: `${sgn0(c.window_min)} → ${sgn0(c.window_max)}`, chg: tri(c.value, t.week_ago?.value, (d) => `${cnt(d)} stocks`), ao: c.as_of, aoBehind: behind(c.as_of) }), pc: c.percentile_pct,
+      ft: foot({ pc: c.percentile_pct, rng: `${sgn0(c.window_min)} → ${sgn0(c.window_max)}`, chg: tri(c.value, t.week_ago?.value, (d) => `${cnt(d)} stocks`), note: 'Line = 0', ao: c.as_of, aoBehind: behind(c.as_of) }), pc: c.percentile_pct,
     });
   }));
   // 3 price breadth: up-volume share (CNN uses the McClellan Volume Summation)
@@ -308,14 +309,14 @@ function fearCards(D) {
     return card({
       title: '3 · Price breadth', what: '$ volume in rising stocks, % of all', value: `<b>${p1(last.upvol)}</b>`,
       plot: bchart(s.map((r) => r.upvol), s.map((r) => r.date), { ref: 50, fmt: p1, title: 'up volume share' }),
-      ft: foot({ chg: tri(last.upvol, weekAgo(pts), (d) => `${d.toFixed(1)} pts`), note: 'CNN uses the McClellan Volume Summation; no 2-yr history here yet.', ao: last.date, aoBehind: behind(last.date) }),
+      ft: foot({ rng: `${s.length}-session ${p1(Math.min(...s.map((x) => x.upvol)))} → ${p1(Math.max(...s.map((x) => x.upvol)))}`, chg: tri(last.upvol, weekAgo(pts), (d) => `${d.toFixed(1)} pts`), note: 'CNN: McClellan Volume Summation', ao: last.date, aoBehind: behind(last.date) }),
     });
   }));
-  out.push(fgt('4 · Put / call', 'Cboe equity put volume ÷ call volume', 'cboe_put_call_equity', (v) => `${v.toFixed(2)}×`, 'median', 'Line = 2-yr median. CNN uses the 5-day average.', (d) => `${d.toFixed(2)}×`));
-  out.push(fgt('5 · Volatility', 'VIX, S&amp;P 500 30-day implied volatility', 'vix', (v) => `${v.toFixed(2)} pts`, 'median', 'Line = 2-yr median. CNN uses VIX vs its 50-day average.', (d) => `${d.toFixed(2)} pts`));
-  out.push(fgt('6 · Junk bond demand', 'HYG ÷ IEF, 20-session % change', 'hyg_ief_ratio_change_20d', sgp, 0, 'Proxy: the high-yield spread (FRED HY OAS) is not available here.', (d) => `${d.toFixed(2)} pts`));
-  out.push(fgt('7 · Safe haven demand', 'SPY 20-day return − TLT 20-day return', 'spy_tlt_20d_return_spread', pts2, 0, '', (d) => `${d.toFixed(2)} pts`));
-  out.push(fgt('+ · VIX term structure', 'VIX ÷ VIX3M · above 1.00× = near-term fear', 'vix_over_vix3m', (v) => `${v.toFixed(3)}×`, 1.0, '', (d) => `${d.toFixed(3)}×`));
+  out.push(fgt('4 · Put / call', 'Cboe equity put volume ÷ call volume', 'cboe_put_call_equity', (v) => `${v.toFixed(2)}×`, 'median', 'Line = 2-yr median · CNN: 5-day avg', (d) => `${d.toFixed(2)}×`));
+  out.push(fgt('5 · Volatility', 'VIX, S&amp;P 500 30-day implied volatility', 'vix', (v) => `${v.toFixed(2)} pts`, 'median', 'Line = 2-yr median · CNN: VIX vs 50-day', (d) => `${d.toFixed(2)} pts`));
+  out.push(fgt('6 · Junk bond demand', 'HYG ÷ IEF, 20-session % change', 'hyg_ief_ratio_change_20d', sgp, 0, 'Proxy: FRED high-yield spread not available', (d) => `${d.toFixed(2)} pts`));
+  out.push(fgt('7 · Safe haven demand', 'SPY 20-day return − TLT 20-day return', 'spy_tlt_20d_return_spread', pts2, 0, 'Line = 0 pts', (d) => `${d.toFixed(2)} pts`));
+  out.push(fgt('+ · VIX term structure', 'VIX ÷ VIX3M · above 1.00× = near-term fear', 'vix_over_vix3m', (v) => `${v.toFixed(3)}×`, 1.0, 'Line = 1.00× · above = near-term fear', (d) => `${d.toFixed(3)}×`));
   return out;
 }
 
@@ -345,11 +346,14 @@ export function groupsHtml(bg, asofChip) {
     return `<div class="gl"><h3>${title}</h3><div class="gr gh"><span class="gk">#</span><span class="gn">Group</span><span class="gb">−  ·  +</span><span class="gv">median</span><span class="ge">&gt;8EMA</span></div>${rows}</div>`;
   };
   const both = G.filter((g) => g.d1_med > 0 && g.d5_med > 0).length, dnBoth = G.filter((g) => g.d1_med < 0 && g.d5_med < 0).length;
+  const bw = (t, a) => `<div class="bw"><b>${t} <span>${a.length} ${a.length === 1 ? 'group' : 'groups'}</span></b><p>${a.length ? esc(a.map((g) => gname(g.group)).join(' · ')) : 'none'}</p></div>`;
+  const bk = (f) => G.filter(f);
+  const both4 = `<div class="bws"><h3>Both windows</h3><div class="bwg">${bw('<i class="up">Up</i> today and 5-day', bk((g) => g.d1_med > 0 && g.d5_med > 0))}${bw('<i class="dn">Down</i> today and 5-day', bk((g) => g.d1_med < 0 && g.d5_med < 0))}${bw('Up today, <i class="dn">down</i> 5-day', bk((g) => g.d1_med > 0 && g.d5_med < 0))}${bw('Down today, <i class="up">up</i> 5-day', bk((g) => g.d1_med < 0 && g.d5_med > 0))}</div></div>`;
   const notes = G.flatMap((g) => arr(g.skew).map((o) => `${gname(g.group)}: ${o.t} ${sg(o.v, Math.abs(o.v) >= 100 ? 0 : 1)} ${o.win === 'd1' ? 'today' : '5-day'}`));
   return `<section class="panel bx-gr"><h2>Where money is going · your ${G.length} groups <span class="chip">${esc(asofChip)}</span></h2>
 <p class="sub">Median member's % move, strongest on top. Last column = members above their 8 EMA. Up both windows: ${both} groups · down both: ${dnBoth}.</p>
 <div class="g2">${list('d1_med', 'd1', 'Today')}${list('d5_med', 'd5', '5-day')}</div>
-${notes.length ? `<p class="fn">* One name skews the group's mean (median used): ${esc(notes.join('; '))}.</p>` : ''}</section>`;
+${notes.length ? `<p class="fn">* One name skews the group's mean (median used): ${esc(notes.join('; '))}.</p>` : ''}${both4}</section>`;
 }
 
 // ---------- leaders and laggards ----------
@@ -357,31 +361,52 @@ export function leadersHtml(bg, asofChip) {
   const L = obj(bg?.leaders);
   if (!L) return `<section class="panel bx-ll"><h2>Leaders and laggards</h2><p class="sub">${NM}: ${bg ? 'breadth-groups.json has no leaders' : 'breadth-groups.json did not load'}.</p></section>`;
   const bar = (v, sc) => `<span class="gb"><i class="${v > 0 ? 'up' : 'dn'}" style="${v > 0 ? 'left' : 'right'}:50%;width:${(Math.min(1, Math.abs(v) / sc) * 50).toFixed(1)}%"></i></span>`;
-  const empty = (t) => `<div class="lp"><h3>${t}</h3><p class="fn">${NM}</p></div>`;
-  const hdrE = '<div class="lr lh"><span class="ln">ETF</span><span class="gb">bar = 5-day</span><span class="lv">5-day</span><span class="lx">today</span><span class="lx">×ATR</span></div>';
-  const erow = (r, sc) => `<div class="lr"><span class="ln"><b>${esc(r.t)}</b>${r.name && r.name !== r.t ? ` <small>${esc(r.name)}</small>` : ''}</span>${bar(r.d5, sc)}<b class="lv ${ud(r.d5)}">${sg(r.d5, 1)}</b><span class="lx ${ud(r.d1)}">${sg(r.d1, 1)}</span><span class="lx ${ud(r.x)}">${sg(r.x, 1, '×')}</span></div>`;
   const etfs = (a) => arr(a).filter((r) => r && fin(r.d5)).sort((x, y) => y.d5 - x.d5);
   const S = etfs(L.sector_etfs), I = etfs(L.industry_etfs);
-  const sPanel = S.length ? (() => { const sc = Math.max(0.01, ...S.map((r) => Math.max(Math.abs(r.d5), Math.abs(r.d1) || 0))); return `<div class="lp"><h3>Sector ETFs · ranked by 5-day</h3>${hdrE}${S.map((r) => erow(r, sc)).join('')}</div>`; })() : empty('Sector ETFs · ranked by 5-day');
-  const iPanel = I.length ? (() => {
+  const has20 = [...S, ...I].some((r) => fin(r.d20));
+  const k20 = has20 ? '' : '0';
+  const bar1 = (v, sc) => `<span class="gb one"><i class="${v > 0 ? 'up' : 'dn'}" style="left:0;width:${(Math.min(1, Math.abs(v) / sc) * 100).toFixed(1)}%"></i></span>`;
+  const lt = (cls, t) => `<span class="lt ${cls}">${t}</span>`;
+  const empty = (t) => `<div class="lp"><h3>${t}</h3><p class="fn">${NM}</p></div>`;
+  const c20 = (r) => (has20 ? `<span class="lx ${ud(r.d20)}">${sg(r.d20, 1)}</span>` : '');
+  const h20 = has20 ? '<span class="lx">20-day</span>' : '';
+  const hdrS = `<div class="lr lh k-s${k20}"><span class="ln">ETF</span><span class="lg">Name</span><span class="gb">bar = 5-day</span><span class="lv">5-day</span>${h20}<span class="lx">today</span><span class="lx">×ATR</span></div>`;
+  const hdrI = `<div class="lr lh k-i${k20}"><span class="ln">ETF</span><span class="gb">bar = 5-day</span><span class="lv">5-day</span>${h20}<span class="lx">today</span><span class="lx">×ATR</span></div>`;
+  const rowS = (r, sc) => `<div class="lr k-s${k20}"><span class="ln"><b>${esc(r.t)}</b></span><span class="lg" title="${esc(r.name || '')}">${esc(r.name && r.name !== r.t ? r.name : '')}</span>${bar(r.d5, sc)}<b class="lv ${ud(r.d5)}">${sg(r.d5, 1)}</b>${c20(r)}<span class="lx ${ud(r.d1)}">${sg(r.d1, 1)}</span><span class="lx ${ud(r.x)}">${sg(r.x, 1, '×')}</span></div>`;
+  const rowI = (r, sc) => `<div class="lr k-i${k20}"><span class="ln"><b>${esc(r.t)}</b></span>${bar(r.d5, sc)}<b class="lv ${ud(r.d5)}">${sg(r.d5, 1)}</b>${c20(r)}<span class="lx ${ud(r.d1)}">${sg(r.d1, 1)}</span><span class="lx ${ud(r.x)}">${sg(r.x, 1, '×')}</span></div>`;
+  // scoreboard: counts from the funds above (no new data)
+  const med = (a) => { const v = a.map((r) => r.d5).sort((x, y) => x - y); const n = v.length; return n ? (n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2) : null; };
+  const sbRow = (lab, A) => `<div class="lr sb${k20}"><span class="ln">${lab} <small>${A.length}</small></span><span class="lx">${A.filter((r) => r.d1 > 0).length} of ${A.length}</span><span class="lx">${A.filter((r) => r.d5 > 0).length} of ${A.length}</span>${has20 ? `<span class="lx">${A.filter((r) => r.d20 > 0).length} of ${A.length}</span>` : ''}<span class="lx ${ud(med(A))}">${sg(med(A), 1)}</span></div>`;
+  const sbHead = `<div class="lr lh sb${k20}"><span class="ln">Funds up</span><span class="lx">today</span><span class="lx">5-day</span>${has20 ? '<span class="lx">20-day</span>' : ''}<span class="lx">median 5-day</span></div>`;
+  const score = S.length || I.length ? `<div class="sbd"><h4>Scoreboard</h4>${sbHead}${S.length ? sbRow('Sector ETFs', S) : ''}${I.length ? sbRow('Industry / theme ETFs', I) : ''}</div>` : '';
+  const sPanel = S.length ? (() => { const sc = Math.max(0.01, ...S.map((r) => Math.abs(r.d5))); return `<div class="lp lp-s"><h3>Sector ETFs <small>all ${S.length}, ranked by 5-day</small></h3>${hdrS}${S.map((r) => rowS(r, sc)).join('')}${score}</div>`; })() : empty('Sector ETFs');
+  let iStrong = empty('Industry and theme ETFs'), iWeak = '';
+  if (I.length) {
     const sc = Math.max(0.01, ...I.map((r) => Math.abs(r.d5)));
-    const k = Math.min(7, Math.floor(I.length / 2));
-    const mid = I.length - 2 * k;
-    return `<div class="lp"><h3>Industry and theme ETFs · strongest and weakest ${k} of ${I.length}, by 5-day</h3>${hdrE}${I.slice(0, k).map((r) => erow(r, sc)).join('')}${mid > 0 ? `<div class="gap">· · · ${mid} funds between · · ·</div>` : ''}${I.slice(I.length - k).map((r) => erow(r, sc)).join('')}</div>`;
-  })() : empty('Industry and theme ETFs · by 5-day');
-  const stockPanel = (title, up, dn, key) => {
-    const U = arr(up).filter((r) => r && fin(r[key])).slice(0, 8), Dn = arr(dn).filter((r) => r && fin(r[key])).slice(0, 8);
-    if (!U.length && !Dn.length) return empty(title);
-    const sc = Math.max(0.01, ...[...U, ...Dn].map((r) => Math.abs(r[key])));
+    const k = Math.floor(I.length / 2);
+    const top = I.slice(0, k), bot = I.slice(k).reverse();
+    iStrong = `<div class="lp lp-i"><h3>${lt('up', `Strongest ${top.length}`)} Industry and theme ETFs <small>of ${I.length}, by 5-day</small></h3>${hdrI}${top.map((r) => rowI(r, sc)).join('')}</div>`;
+    iWeak = `<div class="lp lp-i"><h3>${lt('dn', `Weakest ${bot.length}`)} Industry and theme ETFs <small>of ${I.length}, worst first</small></h3>${hdrI}${bot.map((r) => rowI(r, sc)).join('')}</div>`;
+  }
+  const stocks = obj(L.stocks15) || obj(L.stocks) || {};
+  const stockBlock = (win, side, a, other) => {
+    const key = win === 'd1' ? 'd1' : 'd5', oth = key === 'd1' ? 'd5' : 'd1';
+    const rows = arr(a).filter((r) => r && fin(r[key]));
+    const nm = win === 'd1' ? 'today' : '5-day';
+    const ttl = `${lt(side === 'up' ? 'up' : 'dn', `${side === 'up' ? 'Strongest' : 'Weakest'} ${rows.length}`)} Stocks ${nm}`;
+    if (!rows.length) return `<div class="lp lp-t"><h3>${ttl}</h3><p class="fn">${NM}</p></div>`;
+    const sc = Math.max(0.01, ...[...rows, ...arr(other).filter((r) => r && fin(r[key]))].map((r) => Math.abs(r[key])));
     const tg = (r) => (r.tag ? esc(r.tag_kind === 'group' ? gname(r.tag) : r.tag) : NM);
-    const rw = (a) => a.map((r) => `<div class="lr"><span class="ln"><b>${esc(r.t)}</b> <small>${tg(r)}</small></span>${bar(r[key], sc)}<b class="lv ${ud(r[key])}">${sg(r[key], 1)}</b><span class="lx ${ud(r.x)}">${sg(r.x, 1, '×')}</span></div>`).join('');
-    return `<div class="lp"><h3>${title}</h3><div class="lr lh"><span class="ln">Stock <small>your group, else sector</small></span><span class="gb"></span><span class="lv">%</span><span class="lx">×ATR</span></div>${rw(U)}<div class="gap">· · ·</div>${rw([...Dn].reverse())}</div>`;
+    return `<div class="lp lp-t"><h3>${ttl} <small>${side === 'up' ? 'best first' : 'worst first'}</small></h3><div class="lr lh k-t"><span class="ln">Stock</span><span class="lg">Your group, else sector</span><span class="gb">bar = ${nm}</span><span class="lv">${nm}</span><span class="lx">${oth === 'd1' ? 'today' : '5-day'}</span><span class="lx">×ATR</span></div>${rows.map((r) => `<div class="lr k-t"><span class="ln"><b>${esc(r.t)}</b></span><span class="lg" title="${tg(r)}">${tg(r)}</span>${bar1(r[key], sc)}<b class="lv ${ud(r[key])}">${sg(r[key], 1)}</b><span class="lx ${ud(r[oth])}">${sg(r[oth], 1)}</span><span class="lx ${ud(r.x)}">${sg(r.x, 1, '×')}</span></div>`).join('')}</div>`;
   };
   const m = obj(bg?.meta), cut = obj(m?.cutoffs), u = obj(m?.universe);
   const held = arr(m?.held_out).map((h) => `${h.t} (${sg(h.chg, 1)} on ${dmd(h.date)}, split-shaped)`).join('; ');
   const fn = cut && u ? `Stocks: 20-day average $ volume ≥ $${cnt(cut.dollar_volume_20d_usd_m)}M, market cap ≥ $${cnt(cut.market_cap_usd_m)}M, price ≥ $${fin(cut.price_usd) ? cut.price_usd.toFixed(2) : NM} → ${cnt(u.in_stock_lists)} of ${cnt(u.mrmap_rows)} Russell 3000 names. Held out: ${esc(held || 'none')}.` : `Stock cut-off: ${NM}.`;
   return `<section class="panel bx-ll"><h2>Leaders and laggards <span class="chip">${esc(asofChip)}</span><span class="hsub">bars from a centre line · green right = up, red left = down · ×ATR = distance from the daily 8 EMA</span></h2>
-<div class="l4">${sPanel}${iPanel}${stockPanel('Stocks · today, top and bottom 8', L.stocks?.up1, L.stocks?.dn1, 'd1')}${stockPanel('Stocks · 5-day, top and bottom 8', L.stocks?.up5, L.stocks?.dn5, 'd5')}</div>
+<h3 class="bandh">Funds · sector ETFs and industry / theme ETFs</h3>
+<div class="lband lb-e">${sPanel}${iStrong}${iWeak}</div>
+<h3 class="bandh">Stocks · past the cut-off</h3>
+<div class="lband lb-t">${stockBlock('d1', 'up', stocks.up1, stocks.dn1)}${stockBlock('d1', 'dn', stocks.dn1, stocks.up1)}${stockBlock('d5', 'up', stocks.up5, stocks.dn5)}${stockBlock('d5', 'dn', stocks.dn5, stocks.up5)}</div>
 <p class="fn">${fn}</p></section>`;
 }
 
@@ -401,7 +426,7 @@ export function deepHtml(D, asof) {
   const miss = (what, why) => `<p class="sub">${esc(what)}: ${NM} (${esc(why)}).</p>`;
   const guard = (fn, what, why) => { try { const h = fn(); return h || miss(what, why); } catch (e) { return miss(what, 'could not draw'); } };
   const sections = [
-    `<section class="sec panel bx-regime" data-sk-label="Regime page"><h2>Regime page</h2><p class="sub">The page that was here before: indices and sectors with the centre chart, futures positioning, event odds, economic releases, then the 8 EMA band breadth, index stretch, after similar days and Commitments of Traders panels.</p><div id="bxR2Slot"></div><div id="bxRegimeHost"><div class="loading-card">Loading the Regime page…</div></div></section>`,
+    `<section class="sec panel bx-regime" data-sk-label="Regime page"><h2>Regime page</h2><div id="bxR2Slot"></div><div id="bxRegimeHost"><div class="loading-card">Loading the Regime page…</div></div></section>`,
     `<section class="sec panel" data-sk-label="Market Monitor"><h2>Market Monitor · newest session on top <span class="chip">${esc(dshort(mm?.as_of))} close</span></h2><p class="sub">Stockbee-style counts, top 3,000 stocks by $ volume. Counts are stocks.</p>${ix(guard(() => renderMonitor(mm), 'Market Monitor', 'internals-series.json did not load'))}</section>`,
     `<section class="sec panel" data-sk-label="After similar days"><h2>After similar days · mean-reversion lens</h2><p class="sub">Past sessions whose 2-yr percentile sat in the same 20-point band as the latest session, and what SPY and IWM did next (close to close). Descriptive, not an edge claim.</p>${ix(guard(() => renderForward(mm), 'After similar days', 'internals-series.json did not load'))}</section>`,
     `<section class="sec panel" data-sk-label="Fear and greed table"><h2>Fear and greed · every raw series as a table</h2><p class="sub">Each series against its own ~2-year history. No composite.</p>${ix(guard(() => renderComponents(inz?.feargreed), 'Fear and greed table', 'internals.json did not load'))}</section>`,
@@ -468,13 +493,32 @@ export function mountBreadth(host, opts = {}) {
   if (!host) return null;
   if (!document.getElementById('internalsTabCss')) { const st = document.createElement('style'); st.id = 'internalsTabCss'; st.textContent = IX_CSS + IX_CSS2; document.head.appendChild(st); }
   const ctl = { data: null };
+  let lastRegime = null;
   ctl.refreshRegime = () => {
     const el = host.querySelector('#bxRegimeHost');
     if (!el || typeof opts.regime !== 'function') return;
     let html = '';
     try { html = opts.regime(); } catch (e) { html = ''; }
-    el.innerHTML = html || `<p class="sub">Regime page: ${NM} (the regime snapshot did not load).</p>`;
+    // The old Regime page has its own section buttons; two of its names (After similar days, Definitions) repeat the outer ones, so they are renamed here.
+    html = String(html || '').split('data-sk-label="After similar days"').join('data-sk-label="Regime: after similar days"').split('data-sk-label="Definitions"').join('data-sk-label="Regime: definitions"');
+    const next = html || `<p class="sub">Regime page: ${NM} (the regime snapshot did not load).</p>`;
+    // The board repaints this surface on every refresh; redrawing identical HTML would reset the inner buttons and flash the page.
+    if (next === lastRegime && el.firstChild) return;
+    lastRegime = next;
+    el.innerHTML = next;
   };
+  const setTop = () => { const nav = document.querySelector('.view-tabs'); host.style.setProperty('--bx-top', `${nav ? Math.ceil(nav.getBoundingClientRect().height) : 40}px`); };
+  setTop(); window.addEventListener('resize', setTop);
+  // Switching sections changes the page height; keep the button row where it was on screen so the page does not jump.
+  host.addEventListener('click', (ev) => {
+    const b = ev.target instanceof Element ? ev.target.closest('.bx-deepwrap > .sk-secbar button') : null;
+    if (!b) return;
+    const bar = b.closest('.sk-secbar');
+    const was = bar.getBoundingClientRect().top;
+    const fix = () => { const bar2 = host.querySelector('.bx-deepwrap > .sk-secbar'); if (!bar2) return; const d = bar2.getBoundingClientRect().top - was; if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' }); };
+    requestAnimationFrame(() => { fix(); requestAnimationFrame(fix); });
+    setTimeout(fix, 250);
+  });
   // The earlier Regime page also has a part that mounts itself (rc2-regime.mjs, host #r2Regime, placed above this tab's host).
   // Move that host, with its listeners, into the Deep view's Regime section; watch briefly in case it mounts after us.
   const adoptR2 = () => {
