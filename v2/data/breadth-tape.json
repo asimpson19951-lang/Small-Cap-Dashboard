@@ -1,31 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-17T02:41:37.712Z",
+  "generated_at": "2026-12-17T17:15:48.311Z",
   "breadth": {
     "source": "monster_day_breadth",
     "definition": "Daily entries beyond the calibrated 8EMA extension band in the mid/large-cap study universe.",
     "status": "current",
-    "as_of": "2026-12-16",
+    "as_of": "2026-12-17",
     "expected_session": "2026-12-16",
     "rows": [
-      {
-        "et_date": "2026-08-31",
-        "above": 23,
-        "below": 101,
-        "side_max": 101,
-        "side_max_side": "BELOW",
-        "total": 124,
-        "universe_evaluated": 2099,
-        "universe_warm": 2098,
-        "themes_burning": 1,
-        "theme_names": [
-          "Oil Shock"
-        ],
-        "percentile_reached": 75,
-        "monster": false,
-        "trigger_kind": null,
-        "measured_at": "2026-08-31T20:05:06.263+00:00"
-      },
       {
         "et_date": "2026-09-01",
         "above": 40,
@@ -1149,6 +1131,32 @@
         "monster": false,
         "trigger_kind": null,
         "measured_at": "2026-12-16T21:05:06.521+00:00"
+      },
+      {
+        "et_date": "2026-12-17",
+        "above": 79,
+        "below": 7,
+        "side_max": 79,
+        "side_max_side": "ABOVE",
+        "total": 86,
+        "universe_evaluated": 2072,
+        "universe_warm": 2068,
+        "themes_burning": 9,
+        "theme_names": [
+          "Biotech",
+          "Miner Pivot",
+          "Fintech",
+          "Nuclear",
+          "Oil Tanker Freight Squeeze",
+          "Memory",
+          "Cooling",
+          "Grid and Power Equipment",
+          "Tariff Win"
+        ],
+        "percentile_reached": 50,
+        "monster": false,
+        "trigger_kind": null,
+        "measured_at": "2026-12-17T17:15:03.991+00:00"
       }
     ]
   },
@@ -1156,16 +1164,17 @@
     "source": "rail_state",
     "definition": "Distinct RTH HOD/LOD re-anchors after the opening session anchor; delayed board rail, not a market-wide execution feed.",
     "status": "current",
-    "as_of": "2026-12-16",
+    "as_of": "2026-12-17",
     "expected_session": "2026-12-16",
-    "et_date": "2026-12-16",
-    "latest_bar": "2026-12-16T20:43:00.000Z",
-    "median_lag_sec": 856,
-    "tickers_measured": 123,
-    "mapped_tickers": 8,
+    "et_date": "2026-12-17",
+    "latest_bar": "2026-12-17T16:59:00.000Z",
+    "median_lag_sec": 841,
+    "tickers_measured": 124,
+    "mapped_tickers": 11,
     "unmapped_tickers": [
       "ABOS",
       "ADGM",
+      "ADXN",
       "AEHL",
       "AEMD",
       "AIAI",
@@ -1175,7 +1184,6 @@
       "AIXI",
       "AKAN",
       "ALMS",
-      "ALOY",
       "AMBA",
       "AMIX",
       "AMOD",
@@ -1191,12 +1199,12 @@
       "BDRX",
       "BENF",
       "BGLC",
-      "BHVN",
       "BIAF",
       "BIVI",
       "BKYI",
       "BMGL",
       "BNAI",
+      "BRLS",
       "BRNX",
       "BTCT",
       "BTTC",
@@ -1210,11 +1218,9 @@
       "CJMB",
       "CLRO",
       "CMTG",
-      "COHU",
       "COOT",
       "CRE",
       "CRIS",
-      "CRML",
       "CSAI",
       "CYAB",
       "DAIC",
@@ -1266,7 +1272,6 @@
       "INLF",
       "INO",
       "INOD",
-      "IOTR",
       "IPDN",
       "IPST",
       "IPW",
@@ -1274,139 +1279,176 @@
       "JDZG",
       "JEM",
       "JUNS",
+      "JXG",
       "JZ",
       "JZXN",
-      "KUST",
       "LABT",
-      "LAC"
+      "LAC",
+      "LBGJ"
     ],
-    "hod_hits": 352,
-    "lod_hits": 586,
+    "hod_hits": 419,
+    "lod_hits": 236,
     "themes": [
+      {
+        "name": "AI Infra",
+        "stage": "MATURE",
+        "members_measured": 2,
+        "members_expected": 17,
+        "hod_hits": 22,
+        "lod_hits": 1,
+        "hod_names": 2,
+        "lod_names": 1,
+        "highs": [
+          {
+            "ticker": "EROC",
+            "hits": 15,
+            "mins_since": 30
+          },
+          {
+            "ticker": "BRUN",
+            "hits": 7,
+            "mins_since": 106
+          }
+        ],
+        "lows": [
+          {
+            "ticker": "BRUN",
+            "hits": 1,
+            "mins_since": 134
+          }
+        ]
+      },
       {
         "name": "Miner Pivot",
         "stage": "ACCELERATING",
         "members_measured": 4,
         "members_expected": 11,
-        "hod_hits": 5,
-        "lod_hits": 47,
-        "hod_names": 3,
-        "lod_names": 4,
+        "hod_hits": 17,
+        "lod_hits": 5,
+        "hod_names": 4,
+        "lod_names": 3,
         "highs": [
+          {
+            "ticker": "GLXY",
+            "hits": 13,
+            "mins_since": 66
+          },
           {
             "ticker": "BTBT",
             "hits": 2,
-            "mins_since": 356
+            "mins_since": 142
           },
           {
             "ticker": "BTDR",
+            "hits": 1,
+            "mins_since": 130
+          },
+          {
+            "ticker": "KEEL",
+            "hits": 1,
+            "mins_since": 98
+          }
+        ],
+        "lows": [
+          {
+            "ticker": "BTBT",
             "hits": 2,
-            "mins_since": 8
+            "mins_since": 80
+          },
+          {
+            "ticker": "KEEL",
+            "hits": 2,
+            "mins_since": 10
           },
           {
             "ticker": "GLXY",
             "hits": 1,
-            "mins_since": 318
-          }
-        ],
-        "lows": [
-          {
-            "ticker": "BTBT",
-            "hits": 16,
-            "mins_since": 124
-          },
-          {
-            "ticker": "GLXY",
-            "hits": 12,
-            "mins_since": 232
-          },
-          {
-            "ticker": "KEEL",
-            "hits": 10,
-            "mins_since": 0
-          },
-          {
-            "ticker": "BTDR",
-            "hits": 9,
-            "mins_since": 270
+            "mins_since": 144
           }
         ]
       },
       {
-        "name": "AI Infra",
-        "stage": "ACCELERATING",
+        "name": "Rare Earths",
+        "stage": "EMERGING",
         "members_measured": 2,
-        "members_expected": 17,
-        "hod_hits": 5,
-        "lod_hits": 31,
-        "hod_names": 2,
+        "members_expected": 6,
+        "hod_hits": 3,
+        "lod_hits": 6,
+        "hod_names": 1,
         "lod_names": 2,
         "highs": [
           {
-            "ticker": "BRUN",
+            "ticker": "CRML",
             "hits": 3,
-            "mins_since": 36
-          },
-          {
-            "ticker": "EROC",
-            "hits": 2,
-            "mins_since": 2
+            "mins_since": 114
           }
         ],
         "lows": [
           {
-            "ticker": "BRUN",
-            "hits": 18,
-            "mins_since": 270
+            "ticker": "ALOY",
+            "hits": 5,
+            "mins_since": 4
           },
           {
-            "ticker": "EROC",
-            "hits": 13,
-            "mins_since": 248
+            "ticker": "CRML",
+            "hits": 1,
+            "mins_since": 142
           }
         ]
       },
       {
         "name": "Crypto",
-        "stage": "EMERGING",
+        "stage": "BUILDING",
         "members_measured": 1,
         "members_expected": 7,
-        "hod_hits": 0,
-        "lod_hits": 17,
-        "hod_names": 0,
-        "lod_names": 1,
-        "highs": [],
-        "lows": [
+        "hod_hits": 4,
+        "lod_hits": 0,
+        "hod_names": 1,
+        "lod_names": 0,
+        "highs": [
           {
             "ticker": "CLSK",
-            "hits": 17,
-            "mins_since": 268
+            "hits": 4,
+            "mins_since": 130
           }
-        ]
+        ],
+        "lows": []
+      },
+      {
+        "name": "Nuclear",
+        "stage": "ACCELERATING",
+        "members_measured": 1,
+        "members_expected": 7,
+        "hod_hits": 2,
+        "lod_hits": 0,
+        "hod_names": 1,
+        "lod_names": 0,
+        "highs": [
+          {
+            "ticker": "LEU",
+            "hits": 2,
+            "mins_since": 48
+          }
+        ],
+        "lows": []
       },
       {
         "name": "Oil Tanker Freight Squeeze",
-        "stage": "EMERGING",
+        "stage": "ACCELERATING",
         "members_measured": 1,
         "members_expected": 5,
-        "hod_hits": 11,
-        "lod_hits": 2,
+        "hod_hits": 2,
+        "lod_hits": 0,
         "hod_names": 1,
-        "lod_names": 1,
+        "lod_names": 0,
         "highs": [
           {
             "ticker": "BWET",
-            "hits": 11,
-            "mins_since": 230
+            "hits": 2,
+            "mins_since": 134
           }
         ],
-        "lows": [
-          {
-            "ticker": "BWET",
-            "hits": 2,
-            "mins_since": 274
-          }
-        ]
+        "lows": []
       }
     ]
   },
@@ -1633,8 +1675,8 @@
   "calendar": {
     "definition": "Official U.S. macro release schedules plus the existing Finnhub-backed theme-member earnings calendar.",
     "window": {
-      "from": "2026-12-14T02:41:37.712Z",
-      "to": "2027-01-31T02:41:37.712Z"
+      "from": "2026-12-14T17:15:48.311Z",
+      "to": "2027-01-31T17:15:48.311Z"
     },
     "sources": [
       "finnhub",
@@ -1646,12 +1688,12 @@
       {
         "source": "BLS",
         "mode": "last_verified",
-        "verified_at": "2026-12-16T20:21:46.115Z"
+        "verified_at": "2026-12-17T02:41:37.712Z"
       },
       {
         "source": "BEA",
         "mode": "live",
-        "verified_at": "2026-12-17T02:41:37.712Z"
+        "verified_at": "2026-12-17T17:15:48.311Z"
       },
       {
         "source": "Federal Reserve",
