@@ -1,31 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T01:39:20.913Z",
+  "generated_at": "2026-12-18T16:51:25.086Z",
   "breadth": {
     "source": "monster_day_breadth",
     "definition": "Daily entries beyond the calibrated 8EMA extension band in the mid/large-cap study universe.",
     "status": "current",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "expected_session": "2026-12-17",
     "rows": [
-      {
-        "et_date": "2026-09-01",
-        "above": 40,
-        "below": 272,
-        "side_max": 272,
-        "side_max_side": "BELOW",
-        "total": 312,
-        "universe_evaluated": 2098,
-        "universe_warm": 2098,
-        "themes_burning": 1,
-        "theme_names": [
-          "Biotech"
-        ],
-        "percentile_reached": 95,
-        "monster": true,
-        "trigger_kind": "BREADTH_RATE",
-        "measured_at": "2026-09-01T20:05:18.192+00:00"
-      },
       {
         "et_date": "2026-09-28",
         "above": 26,
@@ -1157,6 +1139,24 @@
         "monster": false,
         "trigger_kind": null,
         "measured_at": "2026-12-17T21:05:45.197+00:00"
+      },
+      {
+        "et_date": "2026-12-18",
+        "above": 88,
+        "below": 6,
+        "side_max": 88,
+        "side_max_side": "ABOVE",
+        "total": 94,
+        "universe_evaluated": 2067,
+        "universe_warm": 2064,
+        "themes_burning": 1,
+        "theme_names": [
+          "Grid and Power Equipment"
+        ],
+        "percentile_reached": 75,
+        "monster": false,
+        "trigger_kind": null,
+        "measured_at": "2026-12-18T16:50:03.497+00:00"
       }
     ]
   },
@@ -1164,13 +1164,13 @@
     "source": "rail_state",
     "definition": "Distinct RTH HOD/LOD re-anchors after the opening session anchor; delayed board rail, not a market-wide execution feed.",
     "status": "current",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "expected_session": "2026-12-17",
-    "et_date": "2026-12-17",
-    "latest_bar": "2026-12-17T20:43:00.000Z",
-    "median_lag_sec": 854,
-    "tickers_measured": 124,
-    "mapped_tickers": 11,
+    "et_date": "2026-12-18",
+    "latest_bar": "2026-12-18T16:35:00.000Z",
+    "median_lag_sec": 846,
+    "tickers_measured": 103,
+    "mapped_tickers": 6,
     "unmapped_tickers": [
       "ABOS",
       "ADGM",
@@ -1184,12 +1184,12 @@
       "AIXI",
       "AKAN",
       "ALMS",
+      "ALOY",
       "AMBA",
       "AMIX",
       "AMOD",
       "AMR",
       "APUS",
-      "ARBB",
       "ARTL",
       "AUID",
       "AUUD",
@@ -1217,10 +1217,12 @@
       "CISS",
       "CJMB",
       "CLRO",
+      "CLSK",
       "CMTG",
       "COOT",
       "CRE",
       "CRIS",
+      "CRML",
       "CSAI",
       "CYAB",
       "DAIC",
@@ -1239,14 +1241,11 @@
       "EVRL",
       "EZGO",
       "FAMI",
-      "FCUV",
       "FEMY",
       "FGL",
-      "FLYE",
       "FRGT",
       "FRTT",
       "FTCI",
-      "FTFT",
       "FUSE",
       "GAUZ",
       "GCTK",
@@ -1269,191 +1268,79 @@
       "HYFM",
       "IMCC",
       "IMNM",
-      "INLF",
-      "INO",
-      "INOD",
-      "IPDN",
-      "IPST",
-      "IPW",
-      "JAGX",
-      "JDZG",
-      "JEM",
-      "JUNS",
-      "JXG",
-      "JZ",
-      "JZXN",
-      "LABT",
-      "LAC",
-      "LBGJ"
+      "INLF"
     ],
-    "hod_hits": 624,
-    "lod_hits": 330,
+    "hod_hits": 290,
+    "lod_hits": 173,
     "themes": [
       {
-        "name": "AI Infra",
-        "stage": "MATURE",
-        "members_measured": 2,
-        "members_expected": 17,
-        "hod_hits": 39,
-        "lod_hits": 1,
-        "hod_names": 2,
-        "lod_names": 1,
-        "highs": [
-          {
-            "ticker": "BRUN",
-            "hits": 24,
-            "mins_since": 96
-          },
-          {
-            "ticker": "EROC",
-            "hits": 15,
-            "mins_since": 250
-          }
-        ],
-        "lows": [
-          {
-            "ticker": "BRUN",
-            "hits": 1,
-            "mins_since": 358
-          }
-        ]
-      },
-      {
         "name": "Miner Pivot",
-        "stage": "ACCELERATING",
-        "members_measured": 4,
+        "stage": "CRACKING",
+        "members_measured": 3,
         "members_expected": 11,
-        "hod_hits": 19,
-        "lod_hits": 18,
-        "hod_names": 4,
-        "lod_names": 4,
-        "highs": [
-          {
-            "ticker": "GLXY",
-            "hits": 15,
-            "mins_since": 4
-          },
-          {
-            "ticker": "BTBT",
-            "hits": 2,
-            "mins_since": 366
-          },
-          {
-            "ticker": "BTDR",
-            "hits": 1,
-            "mins_since": 354
-          },
-          {
-            "ticker": "KEEL",
-            "hits": 1,
-            "mins_since": 98
-          }
-        ],
-        "lows": [
-          {
-            "ticker": "BTDR",
-            "hits": 13,
-            "mins_since": 120
-          },
-          {
-            "ticker": "BTBT",
-            "hits": 2,
-            "mins_since": 304
-          },
-          {
-            "ticker": "KEEL",
-            "hits": 2,
-            "mins_since": 10
-          },
-          {
-            "ticker": "GLXY",
-            "hits": 1,
-            "mins_since": 358
-          }
-        ]
-      },
-      {
-        "name": "Rare Earths",
-        "stage": "EMERGING",
-        "members_measured": 2,
-        "members_expected": 6,
-        "hod_hits": 3,
-        "lod_hits": 17,
-        "hod_names": 1,
-        "lod_names": 2,
-        "highs": [
-          {
-            "ticker": "CRML",
-            "hits": 3,
-            "mins_since": 338
-          }
-        ],
-        "lows": [
-          {
-            "ticker": "ALOY",
-            "hits": 15,
-            "mins_since": 98
-          },
-          {
-            "ticker": "CRML",
-            "hits": 2,
-            "mins_since": 160
-          }
-        ]
-      },
-      {
-        "name": "Crypto",
-        "stage": "BUILDING",
-        "members_measured": 1,
-        "members_expected": 7,
-        "hod_hits": 4,
+        "hod_hits": 22,
         "lod_hits": 0,
-        "hod_names": 1,
+        "hod_names": 3,
         "lod_names": 0,
         "highs": [
           {
-            "ticker": "CLSK",
-            "hits": 4,
-            "mins_since": 354
+            "ticker": "BTBT",
+            "hits": 9,
+            "mins_since": 6
+          },
+          {
+            "ticker": "BTDR",
+            "hits": 8,
+            "mins_since": 50
+          },
+          {
+            "ticker": "GLXY",
+            "hits": 5,
+            "mins_since": 24
           }
         ],
         "lows": []
       },
       {
-        "name": "Nuclear",
-        "stage": "ACCELERATING",
-        "members_measured": 1,
-        "members_expected": 7,
-        "hod_hits": 2,
+        "name": "AI Infra",
+        "stage": "CRACKING",
+        "members_measured": 2,
+        "members_expected": 17,
+        "hod_hits": 13,
         "lod_hits": 0,
-        "hod_names": 1,
+        "hod_names": 2,
         "lod_names": 0,
         "highs": [
           {
-            "ticker": "LEU",
-            "hits": 2,
-            "mins_since": 48
+            "ticker": "EROC",
+            "hits": 10,
+            "mins_since": 2
+          },
+          {
+            "ticker": "BRUN",
+            "hits": 3,
+            "mins_since": 86
           }
         ],
         "lows": []
       },
       {
         "name": "Oil Tanker Freight Squeeze",
-        "stage": "ACCELERATING",
+        "stage": "MATURE",
         "members_measured": 1,
         "members_expected": 5,
-        "hod_hits": 2,
-        "lod_hits": 0,
-        "hod_names": 1,
-        "lod_names": 0,
-        "highs": [
+        "hod_hits": 0,
+        "lod_hits": 5,
+        "hod_names": 0,
+        "lod_names": 1,
+        "highs": [],
+        "lows": [
           {
             "ticker": "BWET",
-            "hits": 2,
-            "mins_since": 352
+            "hits": 5,
+            "mins_since": 34
           }
-        ],
-        "lows": []
+        ]
       }
     ]
   },
@@ -1680,8 +1567,8 @@
   "calendar": {
     "definition": "Official U.S. macro release schedules plus the existing Finnhub-backed theme-member earnings calendar.",
     "window": {
-      "from": "2026-12-15T01:39:20.913Z",
-      "to": "2027-02-01T01:39:20.913Z"
+      "from": "2026-12-15T16:51:25.086Z",
+      "to": "2027-02-01T16:51:25.086Z"
     },
     "sources": [
       "BLS",
@@ -1693,12 +1580,12 @@
       {
         "source": "BLS",
         "mode": "last_verified",
-        "verified_at": "2026-12-17T17:15:48.311Z"
+        "verified_at": "2026-12-18T01:39:20.913Z"
       },
       {
         "source": "BEA",
         "mode": "live",
-        "verified_at": "2026-12-18T01:39:20.913Z"
+        "verified_at": "2026-12-18T16:51:25.086Z"
       },
       {
         "source": "Federal Reserve",
@@ -1707,13 +1594,6 @@
       }
     ],
     "events": [
-      {
-        "starts_at": "2026-12-15T08:30:00-05:00",
-        "kind": "MACRO",
-        "title": "Producer Price Index",
-        "source": "BLS",
-        "source_url": "https://www.bls.gov/schedule/news_release/bls.ics"
-      },
       {
         "starts_at": "2026-12-17T08:30:00-05:00",
         "kind": "MACRO",
@@ -1732,8 +1612,8 @@
         "session": "AMC",
         "source": "finnhub",
         "eps_estimate": 39.3884,
-        "eps_actual": null,
-        "surprise_pct": null
+        "eps_actual": 39.93,
+        "surprise_pct": 1.38
       },
       {
         "starts_at": "2026-12-23T08:30:00-05:00",
@@ -1817,7 +1697,7 @@
       {
         "ticker": "BDL",
         "report_date": "2026-12-17",
-        "session": null,
+        "session": "AMC",
         "market_cap": 83862152.64,
         "eps_estimate": null
       },
@@ -2276,23 +2156,6 @@
         ]
       },
       {
-        "name": "Crypto",
-        "events": [
-          {
-            "ticker": "BMNR",
-            "report_date": "2027-01-13",
-            "session": null,
-            "eps_estimate": 0.1224,
-            "eps_actual": null,
-            "surprise_pct": null,
-            "status": "SCHEDULED",
-            "source": "finnhub",
-            "headlines": [],
-            "transcript_status": "UNAVAILABLE"
-          }
-        ]
-      },
-      {
         "name": "Memory",
         "events": [
           {
@@ -2300,9 +2163,9 @@
             "report_date": "2026-12-17",
             "session": "AMC",
             "eps_estimate": 39.3884,
-            "eps_actual": null,
-            "surprise_pct": null,
-            "status": "SCHEDULED",
+            "eps_actual": 39.93,
+            "surprise_pct": 1.38,
+            "status": "REPORTED",
             "source": "finnhub",
             "headlines": [],
             "transcript_status": "UNAVAILABLE"
