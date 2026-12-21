@@ -224,11 +224,13 @@ export function renderTvChart(opts = {}) {
   const svgOpen = `<svg class="tvc tv2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" font-family="${esc(FONT)}" role="img" aria-label="${esc(opts.ticker || '')} ${esc(tf)} candles">`;
   if (!full.length) return { svg: `${svgOpen}<rect width="${width}" height="${height}" fill="${TV.bg}"/></svg>`, layout: null, count: 0, offset: 0, visible: 0, labels: [] };
 
-  // ----- view window (index-based, newest at the right) -----
+  // ----- view window (index-based, newest at the right; negative offset pans into empty future space) -----
   const view = opts.view || {};
   const count = Math.max(Math.min(12, full.length), Math.min(full.length, Math.trunc(view.count || full.length)));
-  const offset = Math.max(0, Math.min(full.length - count, Math.trunc(view.offset || 0)));
-  const end = full.length - offset, start = Math.max(0, end - count);
+  const minOffset = -Math.round(count * 0.75);
+  const offset = Math.max(minOffset, Math.min(full.length - count, Math.trunc(view.offset || 0)));
+  const extraRight = offset < 0 ? -offset : 0;
+  const end = full.length - Math.max(0, offset), start = Math.max(0, end - Math.max(1, count - extraRight));
   const bars = full.slice(start, end);
   const n = bars.length;
   const ind = opts.indicators || indicators(full, tf, sessions);
@@ -246,7 +248,8 @@ export function renderTvChart(opts = {}) {
   const body = height - axisH;                         // price pane + separator + volume pane
   const pH = Math.round((body - 1) * (1 - VOL_PANE));
   const vT = pH + 1, vH = body - vT;
-  const rightOffset = opts.rightOffset ?? Math.round(n * RIGHT_OFFSET);
+  const baseRight = opts.rightOffset ?? Math.round(count * RIGHT_OFFSET);
+  const rightOffset = baseRight + extraRight;
   const step = paneW / (n + rightOffset);
   const bw = Math.max(1, (() => { let w = Math.round(step * BAR_FILL); if (w % 2 === 0) w -= 1; return w; })());
   const xc = (i) => Math.floor(i * step + step / 2);   // wick column (integer pixel)
@@ -272,19 +275,36 @@ export function renderTvChart(opts = {}) {
 
   let s = `${svgOpen}<rect width="${width}" height="${height}" fill="${TV.bg}"/>`;
 
-  // ----- session shading: price pane and volume pane each have their own three backgrounds -----
+  // ----- session shading: gray volume backdrop extends across the full plot width (including empty right space) -----
   const kinds = bars.map((b) => (intraday ? sessionOf(b.t, sessions).kind : 'rth'));
   const paneFill = { pre: [TV.prePrice, TV.preVol], rth: [null, TV.rthVol], post: [TV.postPrice, TV.postVol], overnight: [TV.postPrice, TV.postVol] };
-  let shade = '';
+  let shade = `<rect x="0" y="${vT}" width="${paneW}" height="${vH}" fill="${TV.rthVol}"/>`;
   for (let i = 0; i < n;) {
     let j = i; while (j < n && kinds[j] === kinds[i]) j++;
     const [pc, vc] = paneFill[kinds[i]];
     const x0 = xl(i), x1 = j === n ? Math.round(n * step) : xl(j);
     if (pc) shade += `<rect x="${x0}" y="0" width="${x1 - x0}" height="${pH}" fill="${pc}"/>`;
-    shade += `<rect x="${x0}" y="${vT}" width="${x1 - x0}" height="${vH}" fill="${vc}"/>`;
+    if (vc !== TV.rthVol) shade += `<rect x="${x0}" y="${vT}" width="${x1 - x0}" height="${vH}" fill="${vc}"/>`;
     i = j;
   }
   s += `<g class="tv2-sessions" shape-rendering="crispEdges">${shade}</g>`;
+
+  // ----- optional squeeze window highlight (subtle vertical shaded band + dashed start/peak lines) -----
+  if (view.highlight && view.highlight.fromMs != null && view.highlight.toMs != null) {
+    let i0 = -1, i1 = -1;
+    for (let i = 0; i < n; i++) {
+      if (bars[i].t >= view.highlight.fromMs && i0 < 0) i0 = i;
+      if (bars[i].t <= view.highlight.toMs) i1 = i;
+    }
+    if (i0 >= 0 && i1 >= i0) {
+      const hx0 = xl(i0), hx1 = Math.max(hx0 + Math.max(4, step), xl(i1) + Math.round(step));
+      const hLbl = view.highlight.label ? `<text x="${Math.min(paneW - 8, hx0 + 6)}" y="16" fill="#c98c32" font-size="11" font-weight="600">${esc(view.highlight.label)}</text>` : '';
+      s += `<g class="tv2-highlight"><rect x="${hx0}" y="0" width="${hx1 - hx0}" height="${pH}" fill="rgba(201,140,50,0.09)"/>` +
+        `<line x1="${hx0 + 0.5}" y1="0" x2="${hx0 + 0.5}" y2="${body}" stroke="#c98c32" stroke-width="1" stroke-dasharray="4 4" opacity="0.75"/>` +
+        `<line x1="${hx1 - 0.5}" y1="0" x2="${hx1 - 0.5}" y2="${body}" stroke="#c98c32" stroke-width="1" stroke-dasharray="4 4" opacity="0.75"/>` +
+        `${hLbl}</g>`;
+    }
+  }
 
   // ----- watermark (behind everything): ticker, company name under it -----
   if (opts.watermark !== false && opts.ticker) {
@@ -358,11 +378,41 @@ export function renderTvChart(opts = {}) {
   }
   s += `<defs><clipPath id="${clipId}"><rect x="0" y="0" width="${paneW}" height="${pH}"/></clipPath></defs><g clip-path="url(#${clipId})">${lg}${g}<g shape-rendering="crispEdges">${cg}</g>${fg}</g>`;
 
-  // ----- volume pane: bars on a zero line 70% down, the biggest visible bar at 33% of the pane -----
+  // ----- Shift + Drag / Shift + Click measure ruler ($ and % move only, neutral clean styling) -----
+  if (view.measure && fin(view.measure.p0) != null && fin(view.measure.p1) != null) {
+    const m = view.measure;
+    const x0 = Math.max(0, Math.min(paneW, m.x0)), x1 = Math.max(0, Math.min(paneW, m.x1));
+    const y0 = Math.max(0, Math.min(pH, m.y0)), y1 = Math.max(0, Math.min(pH, m.y1));
+    const rx = Math.min(x0, x1), ry = Math.min(y0, y1), rw = Math.abs(x1 - x0), rh = Math.abs(y1 - y0);
+    const diff = m.p1 - m.p0;
+    const pctDiff = m.p0 !== 0 ? (diff / m.p0) * 100 : 0;
+    const decM = Math.max(Math.abs(m.p0), Math.abs(m.p1)) < 1 ? 4 : 2;
+    const diffStr = `${diff > 0 ? '+' : diff < 0 ? MINUS : ''}$${Math.abs(diff).toFixed(decM)}`;
+    const pctStr = `${pctDiff > 0 ? '+' : pctDiff < 0 ? MINUS : ''}${Math.abs(pctDiff).toFixed(2)}%`;
+    const lbl = `${diffStr} (${pctStr})`;
+    const fsM = compact ? 11 : 12;
+    const lw = Math.ceil(textWidth(lbl, fsM)) + 18, lh = 24;
+    const lx = Math.max(4, Math.min(paneW - lw - 4, rx + rw / 2 - lw / 2));
+    const belowY = ry + rh + 8;
+    const ly = belowY + lh <= pH - 4 ? belowY : Math.max(4, ry - lh - 8);
+    const midX = rx + rw / 2, midY = ry + rh / 2;
+    const arrowY = y1 >= y0 ? `M${f(midX - 4)} ${f(y1 - 5)}L${f(midX)} ${f(y1)}L${f(midX + 4)} ${f(y1 - 5)}` : `M${f(midX - 4)} ${f(y1 + 5)}L${f(midX)} ${f(y1)}L${f(midX + 4)} ${f(y1 + 5)}`;
+    const arrowX = x1 >= x0 ? `M${f(x1 - 5)} ${f(midY - 4)}L${f(x1)} ${f(midY)}L${f(x1 - 5)} ${f(midY + 4)}` : `M${f(x1 + 5)} ${f(midY - 4)}L${f(x1)} ${f(midY)}L${f(x1 + 5)} ${f(midY + 4)}`;
+    let mg = `<rect x="${f(rx)}" y="${f(ry)}" width="${f(Math.max(1, rw))}" height="${f(Math.max(1, rh))}" fill="rgba(207,211,216,0.11)" stroke="#7d8590" stroke-width="1"/>`;
+    if (rh >= 12) mg += `<line x1="${f(midX)}" y1="${f(y0)}" x2="${f(midX)}" y2="${f(y1)}" stroke="#9aa1a9" stroke-width="1"/><path d="${arrowY}" fill="none" stroke="#9aa1a9" stroke-width="1.2"/>`;
+    if (rw >= 12) mg += `<line x1="${f(x0)}" y1="${f(midY)}" x2="${f(x1)}" y2="${f(midY)}" stroke="#9aa1a9" stroke-width="1"/><path d="${arrowX}" fill="none" stroke="#9aa1a9" stroke-width="1.2"/>`;
+    mg += `<rect x="${f(lx)}" y="${f(ly)}" width="${lw}" height="${lh}" rx="4" fill="#181c22" stroke="#4b525e" stroke-width="1"/>`;
+    mg += `<text x="${f(lx + lw / 2)}" y="${f(ly + 16)}" fill="#ffffff" font-size="${fsM}" font-weight="600" text-anchor="middle">${esc(lbl)}</text>`;
+    s += `<g class="tv2-measure" pointer-events="none">${mg}</g>`;
+  }
+
+  // ----- volume pane: bars on a zero line 70% down, independently scalable via view.volScale -----
   const yZ = vT + Math.round(vH * VOL_ZERO);
   const vols = bars.map((b) => b.v).filter((v) => v != null);
   const vmax = Math.max(1, ...vols);
-  const pxPerV = (vH * VOL_MAX_H) / vmax;
+  const volScale = fin(view.volScale) && view.volScale > 0 ? view.volScale : 1;
+  const pxPerV = ((vH * VOL_MAX_H) / vmax) * volScale;
+  const volClipId = `tv2v${++clipSeq}`;
   let vg = '', vgU = '', vgD = '';
   bars.forEach((b, i) => {
     if (b.v == null || b.v <= 0) return;
@@ -371,7 +421,7 @@ export function renderTvChart(opts = {}) {
     vg += `<rect x="${xc(i) - half}" y="${yZ - h}" width="${bw}" height="${h}" fill="${b.c >= b.o ? TV.volUp : TV.volDown}"/>`;
   });
   if (dense) vg = `<path d="${vgU}" fill="${TV.volUp}"/><path d="${vgD}" fill="${TV.volDown}"/>`;
-  s += `<g class="tv2-vol" fill-opacity="${VOL_ALPHA}" shape-rendering="crispEdges">${vg}</g>`;
+  s += `<defs><clipPath id="${volClipId}"><rect x="0" y="${vT}" width="${paneW}" height="${vH}"/></clipPath></defs><g clip-path="url(#${volClipId})" class="tv2-vol" fill-opacity="${VOL_ALPHA}" shape-rendering="crispEdges">${vg}</g>`;
   s += `<rect class="tv2-sep" x="0" y="${pH}" width="${width}" height="1" fill="${TV.bg}"/>`;
 
   // ----- price scale: badges first (they win collisions), then round $ ticks -----

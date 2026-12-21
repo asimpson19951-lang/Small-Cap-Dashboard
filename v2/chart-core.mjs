@@ -17,7 +17,7 @@
 // Module charts keep returning their own static SVG string (the no-JS / node fallback); they add
 // data-tvc="<id>" via registerChart(), and the hydrator below swaps that static SVG for the shared interactive chart.
 
-import { renderTvChart, indicators as tvIndicators } from './tv-chart.mjs?v=V2.25.7';
+import { renderTvChart, indicators as tvIndicators } from './tv-chart.mjs?v=V2.26.0';
 
 export const CHART_TOKENS = Object.freeze({
   bg: '#000000',          // pane
@@ -43,7 +43,7 @@ export const CHART_TOKENS = Object.freeze({
 export const CHART_TIMEFRAMES = ['2m', '10m', '1h', 'D'];
 export const TF_LABEL = { '2m': '2m', '10m': '10m', '1h': '1h', D: 'D' };
 export const DELAYED_NOTE = 'Delayed 2-minute rail: evidence, not execution (DAS is execution).';
-export const CONTROLS_HINT = 'Drag: pan · Wheel: zoom · Drag the price axis: scale price · Drag the time axis: scale time · A: auto price scale · Double-click or ⟲: reset';
+export const CONTROLS_HINT = 'Drag: pan · Shift+Drag: measure ($ / %) · Wheel: zoom · Drag price/volume axis: scale · Drag time axis: scale time · Double-click or ⟲: reset';
 
 const finite = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
 const escAttr = (v) => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -323,6 +323,26 @@ export function chartSvg(allBars, opts = {}) {
   }
   s += `<defs><clipPath id="${clip}"><rect x="${left}" y="${top}" width="${plotW}" height="${plotH}"/></clipPath></defs><g clip-path="url(#${clip})">${g}</g>`;
 
+  // Shift + Drag / Shift + Click measure ruler ($ and % move only, neutral clean styling)
+  if (view.measure && finite(view.measure.p0) != null && finite(view.measure.p1) != null) {
+    const m = view.measure;
+    const x0 = Math.max(left, Math.min(left + plotW, m.x0)), x1 = Math.max(left, Math.min(left + plotW, m.x1));
+    const y0 = Math.max(top, Math.min(top + plotH, m.y0)), y1 = Math.max(top, Math.min(top + plotH, m.y1));
+    const rx = Math.min(x0, x1), ry = Math.min(y0, y1), rw = Math.abs(x1 - x0), rh = Math.abs(y1 - y0);
+    const diff = m.p1 - m.p0, pctDiff = m.p0 !== 0 ? (diff / m.p0) * 100 : 0;
+    const decM = Math.max(Math.abs(m.p0), Math.abs(m.p1)) < 1 ? 4 : 2;
+    const lbl = `${diff > 0 ? '+' : diff < 0 ? '−' : ''}$${Math.abs(diff).toFixed(decM)} (${pctDiff > 0 ? '+' : pctDiff < 0 ? '−' : ''}${Math.abs(pctDiff).toFixed(2)}%)`;
+    const lw = Math.max(118, lbl.length * 7.2 + 18), lh = 24;
+    const lx = Math.max(left + 4, Math.min(left + plotW - lw - 4, rx + rw / 2 - lw / 2));
+    const ly = ry + rh + 8 + lh <= top + plotH - 4 ? ry + rh + 8 : Math.max(top + 4, ry - lh - 8);
+    const midX = rx + rw / 2, midY = ry + rh / 2;
+    s += `<g class="tvc-measure" pointer-events="none"><rect x="${f(rx)}" y="${f(ry)}" width="${f(Math.max(1, rw))}" height="${f(Math.max(1, rh))}" fill="rgba(207,211,216,0.11)" stroke="#7d8590" stroke-width="1"/>` +
+      (rh >= 12 ? `<line x1="${f(midX)}" y1="${f(y0)}" x2="${f(midX)}" y2="${f(y1)}" stroke="#9aa1a9" stroke-width="1"/>` : '') +
+      (rw >= 12 ? `<line x1="${f(x0)}" y1="${f(midY)}" x2="${f(x1)}" y2="${f(midY)}" stroke="#9aa1a9" stroke-width="1"/>` : '') +
+      `<rect x="${f(lx)}" y="${f(ly)}" width="${f(lw)}" height="${lh}" rx="4" fill="#181c22" stroke="#4b525e" stroke-width="1"/>` +
+      `<text x="${f(lx + lw / 2)}" y="${f(ly + 16)}" fill="#ffffff" font-size="12" font-weight="600" text-anchor="middle">${escAttr(lbl)}</text></g>`;
+  }
+
   // levels (e.g. gamma walls): solid unless the caller asks for a dash; labelled at the right edge of the plot
   for (const lv of opts.levels || []) {
     const v = finite(lv.y);
@@ -451,8 +471,35 @@ export function tvStaticSvg(allBars, opts = {}) {
 // ---------- interactive controller ----------
 const hasDom = () => typeof document !== 'undefined' && typeof window !== 'undefined';
 
+function toSvgPt(host, ev) {
+  const r = host.getBoundingClientRect(); const L = host.__tvc?.layout;
+  if (!L) return null;
+  return {
+    x: (ev.clientX - r.left) * (L.width / Math.max(1, r.width)),
+    y: (ev.clientY - r.top) * (L.height / Math.max(1, r.height)),
+  };
+}
+function priceAtSvgY(st, svgY) {
+  const L = st.layout;
+  if (!L || st.view.high == null || st.view.low == null) return null;
+  const clamped = Math.max(L.top, Math.min(L.top + L.plotH, svgY));
+  return st.view.high - ((clamped - L.top) / Math.max(1, L.plotH)) * (st.view.high - st.view.low);
+}
+function inPricePlot(host, ev) {
+  const pt = toSvgPt(host, ev); const L = host.__tvc?.layout;
+  if (!pt || !L) return false;
+  return pt.x >= L.left && pt.x <= L.left + L.plotW && pt.y >= L.top && pt.y <= L.top + L.plotH;
+}
+function inVolAxis(host, ev) {
+  const r = host.getBoundingClientRect(); const L = host.__tvc?.layout;
+  if (!L || L.volTop == null || L.volH == null) return false;
+  const x = (ev.clientX - r.left) * (L.width / Math.max(1, r.width));
+  const y = (ev.clientY - r.top) * (L.height / Math.max(1, r.height));
+  return x >= L.width - L.right && y >= L.volTop && y <= L.volTop + L.volH;
+}
 function inPriceAxis(host, ev) {
   const r = host.getBoundingClientRect(); const L = host.__tvc?.layout; if (!L) return false;
+  if (inVolAxis(host, ev)) return false;
   return ev.clientX >= r.left + (L.width - L.right) * (r.width / L.width);
 }
 function inTimeAxis(host, ev) {
@@ -497,10 +544,33 @@ function scheduleDraw(host) {
 
 export function redraw(host) { if (host?.__tvc) draw(host); }
 
+export function focusDate(host, isoDate, windowBars = 45, highlight = null) {
+  const st = host?.__tvc;
+  if (!st || !st.bars?.length || !isoDate) return false;
+  const targetMs = Date.parse(`${isoDate}T00:00:00Z`);
+  if (!Number.isFinite(targetMs)) return false;
+  let best = 0, bestDiff = Infinity;
+  for (let i = 0; i < st.bars.length; i++) {
+    const diff = Math.abs(st.bars[i].t - targetMs);
+    if (diff < bestDiff) { bestDiff = diff; best = i; }
+  }
+  const n = st.bars.length;
+  const count = Math.min(n, Math.max(20, windowBars));
+  const after = Math.round(count * 0.42);
+  const offset = Math.max(0, Math.min(n - count, n - (best + after)));
+  const hl = highlight && highlight.fromDate && highlight.toDate
+    ? { fromMs: Date.parse(`${highlight.fromDate}T00:00:00Z`), toMs: Date.parse(`${highlight.toDate}T23:59:59Z`), label: highlight.label || '' }
+    : null;
+  st.view = { count, offset, autoScale: true, low: null, high: null, volScale: st.view?.volScale || 1, highlight: hl, measure: null };
+  draw(host);
+  return true;
+}
+
 function clampView(st) {
   const n = st.bars.length;
   st.view.count = Math.max(Math.min(12, n), Math.min(n, Math.round(st.view.count || n)));
-  st.view.offset = Math.max(0, Math.min(n - st.view.count, Math.round(st.view.offset || 0)));
+  const minOffset = -Math.round(st.view.count * 0.75);
+  st.view.offset = Math.max(minOffset, Math.min(n - st.view.count, Math.round(st.view.offset || 0)));
 }
 
 function draw(host) {
@@ -558,7 +628,7 @@ function toolbar(st) {
 
 function reset(host) {
   const st = host.__tvc; if (!st) return;
-  st.view = { count: Math.min(st.opts.defaultCount || (st.tf === '2m' ? 195 : 120), st.bars.length), offset: 0, autoScale: true, low: null, high: null };
+  st.view = { count: Math.min(st.opts.defaultCount || (st.tf === '2m' ? 195 : 120), st.bars.length), offset: 0, autoScale: true, low: null, high: null, volScale: 1, highlight: null, measure: null };
   draw(host);
 }
 
@@ -586,8 +656,12 @@ function wire(host) {
   host.addEventListener('wheel', (ev) => {
     const st = host.__tvc; if (!st?.layout) return;
     ev.preventDefault();
+    st.view.measure = null;
     const factor = ev.deltaY < 0 ? 0.85 : 1.18;
-    if (inPriceAxis(host, ev)) {
+    if (inVolAxis(host, ev)) {
+      const cur = st.view.volScale > 0 ? st.view.volScale : 1;
+      st.view.volScale = Math.max(0.2, Math.min(8, cur * (ev.deltaY < 0 ? 1.15 : 0.87)));
+    } else if (inPriceAxis(host, ev)) {
       const mid = (st.view.low + st.view.high) / 2, half = ((st.view.high - st.view.low) / 2) * factor;
       st.view.low = mid - half; st.view.high = mid + half; st.view.autoScale = false;
     } else {
@@ -595,7 +669,11 @@ function wire(host) {
     }
     scheduleDraw(host);
   }, { passive: false });
-  host.addEventListener('dblclick', (ev) => { if (!ev.target.closest('.tvc-bar')) reset(host); });
+  host.addEventListener('dblclick', (ev) => {
+    if (ev.target.closest('.tvc-bar')) return;
+    if (inVolAxis(host, ev)) { const st = host.__tvc; if (st) { st.view.volScale = 1; draw(host); } return; }
+    reset(host);
+  });
   host.addEventListener('click', (ev) => {
     const tfb = ev.target.closest('[data-tvc-tf]');
     if (tfb) { ev.stopPropagation(); switchTf(host, tfb.dataset.tvcTf); return; }
@@ -603,21 +681,67 @@ function wire(host) {
     if (ev.target.closest('[data-tvc-auto]')) { ev.stopPropagation(); const st = host.__tvc; st.view.autoScale = true; draw(host); }
   });
   let drag = null;
+  let measureClickActive = null; // supports both Shift+Drag and Shift+Click -> Move -> Click
+  const updateMeasure = (st, anchor, pt) => {
+    const L = st.layout; if (!L) return;
+    const cx = Math.max(L.left, Math.min(L.left + L.plotW, pt.x));
+    const cy = Math.max(L.top, Math.min(L.top + L.plotH, pt.y));
+    const p1 = priceAtSvgY(st, cy);
+    if (p1 == null) return;
+    st.view.measure = { x0: anchor.x0, y0: anchor.y0, x1: cx, y1: cy, p0: anchor.p0, p1 };
+  };
   const start = (ev) => {
     if (ev.button !== 0 || ev.target.closest('.tvc-bar')) return;
     const st = host.__tvc; if (!st?.layout) return;
     ev.preventDefault();
-    const mode = inPriceAxis(host, ev) ? 'scale' : inTimeAxis(host, ev) ? 'timescale' : 'pan';
-    drag = { mode, x: ev.clientX, y: ev.clientY, y0: ev.clientY, low: st.view.low, high: st.view.high, rem: 0 };
+    if (measureClickActive) {
+      const pt = toSvgPt(host, ev);
+      if (pt) updateMeasure(st, measureClickActive, pt);
+      measureClickActive = null;
+      scheduleDraw(host);
+      return;
+    }
+    if (ev.shiftKey && inPricePlot(host, ev)) {
+      const pt = toSvgPt(host, ev);
+      const p0 = pt ? priceAtSvgY(st, pt.y) : null;
+      if (pt && p0 != null) {
+        drag = { mode: 'measure', x0: pt.x, y0: pt.y, p0, moved: false };
+        st.view.measure = { x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y, p0, p1: p0 };
+        host.classList.add('chart-dragging');
+        host.setPointerCapture?.(ev.pointerId);
+        scheduleDraw(host);
+        return;
+      }
+    }
+    if (st.view.measure) { st.view.measure = null; scheduleDraw(host); }
+    const mode = inVolAxis(host, ev) ? 'volscale' : inPriceAxis(host, ev) ? 'scale' : inTimeAxis(host, ev) ? 'timescale' : 'pan';
+    drag = { mode, x: ev.clientX, y: ev.clientY, y0: ev.clientY, low: st.view.low, high: st.view.high, vol0: st.view.volScale > 0 ? st.view.volScale : 1, rem: 0 };
     host.classList.add('chart-dragging');
     host.setPointerCapture?.(ev.pointerId);
   };
   const move = (ev) => {
     const st = host.__tvc;
-    if (!drag) { if (st?.layout) host.style.cursor = inPriceAxis(host, ev) ? 'ns-resize' : inTimeAxis(host, ev) ? 'ew-resize' : 'crosshair'; return; }
+    if (measureClickActive && st?.layout) {
+      const pt = toSvgPt(host, ev);
+      if (pt) { updateMeasure(st, measureClickActive, pt); scheduleDraw(host); }
+      return;
+    }
+    if (!drag) { if (st?.layout) host.style.cursor = (inVolAxis(host, ev) || inPriceAxis(host, ev)) ? 'ns-resize' : inTimeAxis(host, ev) ? 'ew-resize' : 'crosshair'; return; }
     ev.preventDefault();
+    if (drag.mode === 'measure') {
+      const pt = toSvgPt(host, ev);
+      if (pt) {
+        if (Math.hypot(pt.x - drag.x0, pt.y - drag.y0) > 4) drag.moved = true;
+        updateMeasure(st, drag, pt);
+        scheduleDraw(host);
+      }
+      return;
+    }
     const r = host.getBoundingClientRect();
-    if (drag.mode === 'scale') {
+    if (drag.mode === 'volscale') {
+      const k = Math.max(0.2, Math.min(8, Math.exp((drag.y0 - ev.clientY) * 0.01)));
+      st.view.volScale = Math.max(0.2, Math.min(8, drag.vol0 * k));
+    } else if (drag.mode === 'scale') {
       const k = Math.max(0.2, Math.min(6, Math.exp((ev.clientY - drag.y0) * 0.008)));
       const mid = (drag.low + drag.high) / 2, half = ((drag.high - drag.low) / 2) * k;
       st.view.low = mid - half; st.view.high = mid + half; st.view.autoScale = false;
@@ -637,7 +761,15 @@ function wire(host) {
     }
     scheduleDraw(host);
   };
-  const end = (ev) => { if (!drag) return; drag = null; host.classList.remove('chart-dragging'); if (ev?.pointerId != null && host.hasPointerCapture?.(ev.pointerId)) host.releasePointerCapture(ev.pointerId); };
+  const end = (ev) => {
+    if (!drag) return;
+    if (drag.mode === 'measure' && !drag.moved) {
+      measureClickActive = { x0: drag.x0, y0: drag.y0, p0: drag.p0 };
+    }
+    drag = null;
+    host.classList.remove('chart-dragging');
+    if (ev?.pointerId != null && host.hasPointerCapture?.(ev.pointerId)) host.releasePointerCapture(ev.pointerId);
+  };
   host.addEventListener('pointerdown', start);
   host.addEventListener('pointermove', move);
   host.addEventListener('pointerup', end);
