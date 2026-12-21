@@ -15,7 +15,7 @@
 //       * (5) Today's DAS Fills (ALL caps — ONLY shown if traded today)
 //       * My Radar note (ONLY shown if matched to the selected ticker)
 //       * Latest Headline & 24h News
-import { attachChart, normalizeBars, redraw, focusDate } from './chart-core.mjs?v=V2.28.0';
+import { attachChart, normalizeBars, redraw, focusDate } from './chart-core.mjs?v=V2.28.1';
 import { marketSessionClock, isTradingSession, sessionCloseMinute } from './market-calendar.mjs';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
@@ -419,6 +419,7 @@ if (hasDom) {
       ['halts', './data/halts.json', (j) => indexHalts(j)],
       ['bg', './data/breadth-groups.json'],
       ['themes', './data/themes-matrix.json'],
+      ['shortInt', './data/short-interest.json', (j) => new Map((j?.rows || []).map((r) => [String(r.ticker || '').toUpperCase(), r]))],
     ];
     await Promise.all(jobs.map(async ([key, path, fn]) => {
       try { const j = await fetchJson(path); S[key] = fn ? fn(j) : j; } catch {}
@@ -570,6 +571,30 @@ if (hasDom) {
     if (s.startsWith('LOW') || s === 'NONE') return 'risk-lo';
     return 'mu';
   };
+
+  function ensureHeadlines(t) {
+    if (!t) return null;
+    const ch = String(t).charAt(0).toUpperCase();
+    const shard = /^[A-Z]$/.test(ch) ? ch : '0';
+    if (!S.hlShards) S.hlShards = new Map();
+    if (!S.hlPending) S.hlPending = new Set();
+    if (S.hlShards.has(shard)) return S.hlShards.get(shard).get(t) || [];
+    if (!S.hlPending.has(shard)) {
+      S.hlPending.add(shard);
+      fetchJson(`./data/headlines/${shard}.json`).then((j) => {
+        const m = new Map();
+        for (const row of (j?.rows || [])) {
+          const sym = String(row?.ticker || '').toUpperCase();
+          if (sym) m.set(sym, (row.items || []).filter((it) => !it.ad));
+        }
+        S.hlShards.set(shard, m);
+        if (S.sel && (S.sel.charAt(0).toUpperCase() === shard || (shard === '0' && !/^[A-Z]$/.test(S.sel.charAt(0).toUpperCase())))) paintCenterAndDossier();
+      }).catch(() => {
+        S.hlShards.set(shard, new Map());
+      }).finally(() => { S.hlPending.delete(shard); });
+    }
+    return null;
+  }
 
   function ensureEdgarDossier(t, capM, price) {
     if (!t || S.edgarCache.has(t) || S.edgarPending.has(t)) return;
@@ -959,17 +984,35 @@ if (hasDom) {
       </div>`);
     }
 
-    // 3. 52-Week & 2-Yr Own History (Block #4 — ALL caps, auto-backfilled from daily bars so zero n/a)
+    // 3. 52-Week, Short Interest & Days to Cover (ALL caps)
     const h52 = fin(r?.h52 ?? m?.h52 ?? dm?.h52), l52 = fin(r?.l52 ?? m?.l52 ?? dm?.l52);
     const offHi = price != null && h52 > 0 ? ((price / h52) - 1) * 100 : null;
     const offLo = price != null && l52 > 0 ? ((price / l52) - 1) * 100 : null;
+    const si = S.shortInt?.get(t) || null;
+    const siPct = fin(si?.short_pct_of_float);
+    const dtc = fin(si?.days_to_cover);
+    const siCls = siPct != null ? (siPct >= 20 ? 'ema-c' : siPct >= 10 ? 'warn' : '') : '';
     parts.push(`<div class="panel ex-card">
-      <div class="box-hd"><span class="tt">52-Week &amp; 2-Yr History</span><span class="sr">Own range</span></div>
+      <div class="box-hd"><span class="tt">52-Week Range &amp; Short Interest</span><span class="sr">${si?.settlement_date ? 'SI ' + esc(si.settlement_date) : 'Own range'}</span></div>
       <div class="prim-grid tabular">
         ${cell('52-Wk High', h52 != null ? `${px(h52)} (${pct(offHi, 1)})` : (S.sqPending.has(t) ? 'Loading…' : 'n/a'))}
         ${cell('52-Wk Low', l52 != null ? `${px(l52)} (${pct(offLo, 1)})` : (S.sqPending.has(t) ? 'Loading…' : 'n/a'))}
+        ${cell('Short % Float', siPct != null ? `${siPct.toFixed(1)}%` : 'n/a', siCls)}
+        ${cell('Days to Cover', dtc != null ? `${dtc.toFixed(1)}d` : 'n/a', dtc != null && dtc >= 5 ? 'warn' : '')}
       </div>
     </div>`);
+
+    // Live Nasdaq Halt Alert (ALL caps — only shown if halted in current halts.json feed)
+    const allHalts = S.halts?.by?.get(t) || [];
+    if (allHalts.length) {
+      const h0 = allHalts[0];
+      parts.push(`<div class="panel ex-card" style="border-left:2px solid #c46b72">
+        <div class="box-hd"><span class="tt neg">⚠ Live Nasdaq Trading Halt (${allHalts.length})</span><span class="sr">${esc(h0.reason_code || 'LULD')}</span></div>
+        <div class="subcard tabular" style="font-size:11.5px;line-height:1.45">
+          <div><b>Halted:</b> ${esc(h0.halt_mt || h0.halt_et || 'Today')} · <b>Status:</b> <span class="${h0.open ? 'neg' : 'pos'}">${h0.open ? 'HALTED (OPEN)' : 'Resumed ' + esc(h0.resume_trade_mt || '')}</span></div>
+        </div>
+      </div>`);
+    }
 
     // 4. Earnings & Options Implied Move (Block #2 — MC & LC ONLY)
     if (tier === 'MC' || tier === 'LC') {
@@ -1061,7 +1104,28 @@ if (hasDom) {
       </div>`);
     }
 
-    // 7. Today's DAS Fills (Block #5 — ALL caps, ONLY shown if Austin traded it today!)
+    // 7. Recent News Headlines (ALL caps, lazy-loaded per letter shard from ./data/headlines/<shard>.json)
+    const hlItems = ensureHeadlines(t);
+    if (hlItems === null) {
+      parts.push(`<div class="panel ex-card"><div class="box-hd"><span class="tt">Recent News Headlines</span><span class="sr">Loading…</span></div><div class="mu2" style="font-size:11.5px">Fetching recent headlines for ${esc(t)}…</div></div>`);
+    } else if (hlItems.length) {
+      const fmtMt = (iso) => {
+        const ms = Date.parse(iso || '');
+        if (!Number.isFinite(ms)) return '';
+        return new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(ms)) + ' MT';
+      };
+      parts.push(`<div class="panel ex-card">
+        <div class="box-hd"><span class="tt">Recent News Headlines</span><span class="sr">${hlItems.length} recent</span></div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          ${hlItems.slice(0, 4).map((it) => `<div class="subcard" style="padding:5px 7px;font-size:11.5px;line-height:1.35">
+            <a class="sec-link" href="${esc(it.url || '#')}" target="_blank" rel="noopener noreferrer" style="display:block;color:#d8dce2">${esc(it.title)}</a>
+            <div class="mu2" style="font-size:10.5px;margin-top:2px">${esc(it.publisher || '')}${it.published_utc ? ' · ' + esc(fmtMt(it.published_utc)) : ''}</div>
+          </div>`).join('')}
+        </div>
+      </div>`);
+    }
+
+    // 8. Today's DAS Fills (Block #5 — ALL caps, ONLY shown if Austin traded it today!)
     const dasRow = (S.das?.tickers || []).find((x) => String(x.ticker || '').toUpperCase() === t);
     if (dasRow) {
       parts.push(`<div class="panel ex-card" style="border-left:2px solid #5ea87e">

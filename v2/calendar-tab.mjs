@@ -1,7 +1,7 @@
 // calendar-tab.mjs: Calendar V3 — Economic Releases (12h MT), Event Odds & Earnings Calendar (Dec 20, 2026)
 // Flat muted charcoal skin matching Watchlist V3, Breadth V3, Social V1.1, Smart Money V3 & Gamma V3.
 // Reads ./data/econ-calendar.json, ./data/econ-schedule.json, ./data/prediction-markets.json, ./data/earnings-consensus.json, ./data/mrmap.json.
-import { attachChart, normalizeBars } from './chart-core.mjs?v=V2.28.0';
+import { attachChart, normalizeBars } from './chart-core.mjs?v=V2.28.1';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
 const MINUS = '−';
