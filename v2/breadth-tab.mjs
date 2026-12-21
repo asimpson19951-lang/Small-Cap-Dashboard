@@ -7,8 +7,8 @@
 //   3 · Fear, Vol & Credit (6 raw Fear/Vol/Credit sparkbars + compact 10-session Stockbee Market Monitor & After Similar Days)
 //   4 · ETFs & Stock Leaders (11 Sector ETFs + Top/Bottom 12 Industry ETFs + Stock Leaders & Laggards 1d/5d)
 // Clicking ANY ticker, ETF, or group member opens a quick pop-up TradingView chart right over Breadth (2M/10M/1H/D + Shift ruler).
-import { mtWallToIso } from './internals-tab.mjs?v=V2.27.1';
-import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.27.1';
+import { mtWallToIso } from './internals-tab.mjs?v=V2.27.2';
+import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.27.2';
 
 const MINUS = '−';
 const GRN = '#5ea87e';
@@ -402,13 +402,19 @@ function renderTopTape(M) {
 function renderMemberDrawer(M, title) {
   if (!title) return '';
   const members = M.membersOf(title);
+  const gObj = arr(M.bg?.groups).find((g) => g.group === title);
+  const fmtCap = (b) => (!fin(b) || b <= 0 ? '—' : b >= 1000 ? `$${(b / 1000).toFixed(2)}T` : b >= 100 ? `$${Math.round(b)}B` : `$${b.toFixed(1)}B`);
+  const fmtFlow = (b) => (!fin(b) ? '—' : `${b > 0.04 ? '+' : b < -0.04 ? MINUS : ''}${Math.abs(b) >= 1000 ? '$' + (Math.abs(b) / 1000).toFixed(2) + 'T' : Math.abs(b) >= 100 ? '$' + Math.round(Math.abs(b)) + 'B' : '$' + Math.abs(b).toFixed(1) + 'B'}`);
+  const capMeta = gObj && fin(gObj.cap_b)
+    ? ` · Cap ${fmtCap(gObj.cap_b)} · $Vol ${fmtCap(gObj.dv_b)}/d · 5d Flow ${fmtFlow(gObj.flow5_b)}`
+    : '';
   const anyStale = members.some((m) => !m.fresh);
   const note = anyStale && M.twoSys.mrAsof && M.twoSys.mrAsof < M.twoSys.asof
     ? `Fresh ${dmd(M.twoSys.asof)} leaders + ${dmd(M.twoSys.mrAsof)} mrmap peers · click any ticker to chart`
     : 'Click any ticker for instant pop-up chart';
   return `<div class="bx3-drawer">
     <div class="bx3-hd" style="margin-bottom:4px">
-      <span class="tt ema-c">${esc(gname(title))} (${members.length} names)</span>
+      <span class="tt ema-c">${esc(gname(title))} (${members.length} names)${esc(capMeta)}</span>
       <span class="sr">${esc(note)}</span>
     </div>
     <div class="bx3-mchips tabular">
@@ -574,17 +580,29 @@ function renderFlowSec(M, ST) {
           <div style="display:flex;gap:4px">
             <button type="button" class="bx3-chip ${ST.grpWin === 'd1_med' ? 'on' : ''}" data-gwin="d1_med">Today</button>
             <button type="button" class="bx3-chip ${ST.grpWin === 'd5_med' ? 'on' : ''}" data-gwin="d5_med">5-Day</button>
+            <button type="button" class="bx3-chip ${ST.grpWin === 'flow5_b' ? 'on' : ''}" data-gwin="flow5_b">$ Flow</button>
           </div>
         </div>
         <div class="tabular" style="flex:1 1 auto;overflow:auto;max-height:600px">
+          <div class="bx3-row" style="grid-template-columns:20px minmax(0,1fr) 68px 50px 54px 52px 58px;font-size:10px;color:#8d949e;text-transform:uppercase;letter-spacing:0.03em;border-bottom:1px solid #262c37;cursor:default">
+            <span>#</span><span>Group</span><span></span><span style="text-align:right">${ST.grpWin === 'd1_med' ? '1d %' : '5d %'}</span><span style="text-align:right" title="Combined market cap of tracked group members">Cap</span><span style="text-align:right" title="20-day average daily dollar volume">$/Day</span><span style="text-align:right" title="Estimated net dollars moved over window">$ Flow</span>
+          </div>
           ${rankSorted.map((g, i) => {
+            const isFlow = ST.grpWin === 'flow5_b';
             const v = g[ST.grpWin] || 0, w = Math.min(50, (Math.abs(v) / rkMax) * 50);
-            return `<div class="bx3-row ${ST.selGrp === g.group ? 'sel' : ''}" data-bx-grp="${esc(g.group)}" style="grid-template-columns:22px minmax(0,1fr) 86px 54px 40px">
+            const pctVal = ST.grpWin === 'd1_med' ? g.d1_med : g.d5_med;
+            const flVal = ST.grpWin === 'd1_med' ? g.flow1_b : g.flow5_b;
+            const fmtCap = (b) => (!fin(b) || b <= 0 ? '—' : b >= 1000 ? `$${(b / 1000).toFixed(1)}T` : b >= 100 ? `$${Math.round(b)}B` : `$${b.toFixed(0)}B`);
+            const fmtDv = (b) => (!fin(b) || b <= 0 ? '—' : b >= 100 ? `$${Math.round(b)}B` : `$${b.toFixed(1)}B`);
+            const fmtFl = (b) => (!fin(b) ? '—' : `${b > 0.04 ? '+' : b < -0.04 ? MINUS : ''}${Math.abs(b) >= 1000 ? '$' + (Math.abs(b) / 1000).toFixed(1) + 'T' : Math.abs(b) >= 100 ? '$' + Math.round(Math.abs(b)) + 'B' : '$' + Math.abs(b).toFixed(1) + 'B'}`);
+            return `<div class="bx3-row ${ST.selGrp === g.group ? 'sel' : ''}" data-bx-grp="${esc(g.group)}" style="grid-template-columns:20px minmax(0,1fr) 68px 50px 54px 52px 58px">
               <span class="mu2">${i + 1}</span>
-              <span style="color:#e6e8ec;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(gname(g.group))}</span>
+              <span style="color:#e6e8ec;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(gname(g.group))}">${esc(gname(g.group))}</span>
               <div class="bx3-btrk"><div class="bx3-bfill ${v >= 0 ? 'up' : 'dn'}" style="${v >= 0 ? 'left:50%' : 'right:50%'};width:${w.toFixed(1)}%"></div></div>
-              <b class="${ud(v)}" style="text-align:right">${sg(v, 1)}</b>
-              <span class="mu2" style="text-align:right;font-size:11px">${Math.round(g.above8_pct)}%</span>
+              <b class="${ud(pctVal)}" style="text-align:right">${sg(pctVal, 1)}</b>
+              <span class="mu" style="text-align:right;font-size:11px">${fmtCap(g.cap_b)}</span>
+              <span class="mu2" style="text-align:right;font-size:11px">${fmtDv(g.dv_b)}</span>
+              <b class="${ud(flVal)}" style="text-align:right;font-size:11px;${isFlow ? 'color:#fff' : ''}">${fmtFl(flVal)}</b>
             </div>`;
           }).join('')}
         </div>

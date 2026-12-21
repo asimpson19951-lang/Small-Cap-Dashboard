@@ -1,7 +1,7 @@
 // smart-money-tab.mjs: Smart Money V3 — Insider Clusters, Big Singles, Activist 13D/13G, 13F Superinvestors & Congress (Dec 20, 2026)
 // Flat muted charcoal skin matching Watchlist V3, Breadth V3, Social V1 & Gamma V3.
 // Reads ./data/smartmoney.json (fresh Dec 18) + ./data/mrmap.json (8EMA x ATR, 1d/5d %, cap). Click any ticker for TradingView chart + footprint.
-import { attachChart, normalizeBars } from './chart-core.mjs?v=V2.27.1';
+import { attachChart, normalizeBars } from './chart-core.mjs?v=V2.27.2';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
 const MINUS = '−';

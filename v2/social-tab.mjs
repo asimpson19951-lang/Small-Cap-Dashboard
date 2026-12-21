@@ -4,7 +4,7 @@
 //   RIGHT = Mid & Large Cap (ML/LC >= $2B) Crowd Euphoria & Panic Radar
 // Live $0/mo feeds via local API (port 8782): Stocktwits Trending + Live Streams + ApeWisdom Reddit 200 + Yahoo Trending 25 + Google News RSS.
 // Cross-referenced against mrmap.json (8EMA x ATR, 1d/5d, market cap), watchlist-enrich.json, and sec-filings.json.
-import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.27.1';
+import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.27.2';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
 const LOCAL_API_BASE = 'http://127.0.0.1:8782';
