@@ -1,29 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T01:31:16.803Z",
+  "generated_at": "2026-12-21T20:21:18.158Z",
   "breadth": {
     "source": "monster_day_breadth",
     "definition": "Daily entries beyond the calibrated 8EMA extension band in the mid/large-cap study universe.",
     "status": "current",
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-21",
     "expected_session": "2026-12-18",
     "rows": [
-      {
-        "et_date": "2026-09-28",
-        "above": 26,
-        "below": 107,
-        "side_max": 107,
-        "side_max_side": "BELOW",
-        "total": 133,
-        "universe_evaluated": 2096,
-        "universe_warm": 2094,
-        "themes_burning": 0,
-        "theme_names": [],
-        "percentile_reached": 75,
-        "monster": false,
-        "trigger_kind": null,
-        "measured_at": "2026-09-28T20:05:33.71+00:00"
-      },
       {
         "et_date": "2026-09-29",
         "above": 14,
@@ -1157,6 +1141,29 @@
         "monster": false,
         "trigger_kind": null,
         "measured_at": "2026-12-18T21:05:04.268+00:00"
+      },
+      {
+        "et_date": "2026-12-21",
+        "above": 83,
+        "below": 7,
+        "side_max": 83,
+        "side_max_side": "ABOVE",
+        "total": 90,
+        "universe_evaluated": 2073,
+        "universe_warm": 2067,
+        "themes_burning": 6,
+        "theme_names": [
+          "Oil Shock",
+          "Nuclear",
+          "Rare Earths",
+          "Tariff Win",
+          "Space",
+          "Defense"
+        ],
+        "percentile_reached": 50,
+        "monster": false,
+        "trigger_kind": null,
+        "measured_at": "2026-12-21T20:20:49.601+00:00"
       }
     ]
   },
@@ -1164,13 +1171,13 @@
     "source": "rail_state",
     "definition": "Distinct RTH HOD/LOD re-anchors after the opening session anchor; delayed board rail, not a market-wide execution feed.",
     "status": "current",
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-21",
     "expected_session": "2026-12-18",
-    "et_date": "2026-12-18",
-    "latest_bar": "2026-12-18T20:44:00.000Z",
-    "median_lag_sec": 853,
-    "tickers_measured": 124,
-    "mapped_tickers": 7,
+    "et_date": "2026-12-21",
+    "latest_bar": "2026-12-21T20:06:00.000Z",
+    "median_lag_sec": 888,
+    "tickers_measured": 163,
+    "mapped_tickers": 15,
     "unmapped_tickers": [
       "ABOS",
       "ADGM",
@@ -1184,13 +1191,11 @@
       "AIXI",
       "AKAN",
       "ALMS",
-      "ALOY",
       "AMBA",
       "AMIX",
       "AMOD",
       "AMR",
       "APUS",
-      "ARBB",
       "ARTL",
       "AUID",
       "AUUD",
@@ -1218,12 +1223,11 @@
       "CISS",
       "CJMB",
       "CLRO",
-      "CLSK",
       "CMTG",
+      "COHU",
       "COOT",
       "CRE",
       "CRIS",
-      "CRML",
       "CSAI",
       "CYAB",
       "DAIC",
@@ -1232,6 +1236,7 @@
       "DFNS",
       "DKI",
       "DLXY",
+      "DOGZ",
       "DRUG",
       "DUO",
       "DXST",
@@ -1288,63 +1293,243 @@
       "JZXN",
       "KUST",
       "LABT",
-      "LAC"
+      "LAC",
+      "LBGJ",
+      "LHSW",
+      "LIDR",
+      "LNKS",
+      "LOOP",
+      "LSTA",
+      "LUCY",
+      "MEDS",
+      "MFI",
+      "MI",
+      "MMA",
+      "MNDR",
+      "MOVE",
+      "MRNO",
+      "MSS",
+      "MTEN",
+      "MYSZ",
+      "NCI",
+      "NCPL",
+      "NCRA",
+      "NCT",
+      "NRSN",
+      "NTCL",
+      "NUWE",
+      "NWGL",
+      "NXAT",
+      "NXL",
+      "NXTT",
+      "OFAL",
+      "OLB",
+      "OLOX",
+      "ONEG",
+      "ONFO"
     ],
-    "hod_hits": 586,
-    "lod_hits": 400,
+    "hod_hits": 461,
+    "lod_hits": 655,
     "themes": [
+      {
+        "name": "Rare Earths",
+        "stage": "ACCELERATING",
+        "members_measured": 3,
+        "members_expected": 6,
+        "hod_hits": 6,
+        "lod_hits": 44,
+        "hod_names": 2,
+        "lod_names": 3,
+        "highs": [
+          {
+            "ticker": "ALOY",
+            "hits": 3,
+            "mins_since": 326
+          },
+          {
+            "ticker": "NB",
+            "hits": 3,
+            "mins_since": 32
+          }
+        ],
+        "lows": [
+          {
+            "ticker": "CRML",
+            "hits": 24,
+            "mins_since": 44
+          },
+          {
+            "ticker": "ALOY",
+            "hits": 16,
+            "mins_since": 104
+          },
+          {
+            "ticker": "NB",
+            "hits": 4,
+            "mins_since": 6
+          }
+        ]
+      },
       {
         "name": "Miner Pivot",
         "stage": "CRACKING",
-        "members_measured": 4,
+        "members_measured": 3,
         "members_expected": 11,
-        "hod_hits": 47,
-        "lod_hits": 0,
-        "hod_names": 4,
-        "lod_names": 0,
+        "hod_hits": 3,
+        "lod_hits": 29,
+        "hod_names": 1,
+        "lod_names": 3,
         "highs": [
           {
             "ticker": "BTDR",
-            "hits": 19,
+            "hits": 3,
+            "mins_since": 330
+          }
+        ],
+        "lows": [
+          {
+            "ticker": "BTDR",
+            "hits": 15,
             "mins_since": 16
           },
           {
-            "ticker": "BTBT",
-            "hits": 17,
-            "mins_since": 8
-          },
-          {
             "ticker": "KEEL",
-            "hits": 6,
+            "hits": 10,
             "mins_since": 0
           },
           {
-            "ticker": "GLXY",
-            "hits": 5,
-            "mins_since": 358
+            "ticker": "BTBT",
+            "hits": 4,
+            "mins_since": 316
+          }
+        ]
+      },
+      {
+        "name": "Crypto",
+        "stage": "EMERGING",
+        "members_measured": 2,
+        "members_expected": 7,
+        "hod_hits": 1,
+        "lod_hits": 19,
+        "hod_names": 1,
+        "lod_names": 2,
+        "highs": [
+          {
+            "ticker": "CLSK",
+            "hits": 1,
+            "mins_since": 334
+          }
+        ],
+        "lows": [
+          {
+            "ticker": "CLSK",
+            "hits": 10,
+            "mins_since": 166
+          },
+          {
+            "ticker": "MARA",
+            "hits": 9,
+            "mins_since": 100
+          }
+        ]
+      },
+      {
+        "name": "AI Infra",
+        "stage": "EMERGING",
+        "members_measured": 2,
+        "members_expected": 17,
+        "hod_hits": 0,
+        "lod_hits": 16,
+        "hod_names": 0,
+        "lod_names": 2,
+        "highs": [],
+        "lows": [
+          {
+            "ticker": "BRUN",
+            "hits": 9,
+            "mins_since": 308
+          },
+          {
+            "ticker": "EROC",
+            "hits": 7,
+            "mins_since": 244
+          }
+        ]
+      },
+      {
+        "name": "Biotech",
+        "stage": "EMERGING",
+        "members_measured": 1,
+        "members_expected": 4,
+        "hod_hits": 10,
+        "lod_hits": 0,
+        "hod_names": 1,
+        "lod_names": 0,
+        "highs": [
+          {
+            "ticker": "MBOT",
+            "hits": 10,
+            "mins_since": 28
           }
         ],
         "lows": []
       },
       {
-        "name": "AI Infra",
-        "stage": "CRACKING",
-        "members_measured": 2,
-        "members_expected": 17,
-        "hod_hits": 39,
+        "name": "Nuclear",
+        "stage": "ACCELERATING",
+        "members_measured": 1,
+        "members_expected": 7,
+        "hod_hits": 3,
+        "lod_hits": 6,
+        "hod_names": 1,
+        "lod_names": 1,
+        "highs": [
+          {
+            "ticker": "LEU",
+            "hits": 3,
+            "mins_since": 256
+          }
+        ],
+        "lows": [
+          {
+            "ticker": "LEU",
+            "hits": 6,
+            "mins_since": 202
+          }
+        ]
+      },
+      {
+        "name": "Space",
+        "stage": "ACCELERATING",
+        "members_measured": 1,
+        "members_expected": 7,
+        "hod_hits": 0,
+        "lod_hits": 9,
+        "hod_names": 0,
+        "lod_names": 1,
+        "highs": [],
+        "lows": [
+          {
+            "ticker": "LUNR",
+            "hits": 9,
+            "mins_since": 0
+          }
+        ]
+      },
+      {
+        "name": "Oil Shock",
+        "stage": "ACCELERATING",
+        "members_measured": 1,
+        "members_expected": 6,
+        "hod_hits": 5,
         "lod_hits": 0,
-        "hod_names": 2,
+        "hod_names": 1,
         "lod_names": 0,
         "highs": [
           {
-            "ticker": "BRUN",
-            "hits": 21,
-            "mins_since": 8
-          },
-          {
-            "ticker": "EROC",
-            "hits": 18,
-            "mins_since": 138
+            "ticker": "OIH",
+            "hits": 5,
+            "mins_since": 22
           }
         ],
         "lows": []
@@ -1354,18 +1539,18 @@
         "stage": "MATURE",
         "members_measured": 1,
         "members_expected": 5,
-        "hod_hits": 0,
-        "lod_hits": 6,
-        "hod_names": 0,
-        "lod_names": 1,
-        "highs": [],
-        "lows": [
+        "hod_hits": 4,
+        "lod_hits": 0,
+        "hod_names": 1,
+        "lod_names": 0,
+        "highs": [
           {
             "ticker": "BWET",
-            "hits": 6,
-            "mins_since": 198
+            "hits": 4,
+            "mins_since": 316
           }
-        ]
+        ],
+        "lows": []
       }
     ]
   },
@@ -1592,25 +1777,24 @@
   "calendar": {
     "definition": "Official U.S. macro release schedules plus the existing Finnhub-backed theme-member earnings calendar.",
     "window": {
-      "from": "2026-12-16T01:31:16.803Z",
-      "to": "2027-02-02T01:31:16.803Z"
+      "from": "2026-12-18T20:21:18.158Z",
+      "to": "2027-02-04T20:21:18.158Z"
     },
     "sources": [
-      "BLS",
-      "finnhub",
       "BEA",
+      "finnhub",
       "Federal Reserve"
     ],
     "source_status": [
       {
         "source": "BLS",
         "mode": "last_verified",
-        "verified_at": "2026-12-18T16:51:25.086Z"
+        "verified_at": "2026-12-19T01:31:16.803Z"
       },
       {
         "source": "BEA",
         "mode": "live",
-        "verified_at": "2026-12-19T01:31:16.803Z"
+        "verified_at": "2026-12-21T20:21:18.158Z"
       },
       {
         "source": "Federal Reserve",
@@ -1619,27 +1803,6 @@
       }
     ],
     "events": [
-      {
-        "starts_at": "2026-12-17T08:30:00-05:00",
-        "kind": "MACRO",
-        "title": "U.S. Import and Export Price Indexes",
-        "source": "BLS",
-        "source_url": "https://www.bls.gov/schedule/news_release/bls.ics"
-      },
-      {
-        "starts_at": "2026-12-17T16:05:00-05:00",
-        "kind": "EARNINGS",
-        "title": "MU earnings",
-        "ticker": "MU",
-        "themes": [
-          "Memory"
-        ],
-        "session": "AMC",
-        "source": "finnhub",
-        "eps_estimate": 39.3884,
-        "eps_actual": 39.93,
-        "surprise_pct": 1.38
-      },
       {
         "starts_at": "2026-12-23T08:30:00-05:00",
         "kind": "MACRO",
@@ -1697,6 +1860,20 @@
         "surprise_pct": null
       },
       {
+        "starts_at": "2027-01-20T16:05:00-05:00",
+        "kind": "EARNINGS",
+        "title": "FCX earnings",
+        "ticker": "FCX",
+        "themes": [
+          "Tariff Win"
+        ],
+        "session": "AMC",
+        "source": "finnhub",
+        "eps_estimate": 1.0053,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
         "starts_at": "2027-01-27T14:00:00-05:00",
         "kind": "MACRO",
         "title": "FOMC decision",
@@ -1705,34 +1882,6 @@
       }
     ],
     "earnings_all": [
-      {
-        "ticker": "CCL",
-        "report_date": "2026-12-18",
-        "session": "BMO",
-        "market_cap": 39612214400.34,
-        "eps_estimate": 0.224
-      },
-      {
-        "ticker": "DRI",
-        "report_date": "2026-12-18",
-        "session": "BMO",
-        "market_cap": 26240176510.08,
-        "eps_estimate": 2.283
-      },
-      {
-        "ticker": "SIF",
-        "report_date": "2026-12-18",
-        "session": null,
-        "market_cap": 137966063.68,
-        "eps_estimate": null
-      },
-      {
-        "ticker": "WGO",
-        "report_date": "2026-12-18",
-        "session": "BMO",
-        "market_cap": 793633421.94,
-        "eps_estimate": 0.3373
-      },
       {
         "ticker": "AIMUF",
         "report_date": "2026-12-21",
@@ -1799,7 +1948,7 @@
       {
         "ticker": "EBF",
         "report_date": "2026-12-21",
-        "session": null,
+        "session": "BMO",
         "market_cap": 559850759.36,
         "eps_estimate": 0.404
       },
@@ -1919,7 +2068,7 @@
         "ticker": "EPAC",
         "report_date": "2026-12-22",
         "session": null,
-        "market_cap": 1842900205.2,
+        "market_cap": 1745932460.55,
         "eps_estimate": 0.3502
       },
       {
@@ -1954,12 +2103,215 @@
         "ticker": "WS",
         "report_date": "2026-12-23",
         "session": null,
-        "market_cap": 1718338200.7,
+        "market_cap": 1750605058.12,
         "eps_estimate": 1.0197
       },
       {
         "ticker": "AFB",
         "report_date": "2026-12-24",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "AGSS",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "AVK",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "CCD",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": 658536052.59,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "CHW",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": 527519836.62,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "CLRI",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "CLWT",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": 10153705.68,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "CMPD",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "CVM",
+        "report_date": "2026-12-28",
+        "session": "AMC",
+        "market_cap": 29373608.29,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "DJCO",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": 905121550.72,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "ETG",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "ETO",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "EVT",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "EZGO",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": 4828368.09,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "FUST",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "GTLL",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "HIX",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "IBAC",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": 56592987.7,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "MFM",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "MFON",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "MIN",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "MKDW",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": 51639647.42,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "MMT",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "MODV",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": -0.1326
+      },
+      {
+        "ticker": "NROM",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "NWGL",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": 40971491.46,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "PMM",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "PMO",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "RGBP",
+        "report_date": "2026-12-28",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "WDSP",
+        "report_date": "2026-12-28",
         "session": null,
         "market_cap": null,
         "eps_estimate": null
@@ -2013,6 +2365,23 @@
         ]
       },
       {
+        "name": "Crypto",
+        "events": [
+          {
+            "ticker": "BMNR",
+            "report_date": "2027-01-13",
+            "session": null,
+            "eps_estimate": 0.1224,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          }
+        ]
+      },
+      {
         "name": "Memory",
         "events": [
           {
@@ -2037,6 +2406,23 @@
             "report_date": "2027-01-05",
             "session": null,
             "eps_estimate": -0.3385,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          }
+        ]
+      },
+      {
+        "name": "Tariff Win",
+        "events": [
+          {
+            "ticker": "FCX",
+            "report_date": "2027-01-20",
+            "session": "AMC",
+            "eps_estimate": 1.0053,
             "eps_actual": null,
             "surprise_pct": null,
             "status": "SCHEDULED",
