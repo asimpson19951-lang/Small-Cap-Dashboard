@@ -15,7 +15,7 @@
 //       * (5) Today's DAS Fills (ALL caps — ONLY shown if traded today)
 //       * My Radar note (ONLY shown if matched to the selected ticker)
 //       * Latest Headline & 24h News
-import { attachChart, normalizeBars, redraw, focusDate } from './chart-core.mjs?v=V2.28.1';
+import { attachChart, normalizeBars, redraw, focusDate } from './chart-core.mjs?v=V2.28.2';
 import { marketSessionClock, isTradingSession, sessionCloseMinute } from './market-calendar.mjs';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
