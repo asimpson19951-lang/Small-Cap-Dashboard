@@ -1,7 +1,7 @@
 // gamma-tab.mjs: Gamma V3 — Dealer Positioning, Gamma Flip, Call/Put Walls & Volatility Pinning (Dec 20, 2026)
 // Flat muted charcoal skin matching Watchlist V3, Breadth V3 & Social V1.
 // Reads ./data/gamma.json (111 names + SPX GEX/DIX 60d regime). Click any ticker for pop-up TradingView chart + Shift ruler.
-import { attachChart, normalizeBars } from './chart-core.mjs?v=V2.27.0';
+import { attachChart, normalizeBars } from './chart-core.mjs?v=V2.27.1';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
 const MINUS = '−';
