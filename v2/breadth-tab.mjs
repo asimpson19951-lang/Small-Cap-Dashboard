@@ -1,14 +1,20 @@
-// BREADTH tab (V2.25.7). Loaded lazily by app.js the first time the tab opens.
-// Page, top to bottom: index + sector strip, market breadth (charts) beside your 25 groups, fear and greed (the seven
-// components + VIX term structure, one chart each), leaders and laggards, then a Deep view that re-uses the old Regime page
-// and the Internals tables (render functions imported, not rewritten).
-// Data: ./data/breadth-groups.json (new) + internals.json, internals-series.json, breadth-tape.json, regime-2y.json, mrmap.json.
-// Display laws: numbers only, every number with its unit, times in 12-hour MT, a missing input says "not measured" (never a
-// blank, never a made-up number), no composite score. Charts are inline SVG bars (non-price series are bars, never lines).
-import { renderMonitor, renderForward, renderComponents, renderRotation, renderTopFlows, mtWallToIso, CSS as IX_CSS, CSS2 as IX_CSS2 } from './internals-tab.mjs?v=V2.25.7';
+// breadth-tab.mjs: Breadth V3 — Full Expanded 4-Section Prep Cockpit (Dec 20, 2026)
+// Built in Austin's locked flat charcoal skin (#0b0d10 / #101318, muted gold #c98c32 8EMA, plum #711e7f BB).
+// Legacy Regime / Event Odds / Futures Positioning / Economic Releases are cleanly removed from Breadth.
+// All 4 core sections are ALWAYS VISIBLE top-to-bottom (zero hidden sub-tab bubbles):
+//   1 · Pulse & Breadth (SC vs ML/LC split + 5 MR Fuel gauges + full 8-card MA & Internals ladder)
+//   2 · Money Flow & 25 Groups (11-Sector & 25-Group Heatmap + Clickable Members + 4-Quadrant Rotation + Ranked 25 Groups)
+//   3 · Fear, Vol & Credit (6 raw Fear/Vol/Credit sparkbars + compact 10-session Stockbee Market Monitor & After Similar Days)
+//   4 · ETFs & Stock Leaders (11 Sector ETFs + Top/Bottom 12 Industry ETFs + Stock Leaders & Laggards 1d/5d)
+// Clicking ANY ticker, ETF, or group member opens a quick pop-up TradingView chart right over Breadth (2M/10M/1H/D + Shift ruler).
+import { mtWallToIso } from './internals-tab.mjs?v=V2.26.0';
+import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.26.0';
 
 const MINUS = '−';
-const GRN = '#51c083', RED = '#e17272', GRY = '#bec7cd';
+const GRN = '#5ea87e';
+const RED = '#c46b72';
+const GOLD = '#c98c32';
+const GRY = '#8d949e';
 const NM = 'not measured';
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -18,465 +24,792 @@ export const fin = (v) => typeof v === 'number' && Number.isFinite(v);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const arr = (a) => (Array.isArray(a) ? a : []);
 const obj = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : null);
+const grpNum = (v, d = 0) => Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 
-// ---------- formatting ----------
-const grp = (v, d = 0) => Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-/** signed number + unit; zero (after rounding) prints without a sign; missing prints "not measured". */
-export function sg(v, d = 2, unit = '%') {
-  if (!fin(v)) return NM;
-  if (Number(Math.abs(v).toFixed(d)) === 0) return `${(0).toFixed(d)}${unit}`;
-  return `${v > 0 ? '+' : MINUS}${grp(v, d)}${unit}`;
+export function sg(v, d = 1, u = '%') {
+  if (!fin(v)) return 'n/a';
+  if (Number(Math.abs(v).toFixed(d)) === 0) return `${(0).toFixed(d)}${u}`;
+  return `${v > 0 ? '+' : MINUS}${grpNum(v, d)}${u}`;
 }
-const plain = (v, d = 1, unit = '%') => (fin(v) ? `${v < 0 ? MINUS : ''}${grp(v, d)}${unit}` : NM);
-const cnt = (v) => (fin(v) ? `${v < 0 ? MINUS : ''}${grp(v)}` : NM);
-const sgn0 = (v) => (fin(v) ? (v < 0 ? MINUS : v > 0 ? '+' : '') + grp(v) : NM);
-export const ud = (v) => (!fin(v) || Number(Math.abs(v).toFixed(2)) === 0 ? '' : v > 0 ? 'up' : 'dn');
+export const ud = (v) => (!fin(v) || Number(Math.abs(v).toFixed(2)) === 0 ? '' : v > 0 ? 'pos' : 'neg');
+const px = (v) => (!fin(v) ? 'n/a' : `$${v < 1 ? v.toFixed(4) : v.toFixed(2)}`);
 const validDay = (s) => typeof s === 'string' && DAY_RE.test(s) && !Number.isNaN(Date.parse(`${s}T12:00:00Z`));
-export function dmd(iso) { if (!validDay(iso)) return NM; const d = new Date(`${iso}T12:00:00Z`); return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}`; }
+export function dmd(iso) { if (!validDay(iso)) return ''; const d = new Date(`${iso}T12:00:00Z`); return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}`; }
 export function dshort(iso) { if (!validDay(iso)) return NM; const d = new Date(`${iso}T12:00:00Z`); return `${DOW[d.getUTCDay()]} ${MON[d.getUTCMonth()]} ${d.getUTCDate()}`; }
-const hm12 = (h, m) => `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
-/** "2026-12-13 10:03 PM MT" or "2026-12-11 21:34 MT" -> "Sun Dec 13, 10:03 PM MT"; anything else -> "not measured". */
-export function mtLabel(s) {
-  if (typeof s !== 'string') return NM;
-  let m = /^(\d{4}-\d{2}-\d{2}) (\d{1,2}):(\d{2}) ?(AM|PM) MT$/i.exec(s.trim());
-  let h24, mi, day;
-  if (m) { day = m[1]; mi = +m[3]; h24 = (+m[2] % 12) + (m[4].toUpperCase() === 'PM' ? 12 : 0); }
-  else { m = /^(\d{4}-\d{2}-\d{2}) ([01]\d|2[0-3]):([0-5]\d) MT$/.exec(s.trim()); if (!m) return NM; day = m[1]; h24 = +m[2]; mi = +m[3]; }
-  if (!validDay(day)) return NM;
-  return `${dshort(day)}, ${hm12(h24, mi)} MT`;
+export function gname(g) {
+  return String(g ?? '').split(/\s+/).filter(Boolean).map((w) => (w === 'AI' || w === 'EV' ? w : w === 'AND' ? '&' : w.charAt(0) + w.slice(1).toLowerCase())).join(' ');
 }
-/** ISO instant for a stamp the status chip can read (24-hour wall clock). '' when it cannot be placed. */
 function stampIso(s) {
   if (typeof s !== 'string') return '';
   const m = /^(\d{4}-\d{2}-\d{2}) (\d{1,2}):(\d{2}) ?(AM|PM) MT$/i.exec(s.trim());
   if (m) return mtWallToIso(`${m[1]} ${String((+m[2] % 12) + (m[4].toUpperCase() === 'PM' ? 12 : 0)).padStart(2, '0')}:${m[3]} MT`);
   return mtWallToIso(s.trim());
 }
-export function gname(g) {
-  return String(g ?? '').split(/\s+/).filter(Boolean).map((w) => (w === 'AI' || w === 'EV' ? w : w === 'AND' ? 'and' : w.charAt(0) + w.slice(1).toLowerCase())).join(' ');
-}
-const isExt = (p) => fin(p) && (p <= 5 || p >= 95);
-export function pcsk(p) {
-  if (!fin(p)) return '<span class="nm">2-yr: not measured</span>';
-  return `<span class="fl">2-yr</span><span class="pc${isExt(p) ? ' ext' : ''}"><span class="trk"><i style="left:${Math.max(0, Math.min(100, p)).toFixed(1)}%"></i></span><b>${p.toFixed(1)}%</b></span>`;
+
+// ---------- CSS (scoped strictly to #view-breadth + suppresses legacy rc2-regime / sections.js bars!) ----------
+const BX_V3_CSS = `
+/* Suppress legacy Regime / Event Odds / Futures / Econ Releases injected into #view-breadth by rc2-t3 / sections.js */
+#view-breadth #r2Regime,
+#view-breadth #breadthAsOf,
+#view-breadth > .sk-secbar,
+#view-breadth .sk-secbar {
+  display: none !important;
 }
 
-// ---------- series helpers ----------
-const lastN = (a, n = 60) => a.slice(Math.max(0, a.length - n));
-function dayMinus(iso, days) { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - days); return d.toISOString().slice(0, 10); }
-/** value one week (7 calendar days) before the latest date: the last point on or before that day. */
-export function weekAgo(points, key = 'value') {
-  const pts = arr(points).filter((p) => p && validDay(p.date) && fin(p[key]));
-  if (!pts.length) return null;
-  const cut = dayMinus(pts[pts.length - 1].date, 7);
-  const hit = [...pts].reverse().find((p) => p.date <= cut);
-  return hit ? hit[key] : null;
+#view-breadth {
+  --ema-gold: #c98c32;
+  --ema-border: #9e6c24;
+  --bb-purple: #711e7f;
+  --bb-purple-hi: #9d46ad;
+  background: #0b0d10;
+  color: #e6e8ec;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-function tri(now, wk, f, lab = 'vs 1 wk') {
-  if (!fin(now) || !fin(wk)) return `${lab} ${NM}`;
-  const d = now - wk;
-  return `${lab} <b class="${ud(d)}">${d > 0 ? '▲' : d < 0 ? '▼' : '■'} ${f(Math.abs(d))}</b>`;
+#view-breadth * { box-sizing: border-box; }
+#view-breadth .tabular { font-variant-numeric: tabular-nums; }
+#view-breadth .pos { color: #5ea87e !important; }
+#view-breadth .neg { color: #c46b72 !important; }
+#view-breadth .warn { color: #c9b56c !important; }
+#view-breadth .ema-c { color: var(--ema-gold) !important; }
+#view-breadth .bb-c { color: var(--bb-purple-hi) !important; }
+#view-breadth .mu { color: #9aa1a9; }
+#view-breadth .mu2 { color: #8d949e; }
+
+#view-breadth .bx3-wrap { width: 100%; padding: 8px 10px 28px; display: flex; flex-direction: column; gap: 12px; }
+#view-breadth .bx3-sec { display: flex; flex-direction: column; gap: 9px; }
+#view-breadth .bx3-sechd {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 2px 2px 5px; border-bottom: 1px solid #222732;
+}
+#view-breadth .bx3-sechd h2 {
+  margin: 0; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #ffffff;
+}
+#view-breadth .bx3-sechd h2 .num { color: var(--ema-gold); margin-right: 6px; }
+#view-breadth .bx3-panel { background: #101318; border: 1px solid #242933; border-radius: 6px; padding: 10px 12px; }
+#view-breadth .bx3-sub { background: #14171c; border: 1px solid #22262f; border-radius: 5px; padding: 8px 10px; }
+#view-breadth .bx3-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+#view-breadth .bx3-hd .tt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #e6e8ec; }
+#view-breadth .bx3-hd .sr { font-size: 11px; color: #8d949e; }
+#view-breadth .bx3-chip {
+  all: unset; cursor: pointer; background: #15181e; border: 1px solid #2c313a; color: #cfd3d8;
+  border-radius: 4px; padding: 3px 9px; font-size: 11.5px; font-weight: 500; white-space: nowrap;
+}
+#view-breadth .bx3-chip:hover { border-color: #4b525e; color: #fff; }
+#view-breadth .bx3-chip.on { background: #232830; border-color: var(--ema-gold); color: #fff; font-weight: 600; }
+#view-breadth .bx3-tag {
+  display: inline-block; background: #1b1f26; border: 1px solid #2e343e; color: #aeb5bf;
+  font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 3px; line-height: 1.35;
+}
+#view-breadth .bx3-tag.stale { background: rgba(201,181,108,0.12); border-color: rgba(201,181,108,0.42); color: #d8c273; }
+#view-breadth .bx3-tag.ext { background: rgba(201,140,50,0.16); border-color: rgba(201,140,50,0.5); color: var(--ema-gold); }
+
+/* Persistent Top Pulse Tape */
+#view-breadth .bx3-tape {
+  display: flex; align-items: center; gap: 7px; padding: 6px 10px; overflow-x: auto; scrollbar-width: none;
+}
+#view-breadth .bx3-tape::-webkit-scrollbar { display: none; }
+#view-breadth .bx3-ix {
+  all: unset; cursor: pointer; display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 9px;
+  background: #14171c; border: 1px solid #22262f; border-radius: 4px; white-space: nowrap; font-size: 12px;
+}
+#view-breadth .bx3-ix:hover { border-color: #4b525e; }
+#view-breadth .bx3-ix.static { cursor: default; }
+#view-breadth .bx3-ix.static:hover { border-color: #22262f; }
+#view-breadth .bx3-ix b { color: #fff; }
+#view-breadth .bx3-sep { width: 1px; height: 20px; background: #262c36; flex: 0 0 auto; }
+
+/* Grids */
+#view-breadth .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+#view-breadth .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+#view-breadth .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+#view-breadth .g5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+#view-breadth .g-flow { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 9px; }
+#view-breadth .bx3-cell { background: #14171c; border: 1px solid #22262f; border-radius: 4px; padding: 7px 9px; }
+#view-breadth .bx3-cell.ema-box { border-left: 2px solid var(--ema-border); }
+#view-breadth .bx3-cell.bb-box { border-left: 2px solid var(--bb-purple); }
+#view-breadth .bx3-cell .k { display: block; font-size: 10.5px; color: #8d949e; margin-bottom: 2px; }
+#view-breadth .bx3-cell .v { font-size: 14px; font-weight: 700; color: #fff; }
+#view-breadth .bx3-cell .s { display: block; font-size: 10.5px; color: #8d949e; margin-top: 2px; }
+
+/* Sparkbar Cards */
+#view-breadth .bx3-card {
+  background: #12161c; border: 1px solid #222730; border-radius: 5px; padding: 9px 10px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+#view-breadth .bx3-card.ext { border-color: rgba(201,140,50,0.55); box-shadow: inset 0 2px 0 var(--ema-gold); }
+#view-breadth .bx3-ch { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+#view-breadth .bx3-ch h3 { margin: 0; font-size: 12px; font-weight: 600; color: #e6e8ec; }
+#view-breadth .bx3-cv { font-size: 14.5px; font-weight: 700; }
+#view-breadth .bx3-cs { font-size: 11px; color: #8d949e; margin: 0; }
+#view-breadth .bx3-plot { position: relative; height: var(--h, 66px); background: #090b0e; border: 1px solid #1b2028; border-radius: 3px; overflow: hidden; }
+#view-breadth .bx3-plot svg { width: 100%; height: 100%; display: block; }
+#view-breadth .bx3-px { display: flex; justify-content: space-between; font-size: 10px; color: #7e8691; margin-top: 1px; }
+#view-breadth .bx3-cf { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10.5px; color: #8d949e; padding-top: 3px; border-top: 1px solid #1c212a; }
+
+/* Heatmap Tiles */
+#view-breadth .bx3-hm { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 6px; }
+#view-breadth .bx3-tile {
+  padding: 8px 10px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: border-color 0.12s;
+}
+#view-breadth .bx3-tile:hover { border-color: #8d949e; }
+#view-breadth .bx3-tile.sel { border-color: var(--ema-gold); box-shadow: 0 0 0 1px var(--ema-gold); }
+#view-breadth .bx3-tile .tn { font-size: 11.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-breadth .bx3-tile .tv { font-size: 15px; font-weight: 700; }
+#view-breadth .bx3-tile .ts { font-size: 10.5px; color: #c4cbd4; }
+
+/* Ranked Rows & Bars */
+#view-breadth .bx3-row {
+  display: grid; align-items: center; gap: 7px; padding: 5px 7px; border-radius: 4px;
+  border-bottom: 1px solid #181c23; font-size: 12px; cursor: pointer;
+}
+#view-breadth .bx3-row:hover { background: rgba(255,255,255,0.045); }
+#view-breadth .bx3-row.sel { background: rgba(201,140,50,0.12); box-shadow: inset 2px 0 0 var(--ema-gold); }
+#view-breadth .bx3-btrk { position: relative; height: 9px; background: #181c24; border-radius: 2px; overflow: hidden; }
+#view-breadth .bx3-btrk::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #363e4a; }
+#view-breadth .bx3-bfill { position: absolute; top: 1px; bottom: 1px; border-radius: 1px; }
+#view-breadth .bx3-bfill.up { background: #5ea87e; }
+#view-breadth .bx3-bfill.dn { background: #c46b72; }
+
+/* Member Chips Drawer */
+#view-breadth .bx3-drawer { background: #0d1015; border: 1px solid #2d3440; border-radius: 5px; padding: 9px 11px; margin-top: 8px; }
+#view-breadth .bx3-mchips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+#view-breadth .bx3-mchip {
+  all: unset; cursor: pointer; display: inline-flex; align-items: baseline; gap: 5px; padding: 3px 8px;
+  background: #151920; border: 1px solid #29303b; border-radius: 4px; font-size: 11.5px; color: #e6e8ec;
+}
+#view-breadth .bx3-mchip:hover { border-color: var(--ema-gold); background: #1d222b; }
+#view-breadth .bx3-mchip b { color: #fff; }
+
+/* Compact Tables (Stockbee 10-day + After Similar Days) */
+#view-breadth .bx3-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+#view-breadth .bx3-tbl th { text-align: right; font-size: 10.5px; text-transform: uppercase; color: #8d949e; padding: 5px 6px; border-bottom: 1px solid #262c36; font-weight: 600; }
+#view-breadth .bx3-tbl th:first-child, #view-breadth .bx3-tbl td:first-child { text-align: left; }
+#view-breadth .bx3-tbl td { text-align: right; padding: 5px 6px; border-bottom: 1px solid #1a1f27; color: #d8dce2; }
+
+/* Quick Pop-Up Chart Modal right over Breadth */
+#view-breadth .bx3-mbg {
+  position: fixed; inset: 0; z-index: 95; background: rgba(4,6,9,0.78);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+#view-breadth .bx3-mbg[hidden] { display: none; }
+#view-breadth .bx3-modal {
+  width: min(1040px, 96vw); height: min(680px, 88vh); display: flex; flex-direction: column;
+  background: #0f1217; border: 1px solid #343c48; border-radius: 8px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.82); overflow: hidden;
+}
+#view-breadth .bx3-mhd {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 9px 14px; background: #141820; border-bottom: 1px solid #242a34; flex: 0 0 auto;
+}
+#view-breadth .bx3-mchart { flex: 1 1 0; min-height: 300px; background: #000; position: relative; }
+#view-breadth .bx3-mchart .chart-line-sma200 { display: none; }
+#view-breadth .bx3-mft {
+  padding: 7px 14px; background: #101318; border-top: 1px solid #20252e;
+  display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #9aa1a9; flex: 0 0 auto;
 }
 
-// ---------- bar chart (SVG bars, HTML labels so text never scales) ----------
-/** vals: numbers; dates: ISO strings (same length) or []; opts: ref (reference line), down (mirrored series), colors, fmt, h. */
-export function bchart(vals, dates, { ref = null, down = null, colors = null, fmt = (v) => String(Math.round(v)), h = 70, title = '' } = {}) {
+@media (max-width: 1120px) {
+  #view-breadth .g5, #view-breadth .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-breadth .g3, #view-breadth .g2, #view-breadth .g-flow { grid-template-columns: 1fr; }
+}
+`;
+
+// ---------- SVG Sparkbar Renderer ----------
+function sparkBars(vals, dates = [], { ref = 0, down = null, h = 66, fmt = (v) => v.toFixed(1) } = {}) {
   const v = arr(vals).filter(fin);
-  if (v.length < 2) return `<div class="cplot empty" style="--h:${h}px"><span>${NM}</span></div>`;
+  if (v.length < 2) return `<div class="bx3-plot" style="--h:${h}px;display:flex;align-items:center;justify-content:center;color:#7e8691;font-size:11px">No series</div>`;
   const n = v.length;
   const dn = Array.isArray(down) && down.length === n ? down : null;
   let lo, hi, r;
-  if (dn) { const mx = Math.max(...v, ...dn.filter(fin)) || 1; lo = -mx * 1.04; hi = mx * 1.04; r = 0; }
-  else { r = ref == null ? 0 : ref; lo = Math.min(...v, r); hi = Math.max(...v, r); const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad; }
+  if (dn) {
+    const mx = Math.max(...v, ...dn.filter(fin)) || 1;
+    lo = -mx * 1.06; hi = mx * 1.06; r = 0;
+  } else {
+    r = ref == null ? 0 : ref;
+    lo = Math.min(...v, r); hi = Math.max(...v, r);
+    const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  }
   const Y = (q) => ((hi - q) / (hi - lo)) * 100;
-  const dd = arr(dates);
   let s = '';
   v.forEach((q, i) => {
-    const x = (i + 0.15).toFixed(2);
-    const when = dd.length === n ? dmd(dd[i]) : `session ${i + 1}`;
-    const tt = `<title>${esc(when)}: ${esc(fmt(q))}${dn ? ` up / ${esc(fmt(dn[i]))} down` : ''}</title>`;
+    const x = (i + 0.14).toFixed(2);
+    const when = dates[i] ? dmd(dates[i]) : `#${i + 1}`;
     if (dn) {
-      s += `<rect x="${x}" y="${Y(q).toFixed(2)}" width=".7" height="${Math.max(0.5, Y(0) - Y(q)).toFixed(2)}" fill="${GRN}">${tt}</rect>`;
-      s += `<rect x="${x}" y="${Y(0).toFixed(2)}" width=".7" height="${Math.max(0.5, Y(-dn[i]) - Y(0)).toFixed(2)}" fill="${RED}">${tt}</rect>`;
+      const tt = `<title>${esc(when)}: ${esc(fmt(q))} up / ${esc(fmt(dn[i]))} dn</title>`;
+      s += `<rect x="${x}" y="${Y(q).toFixed(2)}" width="0.72" height="${Math.max(0.6, Y(0) - Y(q)).toFixed(2)}" fill="${GRN}">${tt}</rect>`;
+      s += `<rect x="${x}" y="${Y(0).toFixed(2)}" width="0.72" height="${Math.max(0.6, Y(-dn[i]) - Y(0)).toFixed(2)}" fill="${RED}">${tt}</rect>`;
     } else {
-      const col = colors ? colors[i] : q > r ? GRN : q < r ? RED : GRY;
+      const col = q > r ? GRN : q < r ? RED : GRY;
       const y0 = Y(r), y1 = Y(q);
-      s += `<rect x="${x}" y="${Math.min(y0, y1).toFixed(2)}" width=".7" height="${Math.max(0.6, Math.abs(y1 - y0)).toFixed(2)}" fill="${col}">${tt}</rect>`;
+      s += `<rect x="${x}" y="${Math.min(y0, y1).toFixed(2)}" width="0.72" height="${Math.max(0.8, Math.abs(y1 - y0)).toFixed(2)}" fill="${col}"><title>${esc(when)}: ${esc(fmt(q))}</title></rect>`;
     }
   });
-  s += `<line x1="0" x2="${n}" y1="${Y(r).toFixed(2)}" y2="${Y(r).toFixed(2)}" stroke="#e4b76e" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`;
-  const svg = `<svg viewBox="0 0 ${n} 100" preserveAspectRatio="none" role="img" aria-label="${esc(title)}">${s}</svg>`;
-  let labs;
-  if (dn) { const mx = Math.max(...v, ...dn) || 1; labs = [[Y(mx), `${fmt(mx)} up`, ''], [Y(0), '0', 'ref'], [Y(-mx), `${fmt(mx)} dn`, '']]; }
-  else {
-    labs = [[Y(r), fmt(r), 'ref']];
-    for (const q of [Math.max(...v), Math.min(...v)]) if (Math.abs(Y(q) - Y(r)) > 16) labs.push([Y(q), fmt(q), '']);
+  s += `<line x1="0" x2="${n}" y1="${Y(r).toFixed(2)}" y2="${Y(r).toFixed(2)}" stroke="${GOLD}" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`;
+  const xRow = dates.length === n
+    ? `<div class="bx3-px tabular"><span>${dmd(dates[0])}</span><span>${dmd(dates[Math.floor(n / 2)])}</span><span>${dmd(dates[n - 1])}</span></div>`
+    : '';
+  return `<div class="bx3-plot" style="--h:${h}px"><svg viewBox="0 0 ${n} 100" preserveAspectRatio="none">${s}</svg></div>${xRow}`;
+}
+
+function tileBg(v, maxV, isPct8 = false) {
+  if (isPct8) {
+    const d = (v - 50) / 50;
+    const a = (Math.min(1, Math.abs(d)) * 0.28 + 0.06).toFixed(2);
+    return d >= 0 ? `rgba(94,168,126,${a})` : `rgba(196,107,114,${a})`;
   }
-  const yl = labs.map(([p, t, c]) => `<span class="yl ${c}" style="top:${Math.min(100, Math.max(0, p)).toFixed(1)}%">${esc(t)}</span>`).join('');
-  const xs = dd.length === n ? `<div class="cx"><span>${esc(dmd(dd[0]))}</span><span>${esc(dmd(dd[Math.floor(n / 2)]))}</span><span>${esc(dmd(dd[n - 1]))}</span></div>` : `<div class="cx"><span>${n - 1} sessions ago</span><span></span><span>latest</span></div>`;
-  return `<div class="cplot" style="--h:${h}px"><div class="cbars">${svg}</div><div class="cy">${yl}</div></div>${xs}`;
+  const a = (Math.min(1, Math.abs(v) / Math.max(1, maxV)) * 0.34 + 0.06).toFixed(2);
+  return v >= 0 ? `rgba(94,168,126,${a})` : `rgba(196,107,114,${a})`;
 }
 
-/** footer: a fixed set of rows, one item per row, never wrapped: 2-yr percentile, change vs 1 week, range, [note], as-of.
- *  note: null = no note row; a string (even '') = the note row is present so every card in the grid has the same height. */
-function foot({ pc = null, rng = '', chg = '', note = null, ao = '', aoBehind = false }) {
-  const row = (h, c = '') => `<div class="fr${c ? ` ${c}` : ''}">${h}</div>`;
-  const a = ao ? row(`as of ${esc(dshort(ao))}${aoBehind ? ' · behind session' : ''}`, `ao${aoBehind ? ' behind' : ''}`) : row(`as of ${NM}`, 'ao behind');
-  return `<div class="cf">${row(pcsk(pc))}${row(chg || `vs 1 wk ${NM}`)}${row(rng || `range ${NM}`)}${note === null ? '' : row(note || '&nbsp;', 'nt')}${a}</div>`;
-}
-function card({ title, what, value, plot, ft, pc = null, cls = '', tag = '' }) {
-  return `<div class="cc${isExt(pc) ? ' ext' : ''}${cls ? ` ${cls}` : ''}"><div class="ch"><h3>${title}</h3><span class="cv">${value}</span></div><p class="cm">${tag}${what}</p>${plot}${ft}</div>`;
-}
-/** a card whose input is missing: says so, with the reason. */
-function missingCard(title, what, reason, cls = '') {
-  return `<div class="cc nmcard${cls ? ` ${cls}` : ''}"><div class="ch"><h3>${title}</h3><span class="cv nm">${NM}</span></div><p class="cm">${what}</p><div class="cplot empty" style="--h:${cls === 'hero' ? 176 : 70}px"><span>${esc(reason)}</span></div><div class="cf"><div class="fr"><span class="nm">2-yr: ${NM}</span></div><div class="fr">vs 1 wk ${NM}</div><div class="fr">range ${NM}</div><div class="fr ao behind">as of ${NM}</div></div></div>`;
-}
-const safe = (title, what, cls, fn) => { try { return fn(); } catch (e) { return missingCard(title, what, 'could not draw this card', cls); } };
+// ---------- Data enrichment (Two-System SC vs ML/LC + Fresh Dec 18 member sync) ----------
+function buildModel(D) {
+  const bg = obj(D?.bg), inz = obj(D?.internals), ser = obj(D?.series), reg = obj(D?.regime);
+  const mrmap = obj(D?.mrmap), themes = obj(D?.themes), enrich = obj(D?.enrich);
 
-// ---------- the page ----------
-const p1 = (v) => `${v.toFixed(1)}%`;
-const p0 = (v) => `${v.toFixed(0)}%`;
-const dir = (v, ref) => (v > ref ? 'up' : v < ref ? 'dn' : '');
-
-function breadthCards(D) {
-  const bg = obj(D.bg), inz = obj(D.internals), ser = obj(D.series), mm = obj(ser?.market_monitor);
-  const rows = arr(bg?.breadth);
-  const asof = bg?.as_of || null;
-  const behind = (ao) => !!(ao && asof && ao < asof);
-  const cards = {};
-  const series = (key, nKey) => {
-    const pts = rows.filter((r) => fin(r[key]));
-    return lastN(pts, 60).map((r) => ({ date: r.date, value: r[key], n: nKey ? r[nKey] : null }));
-  };
-  const needBg = (title, what, cls) => missingCard(title, what, bg ? 'this series is empty in breadth-groups.json' : 'breadth-groups.json did not load', cls);
-
-  // hero: % above 8 EMA
-  cards.hero = safe('Stocks above their 8 EMA', '', 'hero', () => {
-    const s = series('above8', 'n');
-    if (s.length < 2) return needBg('Stocks above their 8 EMA', 'Share of Russell 3000 stocks closing above their daily 8 EMA', 'hero');
-    const v = s.map((x) => x.value), last = s[s.length - 1];
-    return card({
-      title: 'Stocks above their 8 EMA', cls: 'hero',
-      what: `Share of ${cnt(last.n)} Russell 3000 stocks closing above their daily 8 EMA · the fastest breadth read · bars from the 50% line, green above / red below · last ${s.length} sessions`,
-      value: `<b class="${dir(last.value, 50)}">${p1(last.value)}</b>`,
-      plot: bchart(v, s.map((x) => x.date), { ref: 50, fmt: p0, h: 176, title: '% of stocks above their 8 EMA' }),
-      ft: foot({ rng: `${s.length}-session range ${p1(Math.min(...v))} → ${p1(Math.max(...v))}`, chg: tri(last.value, weekAgo(s), (d) => `${d.toFixed(1)} pts`), ao: last.date, aoBehind: behind(last.date) }),
-    });
-  });
-  const maCard = (title, what, pts, cur, wk, pc, rng, ao) => card({
-    title, what, value: `<b class="${dir(cur, 50)}">${p1(cur)}</b>`,
-    plot: bchart(pts.map((x) => x.value), pts.map((x) => x.date), { ref: 50, fmt: p0, title }),
-    ft: foot({ pc, rng, chg: tri(cur, wk, (d) => `${d.toFixed(1)} pts`), ao, aoBehind: behind(ao) }), pc,
-  });
-  cards.c20 = safe('Above 20-day MA', 'Share of stocks above their 20-day average', '', () => {
-    const s = series('above20');
-    if (s.length < 2) return needBg('Above 20-day MA', 'Share of stocks above their 20-day average');
-    const v = s.map((x) => x.value);
-    return maCard('Above 20-day MA', 'Share of stocks above their 20-day average', s, v[v.length - 1], weekAgo(s), null, `${s.length}-session ${p0(Math.min(...v))} → ${p0(Math.max(...v))}`, s[s.length - 1].date);
-  });
-  cards.c40 = safe('Above 40-day MA', 'Stockbee T2108', '', () => {
-    const s60 = arr(mm?.series60?.t2108), hs = obj(mm?.history_stats?.t2108), r0 = obj(arr(mm?.rows)[0]);
-    if (s60.length < 2 || !r0 || !fin(r0.t2108)) return missingCard('Above 40-day MA', 'Stockbee T2108, top 3,000 by $ volume', 'internals-series.json market monitor did not load');
-    return maCard('Above 40-day MA', 'Stockbee T2108, top 3,000 by $ volume', s60, r0.t2108, weekAgo(s60), hs?.pct_latest, hs && fin(hs.min) && fin(hs.max) ? `${p0(hs.min)} → ${p0(hs.max)}` : '', r0.date);
-  });
-  const ibCard = (id, title, what) => safe(title, what, '', () => {
-    const r = arr(inz?.breadth?.rows).find((x) => x?.id === id);
-    const c = arr(inz?.feargreed?.components).find((x) => x?.id === id);
-    const wk = ser?.tiles?.[id]?.week_ago?.value;
-    if (!r || arr(r.spark).length < 2 || !fin(r.value)) return missingCard(title, what, 'internals.json did not load');
-    return maCard(title, what, r.spark, r.value, fin(wk) ? wk : null, r.percentile_pct, c && fin(c.window_min) && fin(c.window_max) ? `${p0(c.window_min)} → ${p0(c.window_max)}` : '', r.as_of);
-  });
-  cards.c50 = ibCard('pct_above_50dma', 'Above 50-day MA', 'Share of stocks above their 50-day average');
-  cards.c200 = ibCard('pct_above_200dma', 'Above 200-day MA', 'Share of stocks above their 200-day average');
-  cards.nh = safe('Highs vs lows', 'Stocks at 52-week highs (green) and lows (red)', '', () => {
-    const f = (id) => arr(inz?.breadth?.rows).find((x) => x?.id === id);
-    const nh = f('new_52w_highs'), nl = f('new_52w_lows'), net = f('new_52w_highs_minus_lows');
-    if (!nh || !nl || arr(nh.spark).length < 2 || arr(nh.spark).length !== arr(nl.spark).length) return missingCard('Highs vs lows', 'Stocks at 52-week highs (green) and lows (red)', 'internals.json did not load');
-    const wk = ser?.tiles?.new_52w_highs_minus_lows?.week_ago?.value;
-    return card({
-      title: 'Highs vs lows', what: 'Stocks at 52-week highs (green) and lows (red)',
-      value: `<b class="up">${cnt(nh.value)}</b> / <b class="dn">${cnt(nl.value)}</b>`,
-      plot: bchart(nh.spark.map((x) => x.value), nh.spark.map((x) => x.date), { down: nl.spark.map((x) => x.value), fmt: cnt, title: 'new 52-week highs vs lows' }),
-      ft: foot({ pc: net?.percentile_pct, rng: `net ${sgn0(net?.value)} stocks`, chg: tri(net?.value, fin(wk) ? wk : null, (d) => `${cnt(d)} net`), ao: nh.as_of, aoBehind: behind(nh.as_of) }), pc: net?.percentile_pct,
-    });
-  });
-  cards.ad = safe('Advance-decline', 'Cumulative advancers − decliners (stocks)', '', () => {
-    const s = lastN(rows.filter((r) => fin(r.ad_cum) && fin(r.adv) && fin(r.dec)), 60);
-    if (s.length < 2) return needBg('Advance-decline', 'Cumulative advancers − decliners (stocks)');
-    const last = s[s.length - 1];
-    const cum = s.map((r) => ({ date: r.date, value: r.ad_cum }));
-    return card({
-      title: 'Advance-decline', what: `Cumulative advancers − decliners since ${dmd(bg.meta?.ad_cum_from)} (stocks)`,
-      value: `<b class="${ud(last.ad_cum)}">${sgn0(last.ad_cum)}</b>`,
-      plot: bchart(s.map((r) => r.ad_cum), s.map((r) => r.date), { ref: 0, colors: s.map((r) => (r.adv > r.dec ? GRN : RED)), fmt: sgn0, title: 'advance-decline line' }),
-      ft: foot({ rng: `${s.length}-session ${sgn0(Math.min(...s.map((x) => x.ad_cum)))} → ${sgn0(Math.max(...s.map((x) => x.ad_cum)))}`, chg: tri(last.ad_cum, weekAgo(cum), (d) => `${cnt(d)} stocks`), ao: last.date, aoBehind: behind(last.date) }),
-    });
-  });
-  cards.net = safe('Advancers − decliners', 'Stocks up minus stocks down, each day', '', () => {
-    const s = lastN(rows.filter((r) => fin(r.adv) && fin(r.dec)), 60);
-    if (s.length < 2) return needBg('Advancers − decliners', 'Stocks up minus stocks down, each day');
-    const last = s[s.length - 1];
-    return card({
-      title: 'Advancers − decliners', what: 'Stocks up minus stocks down, each day',
-      value: `<b class="${ud(last.adv - last.dec)}">${sgn0(last.adv - last.dec)}</b>`,
-      plot: bchart(s.map((r) => r.adv - r.dec), s.map((r) => r.date), { ref: 0, fmt: sgn0, title: 'net advancers' }),
-      ft: foot({ rng: `${cnt(last.adv)} up / ${cnt(last.dec)} down today`, chg: tri(last.adv - last.dec, weekAgo(s.map((x) => ({ date: x.date, value: x.adv - x.dec }))), (d) => `${cnt(d)} stocks`), ao: last.date, aoBehind: behind(last.date) }),
-    });
-  });
-  cards.uv = safe('Up volume', '$ volume in rising stocks as a share of all $ volume', '', () => {
-    const s = series('upvol');
-    if (s.length < 2) return needBg('Up volume', '$ volume in rising stocks as a share of all $ volume');
-    const v = s.map((x) => x.value), last = s[s.length - 1];
-    return card({
-      title: 'Up volume', what: '$ volume in rising stocks, % of all $ volume',
-      value: `<b class="${dir(last.value, 50)}">${p1(last.value)}</b>`,
-      plot: bchart(v, s.map((x) => x.date), { ref: 50, fmt: p0, title: 'up volume %' }),
-      ft: foot({ rng: `${s.length}-session ${p1(Math.min(...v))} → ${p1(Math.max(...v))}`, chg: tri(last.value, weekAgo(s), (d) => `${d.toFixed(1)} pts`), ao: last.date, aoBehind: behind(last.date) }),
-    });
-  });
-  cards.u4 = safe('Up / down 4%', 'Stocks up 4%+ (green) and down 4%+ (red) on the day', '', () => {
-    const u = arr(mm?.series60?.up4), d = arr(mm?.series60?.down4), r0 = obj(arr(mm?.rows)[0]), hs = obj(mm?.history_stats?.ratio10);
-    if (u.length < 2 || u.length !== d.length || !r0) return missingCard('Up / down 4%', 'Stocks up 4%+ (green) and down 4%+ (red) on the day', 'internals-series.json market monitor did not load');
-    const pc = hs?.pct_latest;
-    return card({
-      title: 'Up / down 4%', what: 'Stocks up 4%+ (green) and down 4%+ (red) on the day',
-      value: `<b class="up">${cnt(r0.up4)}</b> / <b class="dn">${cnt(r0.down4)}</b>`,
-      plot: bchart(u.map((x) => x.value), u.map((x) => x.date), { down: d.map((x) => x.value), fmt: cnt, title: 'stocks up 4% vs down 4%' }),
-      ft: foot({ pc, rng: `10-day ratio ${fin(r0.ratio10) ? `${r0.ratio10.toFixed(2)}×` : NM}`, chg: tri(r0.up4 - r0.down4, weekAgo(u.map((x, i) => ({ date: x.date, value: x.value - d[i].value }))), (q) => `${cnt(q)} net`, 'net vs 1 wk'), ao: r0.date, aoBehind: behind(r0.date) }), pc,
-    });
-  });
-  cards.st = safe('±2 ATR stretch', 'Share of stocks 2 ATR above / below their 8 EMA', '', () => {
-    const a = arr(mm?.series60?.ext_above2_pct), b = arr(mm?.series60?.ext_below2_pct), r0 = obj(arr(mm?.rows)[0]), hs = obj(mm?.history_stats?.ext_below2_pct);
-    if (a.length < 2 || a.length !== b.length || !r0) return missingCard('±2 ATR stretch', 'Share of stocks 2 ATR above / below their 8 EMA', 'internals-series.json market monitor did not load');
-    const pc = hs?.pct_latest;
-    return card({
-      title: '±2 ATR stretch', tag: '<span class="chip g">MR</span> ', what: 'Stocks ≥2 ATR above (green) / below (red) their 8 EMA',
-      value: `<b class="up">${plain(r0.ext_above2_pct, 1)}</b> / <b class="dn">${plain(r0.ext_below2_pct, 1)}</b>`,
-      plot: bchart(a.map((x) => x.value), a.map((x) => x.date), { down: b.map((x) => x.value), fmt: (v) => `${v.toFixed(1)}%`, title: 'stocks stretched 2 ATR from their 8 EMA' }),
-      ft: foot({ pc, rng: hs && fin(hs.min) && fin(hs.max) ? `below, 2-yr ${plain(hs.min, 1)} → ${plain(hs.max, 1)}` : '', chg: tri(r0.ext_below2_pct, weekAgo(b), (q) => `${q.toFixed(1)} pts`, 'below, vs 1 wk'), ao: r0.date, aoBehind: behind(r0.date) }), pc,
-    });
-  });
-  return cards;
-}
-
-function fearCards(D) {
-  const bg = obj(D.bg), inz = obj(D.internals), ser = obj(D.series), reg = obj(D.regime);
-  const rows = arr(bg?.breadth);
-  const asof = bg?.as_of || null;
-  const behind = (ao) => !!(ao && asof && ao < asof);
-  const comp = (id) => arr(inz?.feargreed?.components).find((c) => c?.id === id);
-  const tile = (id) => obj(ser?.tiles?.[id]);
-  const sgp = (v) => sg(v, 2, '%');
-  const pts2 = (v) => sg(v, 2, ' pts');
-  const out = [];
-  const fgt = (title, what, id, f, ref, note, chf) => safe(title, what, '', () => {
-    const c = comp(id), t = tile(id);
-    if (!c || !t || arr(t.spark).length < 2 || !fin(c.value)) return missingCard(title, what, 'internals.json or internals-series.json did not load');
-    const rf = ref === 'median' ? c.window_median : ref;
-    return card({
-      title, what, value: `<b>${f(c.value)}</b>`,
-      plot: bchart(t.spark.map((x) => x.value), t.spark.map((x) => x.date), { ref: rf, fmt: f, title }),
-      ft: foot({ pc: c.percentile_pct, rng: fin(c.window_min) && fin(c.window_max) ? `${f(c.window_min)} → ${f(c.window_max)}` : '', chg: tri(c.value, t.week_ago?.value, chf || f), note: note || '', ao: c.as_of, aoBehind: behind(c.as_of) }), pc: c.percentile_pct,
-    });
-  });
-  // 1 momentum: regime-2y spy.v50 (its own as-of; dates are the session dates that end on that as-of)
-  out.push(safe('1 · Market momentum', 'SPY % above / below its 50-day average', '', () => {
-    const v = obj(reg?.spy?.v50);
-    if (!v || arr(v.spark).length < 2 || !fin(v.v)) return missingCard('1 · Market momentum', 'SPY % above / below its 50-day average', 'regime-2y.json did not load');
-    const days = rows.map((r) => r.date), end = days.indexOf(reg.as_of), n = v.spark.length;
-    const dates = end >= n - 1 ? days.slice(end - n + 1, end + 1) : [];
-    return card({
-      title: '1 · Market momentum', what: 'SPY % above / below its 50-day average', value: `<b>${sgp(v.v)}</b>`,
-      plot: bchart(v.spark, dates, { ref: 0, fmt: sgp, title: 'SPY vs its 50-day average' }),
-      ft: foot({ pc: v.p, rng: Array.isArray(v.range) ? `${sgp(v.range[0])} → ${sgp(v.range[1])}` : '', chg: tri(v.v, v.wk, (d) => `${d.toFixed(2)} pts`), note: 'CNN: S&amp;P 500 vs 125-day; here SPY vs 50-day', ao: reg.as_of, aoBehind: behind(reg.as_of) }), pc: v.p,
-    });
-  }));
-  // 2 price strength: new highs - new lows
-  out.push(safe('2 · Price strength', 'New 52-week highs − new lows', '', () => {
-    const c = comp('new_52w_highs_minus_lows'), t = tile('new_52w_highs_minus_lows');
-    if (!c || !t || arr(t.spark).length < 2) return missingCard('2 · Price strength', 'New 52-week highs − new lows', 'internals.json did not load');
-    return card({
-      title: '2 · Price strength', what: 'New 52-week highs − new lows (stocks)', value: `<b>${sgn0(c.value)}</b>`,
-      plot: bchart(t.spark.map((x) => x.value), t.spark.map((x) => x.date), { ref: 0, fmt: sgn0, title: 'new highs minus new lows' }),
-      ft: foot({ pc: c.percentile_pct, rng: `${sgn0(c.window_min)} → ${sgn0(c.window_max)}`, chg: tri(c.value, t.week_ago?.value, (d) => `${cnt(d)} stocks`), note: 'Line = 0', ao: c.as_of, aoBehind: behind(c.as_of) }), pc: c.percentile_pct,
-    });
-  }));
-  // 3 price breadth: up-volume share (CNN uses the McClellan Volume Summation)
-  out.push(safe('3 · Price breadth', '$ volume in rising stocks, % of all', '', () => {
-    const s = lastN(rows.filter((r) => fin(r.upvol)), 60);
-    if (s.length < 2) return missingCard('3 · Price breadth', '$ volume in rising stocks, % of all', bg ? 'breadth-groups.json has no up-volume series' : 'breadth-groups.json did not load');
-    const last = s[s.length - 1], pts = s.map((r) => ({ date: r.date, value: r.upvol }));
-    return card({
-      title: '3 · Price breadth', what: '$ volume in rising stocks, % of all', value: `<b>${p1(last.upvol)}</b>`,
-      plot: bchart(s.map((r) => r.upvol), s.map((r) => r.date), { ref: 50, fmt: p1, title: 'up volume share' }),
-      ft: foot({ rng: `${s.length}-session ${p1(Math.min(...s.map((x) => x.upvol)))} → ${p1(Math.max(...s.map((x) => x.upvol)))}`, chg: tri(last.upvol, weekAgo(pts), (d) => `${d.toFixed(1)} pts`), note: 'CNN: McClellan Volume Summation', ao: last.date, aoBehind: behind(last.date) }),
-    });
-  }));
-  out.push(fgt('4 · Put / call', 'Cboe equity put volume ÷ call volume', 'cboe_put_call_equity', (v) => `${v.toFixed(2)}×`, 'median', 'Line = 2-yr median · CNN: 5-day avg', (d) => `${d.toFixed(2)}×`));
-  out.push(fgt('5 · Volatility', 'VIX, S&amp;P 500 30-day implied volatility', 'vix', (v) => `${v.toFixed(2)} pts`, 'median', 'Line = 2-yr median · CNN: VIX vs 50-day', (d) => `${d.toFixed(2)} pts`));
-  out.push(fgt('6 · Junk bond demand', 'HYG ÷ IEF, 20-session % change', 'hyg_ief_ratio_change_20d', sgp, 0, 'Proxy: FRED high-yield spread not available', (d) => `${d.toFixed(2)} pts`));
-  out.push(fgt('7 · Safe haven demand', 'SPY 20-day return − TLT 20-day return', 'spy_tlt_20d_return_spread', pts2, 0, 'Line = 0 pts', (d) => `${d.toFixed(2)} pts`));
-  out.push(fgt('+ · VIX term structure', 'VIX ÷ VIX3M · above 1.00× = near-term fear', 'vix_over_vix3m', (v) => `${v.toFixed(3)}×`, 1.0, 'Line = 1.00× · above = near-term fear', (d) => `${d.toFixed(3)}×`));
-  return out;
-}
-
-// ---------- tape strip ----------
-const heat = (v, m) => `background:rgba(${v > 0 ? '81,192,131' : '225,114,114'},${(Math.min(1, Math.abs(v) / m) * 0.42 + 0.06).toFixed(2)})`;
-export function stripHtml(bg) {
-  const idx = arr(bg?.tape?.indexes), sec = arr(bg?.tape?.sector_etfs);
-  if (!idx.length && !sec.length) return `<div class="bx-tape"><div class="sxl">Index and sector strip: ${NM}${bg ? ' (breadth-groups.json has no tape)' : ' (breadth-groups.json did not load)'}</div></div>`;
-  const ichip = (m) => `<div class="ixc"><b>${esc(m.t)}</b><span class="${ud(m.d1)}">${sg(m.d1)}</span><small><span class="${ud(m.d5)}">${sg(m.d5)}</span> 5d · ${sg(m.x, 2, '×')} ATR</small></div>`;
-  const mx = Math.max(0.01, ...sec.map((r) => Math.abs(r.d1)).filter(fin));
-  const sx = sec.map((r) => `<div class="sx" style="${fin(r.d1) ? heat(r.d1, mx) : ''}" title="${esc(r.name || '')}"><b>${esc(r.t)}</b><span>${sg(r.d1)}</span><small>${sg(r.d5)} 5d</small></div>`).join('');
-  return `<div class="bx-tape">${idx.map(ichip).join('')}${idx.length && sec.length ? '<div class="sep"></div>' : ''}${sec.length ? `<div class="sxl">Sector ETFs · today, tint = size of move</div>${sx}` : ''}</div>`;
-}
-
-// ---------- groups ----------
-export function groupsHtml(bg, asofChip) {
-  const G = arr(bg?.groups).filter((g) => g && typeof g.group === 'string');
-  if (!G.length) return `<section class="panel bx-gr"><h2>Where money is going · your 25 groups</h2><p class="sub">${NM}: ${bg ? 'breadth-groups.json has no groups' : 'breadth-groups.json did not load'}.</p></section>`;
-  const list = (key, win, title) => {
-    const A = [...G].filter((g) => fin(g[key])).sort((a, b) => b[key] - a[key]);
-    const sc = Math.max(0.01, ...A.map((g) => Math.abs(g[key])));
-    const rows = A.map((g, i) => {
-      const v = g[key], w = Math.min(1, Math.abs(v) / sc) * 50;
-      const ol = arr(g.skew).some((o) => o.win === win);
-      return `<div class="gr"><span class="gk">${i + 1}</span><span class="gn" title="${esc(gname(g.group))}: ${cnt(g.n)} stocks, ${fin(g.above8_pct) ? `${g.above8_pct.toFixed(0)}%` : NM} above 8 EMA">${esc(gname(g.group))}${ol ? '<sup>*</sup>' : ''}</span><span class="gb"><i class="${v > 0 ? 'up' : 'dn'}" style="${v > 0 ? 'left' : 'right'}:50%;width:${w.toFixed(1)}%"></i></span><b class="gv ${ud(v)}">${sg(v)}</b><span class="ge">${fin(g.above8_pct) ? `${g.above8_pct.toFixed(0)}%` : NM}</span></div>`;
-    }).join('');
-    return `<div class="gl"><h3>${title}</h3><div class="gr gh"><span class="gk">#</span><span class="gn">Group</span><span class="gb">−  ·  +</span><span class="gv">median</span><span class="ge">&gt;8EMA</span></div>${rows}</div>`;
-  };
-  const both = G.filter((g) => g.d1_med > 0 && g.d5_med > 0).length, dnBoth = G.filter((g) => g.d1_med < 0 && g.d5_med < 0).length;
-  const bw = (t, a) => `<div class="bw"><b>${t} <span>${a.length} ${a.length === 1 ? 'group' : 'groups'}</span></b><p>${a.length ? esc(a.map((g) => gname(g.group)).join(' · ')) : 'none'}</p></div>`;
-  const bk = (f) => G.filter(f);
-  const both4 = `<div class="bws"><h3>Both windows</h3><div class="bwg">${bw('<i class="up">Up</i> today and 5-day', bk((g) => g.d1_med > 0 && g.d5_med > 0))}${bw('<i class="dn">Down</i> today and 5-day', bk((g) => g.d1_med < 0 && g.d5_med < 0))}${bw('Up today, <i class="dn">down</i> 5-day', bk((g) => g.d1_med > 0 && g.d5_med < 0))}${bw('Down today, <i class="up">up</i> 5-day', bk((g) => g.d1_med < 0 && g.d5_med > 0))}</div></div>`;
-  const notes = G.flatMap((g) => arr(g.skew).map((o) => `${gname(g.group)}: ${o.t} ${sg(o.v, Math.abs(o.v) >= 100 ? 0 : 1)} ${o.win === 'd1' ? 'today' : '5-day'}`));
-  return `<section class="panel bx-gr"><h2>Where money is going · your ${G.length} groups <span class="chip">${esc(asofChip)}</span></h2>
-<p class="sub">Median member's % move, strongest on top. Last column = members above their 8 EMA. Up both windows: ${both} groups · down both: ${dnBoth}.</p>
-<div class="g2">${list('d1_med', 'd1', 'Today')}${list('d5_med', 'd5', '5-day')}</div>
-${notes.length ? `<p class="fn">* One name skews the group's mean (median used): ${esc(notes.join('; '))}.</p>` : ''}${both4}</section>`;
-}
-
-// ---------- leaders and laggards ----------
-export function leadersHtml(bg, asofChip) {
-  const L = obj(bg?.leaders);
-  if (!L) return `<section class="panel bx-ll"><h2>Leaders and laggards</h2><p class="sub">${NM}: ${bg ? 'breadth-groups.json has no leaders' : 'breadth-groups.json did not load'}.</p></section>`;
-  const bar = (v, sc) => `<span class="gb"><i class="${v > 0 ? 'up' : 'dn'}" style="${v > 0 ? 'left' : 'right'}:50%;width:${(Math.min(1, Math.abs(v) / sc) * 50).toFixed(1)}%"></i></span>`;
-  const etfs = (a) => arr(a).filter((r) => r && fin(r.d5)).sort((x, y) => y.d5 - x.d5);
-  const S = etfs(L.sector_etfs), I = etfs(L.industry_etfs);
-  const has20 = [...S, ...I].some((r) => fin(r.d20));
-  const k20 = has20 ? '' : '0';
-  const bar1 = (v, sc) => `<span class="gb one"><i class="${v > 0 ? 'up' : 'dn'}" style="left:0;width:${(Math.min(1, Math.abs(v) / sc) * 100).toFixed(1)}%"></i></span>`;
-  const lt = (cls, t) => `<span class="lt ${cls}">${t}</span>`;
-  const empty = (t) => `<div class="lp"><h3>${t}</h3><p class="fn">${NM}</p></div>`;
-  const c20 = (r) => (has20 ? `<span class="lx ${ud(r.d20)}">${sg(r.d20, 1)}</span>` : '');
-  const h20 = has20 ? '<span class="lx">20-day</span>' : '';
-  const hdrS = `<div class="lr lh k-s${k20}"><span class="ln">ETF</span><span class="lg">Name</span><span class="gb">bar = 5-day</span><span class="lv">5-day</span>${h20}<span class="lx">today</span><span class="lx">×ATR</span></div>`;
-  const hdrI = `<div class="lr lh k-i${k20}"><span class="ln">ETF</span><span class="gb">bar = 5-day</span><span class="lv">5-day</span>${h20}<span class="lx">today</span><span class="lx">×ATR</span></div>`;
-  const rowS = (r, sc) => `<div class="lr k-s${k20}"><span class="ln"><b>${esc(r.t)}</b></span><span class="lg" title="${esc(r.name || '')}">${esc(r.name && r.name !== r.t ? r.name : '')}</span>${bar(r.d5, sc)}<b class="lv ${ud(r.d5)}">${sg(r.d5, 1)}</b>${c20(r)}<span class="lx ${ud(r.d1)}">${sg(r.d1, 1)}</span><span class="lx ${ud(r.x)}">${sg(r.x, 1, '×')}</span></div>`;
-  const rowI = (r, sc) => `<div class="lr k-i${k20}"><span class="ln"><b>${esc(r.t)}</b></span>${bar(r.d5, sc)}<b class="lv ${ud(r.d5)}">${sg(r.d5, 1)}</b>${c20(r)}<span class="lx ${ud(r.d1)}">${sg(r.d1, 1)}</span><span class="lx ${ud(r.x)}">${sg(r.x, 1, '×')}</span></div>`;
-  // scoreboard: counts from the funds above (no new data)
-  const med = (a) => { const v = a.map((r) => r.d5).sort((x, y) => x - y); const n = v.length; return n ? (n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2) : null; };
-  const sbRow = (lab, A) => `<div class="lr sb${k20}"><span class="ln">${lab} <small>${A.length}</small></span><span class="lx">${A.filter((r) => r.d1 > 0).length} of ${A.length}</span><span class="lx">${A.filter((r) => r.d5 > 0).length} of ${A.length}</span>${has20 ? `<span class="lx">${A.filter((r) => r.d20 > 0).length} of ${A.length}</span>` : ''}<span class="lx ${ud(med(A))}">${sg(med(A), 1)}</span></div>`;
-  const sbHead = `<div class="lr lh sb${k20}"><span class="ln">Funds up</span><span class="lx">today</span><span class="lx">5-day</span>${has20 ? '<span class="lx">20-day</span>' : ''}<span class="lx">median 5-day</span></div>`;
-  const score = S.length || I.length ? `<div class="sbd"><h4>Scoreboard</h4>${sbHead}${S.length ? sbRow('Sector ETFs', S) : ''}${I.length ? sbRow('Industry / theme ETFs', I) : ''}</div>` : '';
-  const sPanel = S.length ? (() => { const sc = Math.max(0.01, ...S.map((r) => Math.abs(r.d5))); return `<div class="lp lp-s"><h3>Sector ETFs <small>all ${S.length}, ranked by 5-day</small></h3>${hdrS}${S.map((r) => rowS(r, sc)).join('')}${score}</div>`; })() : empty('Sector ETFs');
-  let iStrong = empty('Industry and theme ETFs'), iWeak = '';
-  if (I.length) {
-    const sc = Math.max(0.01, ...I.map((r) => Math.abs(r.d5)));
-    const k = Math.floor(I.length / 2);
-    const top = I.slice(0, k), bot = I.slice(k).reverse();
-    iStrong = `<div class="lp lp-i"><h3>${lt('up', `Strongest ${top.length}`)} Industry and theme ETFs <small>of ${I.length}, by 5-day</small></h3>${hdrI}${top.map((r) => rowI(r, sc)).join('')}</div>`;
-    iWeak = `<div class="lp lp-i"><h3>${lt('dn', `Weakest ${bot.length}`)} Industry and theme ETFs <small>of ${I.length}, worst first</small></h3>${hdrI}${bot.map((r) => rowI(r, sc)).join('')}</div>`;
+  const freshBy = new Map();
+  const s15 = bg?.leaders?.stocks15 || bg?.leaders?.stocks || {};
+  for (const list of [s15.up1, s15.dn1, s15.up5, s15.dn5]) {
+    for (const r of arr(list)) {
+      if (!r?.t) continue;
+      freshBy.set(String(r.t).toUpperCase(), { c: r.c, d1: r.d1, d5: r.d5, x: r.x, fresh: true });
+    }
   }
-  const stocks = obj(L.stocks15) || obj(L.stocks) || {};
-  const stockBlock = (win, side, a, other) => {
-    const key = win === 'd1' ? 'd1' : 'd5', oth = key === 'd1' ? 'd5' : 'd1';
-    const rows = arr(a).filter((r) => r && fin(r[key]));
-    const nm = win === 'd1' ? 'today' : '5-day';
-    const ttl = `${lt(side === 'up' ? 'up' : 'dn', `${side === 'up' ? 'Strongest' : 'Weakest'} ${rows.length}`)} Stocks ${nm}`;
-    if (!rows.length) return `<div class="lp lp-t"><h3>${ttl}</h3><p class="fn">${NM}</p></div>`;
-    const sc = Math.max(0.01, ...[...rows, ...arr(other).filter((r) => r && fin(r[key]))].map((r) => Math.abs(r[key])));
-    const tg = (r) => (r.tag ? esc(r.tag_kind === 'group' ? gname(r.tag) : r.tag) : NM);
-    return `<div class="lp lp-t"><h3>${ttl} <small>${side === 'up' ? 'best first' : 'worst first'}</small></h3><div class="lr lh k-t"><span class="ln">Stock</span><span class="lg">Your group, else sector</span><span class="gb">bar = ${nm}</span><span class="lv">${nm}</span><span class="lx">${oth === 'd1' ? 'today' : '5-day'}</span><span class="lx">×ATR</span></div>${rows.map((r) => `<div class="lr k-t"><span class="ln"><b>${esc(r.t)}</b></span><span class="lg" title="${tg(r)}">${tg(r)}</span>${bar1(r[key], sc)}<b class="lv ${ud(r[key])}">${sg(r[key], 1)}</b><span class="lx ${ud(r[oth])}">${sg(r[oth], 1)}</span><span class="lx ${ud(r.x)}">${sg(r.x, 1, '×')}</span></div>`).join('')}</div>`;
+  for (const r of arr(enrich?.rows)) {
+    const sym = String(r?.t || '').toUpperCase();
+    if (!sym || freshBy.has(sym)) continue;
+    freshBy.set(sym, { c: r.c, d1: r.d1, d5: r.d5, x: r.x8, fresh: true });
+  }
+
+  const mrRows = [];
+  const mrBy = new Map();
+  if (mrmap?.cols && mrmap?.rows) {
+    const cols = mrmap.cols, bk = mrmap.buckets || ['MICRO', 'SMALL', 'MID', 'LARGE'];
+    const secs = mrmap.sectors || [], inds = mrmap.industries || [];
+    for (const r of mrmap.rows) {
+      const o = {};
+      cols.forEach((c, i) => { o[c] = r[i]; });
+      o.bkt = bk[o.bkt] ?? String(o.bkt);
+      o.secName = secs[o.sec] || null;
+      o.indName = inds[o.ind] || null;
+      o.isSC = o.bkt === 'MICRO' || o.bkt === 'SMALL' || (fin(o.cap) && o.cap < 2000);
+      const fr = freshBy.get(o.t);
+      if (fr) {
+        if (fin(fr.c)) o.c = fr.c;
+        if (fin(fr.d1)) o.d1 = fr.d1;
+        if (fin(fr.d5)) o.d5 = fr.d5;
+        if (fin(fr.x)) o.x = fr.x;
+        o.fresh = true;
+      }
+      mrRows.push(o);
+      mrBy.set(o.t, o);
+    }
+  }
+
+  const calcSplit = (rows) => {
+    const n = rows.length;
+    if (!n) return { n: 0 };
+    const med = (xs) => { const a = xs.filter(fin).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; };
+    const above8 = rows.filter((r) => fin(r.x) && r.x > 0).length;
+    const up1 = rows.filter((r) => fin(r.d1) && r.d1 > 0).length;
+    const extUp2 = rows.filter((r) => fin(r.x) && r.x >= 2).length;
+    const extDn2 = rows.filter((r) => fin(r.x) && r.x <= -2).length;
+    const bbUp = rows.filter((r) => fin(r.z20) && r.z20 >= 2).length;
+    const bbDn = rows.filter((r) => fin(r.z20) && r.z20 <= -2).length;
+    const y2Hi = rows.filter((r) => fin(r.x) && fin(r.hi) && r.x >= r.hi).length;
+    const y2Lo = rows.filter((r) => fin(r.x) && fin(r.lo) && r.x <= r.lo).length;
+    return {
+      n, above8Pct: (above8 / n) * 100, up1Pct: (up1 / n) * 100,
+      extUp2, extDn2, bbUp, bbDn, y2Hi, y2Lo,
+      medD1: med(rows.map((r) => r.d1)), medD5: med(rows.map((r) => r.d5)), medX: med(rows.map((r) => r.x)),
+    };
   };
-  const m = obj(bg?.meta), cut = obj(m?.cutoffs), u = obj(m?.universe);
-  const held = arr(m?.held_out).map((h) => `${h.t} (${sg(h.chg, 1)} on ${dmd(h.date)}, split-shaped)`).join('; ');
-  const fn = cut && u ? `Stocks: 20-day average $ volume ≥ $${cnt(cut.dollar_volume_20d_usd_m)}M, market cap ≥ $${cnt(cut.market_cap_usd_m)}M, price ≥ $${fin(cut.price_usd) ? cut.price_usd.toFixed(2) : NM} → ${cnt(u.in_stock_lists)} of ${cnt(u.mrmap_rows)} Russell 3000 names. Held out: ${esc(held || 'none')}.` : `Stock cut-off: ${NM}.`;
-  return `<section class="panel bx-ll"><h2>Leaders and laggards <span class="chip">${esc(asofChip)}</span><span class="hsub">bars from a centre line · green right = up, red left = down · ×ATR = distance from the daily 8 EMA</span></h2>
-<h3 class="bandh">Funds · sector ETFs and industry / theme ETFs</h3>
-<div class="lband lb-e">${sPanel}${iStrong}${iWeak}</div>
-<h3 class="bandh">Stocks · past the cut-off</h3>
-<div class="lband lb-t">${stockBlock('d1', 'up', stocks.up1, stocks.dn1)}${stockBlock('d1', 'dn', stocks.dn1, stocks.up1)}${stockBlock('d5', 'up', stocks.up5, stocks.dn5)}${stockBlock('d5', 'dn', stocks.dn5, stocks.up5)}</div>
-<p class="fn">${fn}</p></section>`;
+
+  const twoSys = {
+    asof: bg?.as_of || mrmap?.asof || 'n/a',
+    mrAsof: mrmap?.asof || null,
+    sc: calcSplit(mrRows.filter((r) => r.isSC)),
+    ml: calcSplit(mrRows.filter((r) => !r.isSC)),
+    all: calcSplit(mrRows),
+  };
+
+  const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const groupMembers = new Map();
+  for (const th of arr(themes?.themes)) {
+    const syms = arr(th.members).map((m) => {
+      const sym = String(m.t || '').toUpperCase();
+      const fr = freshBy.get(sym), mr = mrBy.get(sym);
+      return { t: sym, c: fr?.c ?? mr?.c ?? m.c, d1: fr?.d1 ?? mr?.d1 ?? m.d1, d5: fr?.d5 ?? mr?.d5 ?? m.d5, x: fr?.x ?? mr?.x ?? m.x, fresh: !!(fr?.fresh) };
+    }).sort((a, b) => (b.d5 ?? -999) - (a.d5 ?? -999));
+    groupMembers.set(norm(th.name), syms);
+  }
+  for (const list of [s15.up1, s15.dn1, s15.up5, s15.dn5]) {
+    for (const r of arr(list)) {
+      if (!r?.t || r.tag_kind !== 'group' || !r.tag) continue;
+      const k = norm(r.tag), sym = String(r.t).toUpperCase();
+      if (!groupMembers.has(k)) groupMembers.set(k, []);
+      const cur = groupMembers.get(k);
+      const hit = cur.find((x) => x.t === sym);
+      if (hit) { hit.c = r.c; hit.d1 = r.d1; hit.d5 = r.d5; hit.x = r.x; hit.fresh = true; }
+      else cur.push({ t: sym, c: r.c, d1: r.d1, d5: r.d5, x: r.x, fresh: true });
+      cur.sort((a, b) => (b.d5 ?? -999) - (a.d5 ?? -999));
+    }
+  }
+
+  const membersOf = (name) => {
+    const k = norm(name);
+    if (groupMembers.has(k)) return groupMembers.get(k);
+    for (const [gk, list] of groupMembers.entries()) if (gk.includes(k) || k.includes(gk)) return list;
+    return mrRows
+      .filter((r) => r.secName && (norm(r.secName).includes(k) || k.includes(norm(r.secName))))
+      .sort((a, b) => (b.d5 ?? -999) - (a.d5 ?? -999))
+      .slice(0, 20)
+      .map((r) => ({ t: r.t, c: r.c, d1: r.d1, d5: r.d5, x: r.x, fresh: !!r.fresh }));
+  };
+
+  const fgComp = (id) => arr(inz?.feargreed?.components).find((c) => c?.id === id) || null;
+  const fgTile = (id) => obj(ser?.tiles?.[id]);
+  const mm = obj(ser?.market_monitor);
+  const mmRow = obj(arr(mm?.rows)[0]);
+  const idx = arr(bg?.tape?.indexes);
+  const spy = idx.find((x) => x.t === 'SPY') || null;
+  const iwm = idx.find((x) => x.t === 'IWM') || null;
+
+  return { raw: D, bg, inz, ser, reg, mrmap, mrBy, freshBy, twoSys, membersOf, fgComp, fgTile, mm, mmRow, idx, spy, iwm };
 }
 
-// ---------- Deep view ----------
-function flowsNote(inz, asof) {
-  const fl = obj(inz?.flows), wk = obj(inz?.meta?.flows_week);
-  if (!fl) return `<p class="sub">ETF flows: ${NM} (internals.json did not load).</p>`;
-  const to = wk?.to, lag = validDay(to) && validDay(asof) ? Math.round((Date.parse(`${asof}T12:00:00Z`) - Date.parse(`${to}T12:00:00Z`)) / 864e5) : null;
-  const stale = lag != null && lag > 8;
-  const total = obj(fl.total);
-  const zero = total && total.stale_count != null && total.fund_count ? `${cnt(total.stale_count)} of ${cnt(total.fund_count)} funds flagged "no update"` : '';
-  return `<p class="sub">Week ${esc(dmd(wk?.from))} → ${esc(dmd(to))} (Thursday to Thursday)${stale ? ` <span class="chip g">STALE · ${lag} days before the session</span>` : ''}${zero ? ` · ${esc(zero)}` : ''}. A week the feed wrote as $0 for every fund is not a measured week.</p>`;
+// ---------- Persistent Top Strip ----------
+function renderTopTape(M) {
+  const vix = M.fgComp('vix'), vix3 = M.fgComp('vix_over_vix3m');
+  const iwmVsSpy = M.iwm && M.spy ? M.iwm.d5 - M.spy.d5 : null;
+  const sc = M.twoSys.sc, ml = M.twoSys.ml;
+  return `<div class="bx3-panel bx3-tape tabular">
+    ${M.idx.map((m) => `<button type="button" class="bx3-ix" data-bx-sym="${esc(m.t)}" title="Click to chart ${esc(m.t)}">
+      <b>${esc(m.t)}</b><span class="${ud(m.d1)}">${sg(m.d1, 1)}</span>
+      <span class="mu2" style="font-size:11px">5d <span class="${ud(m.d5)}">${sg(m.d5, 1)}</span> · <span class="ema-c">${sg(m.x, 1, '×')}</span></span>
+    </button>`).join('')}
+    <div class="bx3-sep"></div>
+    <div class="bx3-ix static"><b>IWM vs SPY</b><span class="${ud(iwmVsSpy)}">${sg(iwmVsSpy, 1)} 5d</span></div>
+    <div class="bx3-ix static"><b>VIX</b><span>${vix ? vix.value.toFixed(2) : 'n/a'}</span><span class="mu2" style="font-size:11px">VIX/3M <b class="${vix3?.value >= 1 ? 'neg' : 'pos'}">${vix3 ? vix3.value.toFixed(2) + '×' : 'n/a'}</b></span></div>
+    <div class="bx3-sep"></div>
+    <div class="bx3-ix static"><b>SC &gt;8E</b><span class="${sc.above8Pct >= 50 ? 'pos' : 'neg'}">${fin(sc.above8Pct) ? sc.above8Pct.toFixed(1) + '%' : 'n/a'}</span><span class="mu2" style="font-size:11px">${sc.extUp2 ?? 0}↑/${sc.extDn2 ?? 0}↓ ≥2ATR</span></div>
+    <div class="bx3-ix static"><b>ML/LC &gt;8E</b><span class="${ml.above8Pct >= 50 ? 'pos' : 'neg'}">${fin(ml.above8Pct) ? ml.above8Pct.toFixed(1) + '%' : 'n/a'}</span><span class="mu2" style="font-size:11px">${ml.extUp2 ?? 0}↑/${ml.extDn2 ?? 0}↓ ≥2ATR</span></div>
+    <span class="mu2" style="margin-left:auto;font-size:11px;white-space:nowrap">Session ${esc(dshort(M.twoSys.asof))} · Click any ticker for pop-up chart</span>
+  </div>`;
 }
-export function deepHtml(D, asof) {
-  const inz = obj(D.internals), ser = obj(D.series), mm = obj(ser?.market_monitor);
-  const ix = (inner) => `<div class="ix">${inner}</div>`;
-  const miss = (what, why) => `<p class="sub">${esc(what)}: ${NM} (${esc(why)}).</p>`;
-  const guard = (fn, what, why) => { try { const h = fn(); return h || miss(what, why); } catch (e) { return miss(what, 'could not draw'); } };
-  const sections = [
-    `<section class="sec panel bx-regime" data-sk-label="Regime page"><h2>Regime page</h2><div id="bxR2Slot"></div><div id="bxRegimeHost"><div class="loading-card">Loading the Regime page…</div></div></section>`,
-    `<section class="sec panel" data-sk-label="Market Monitor"><h2>Market Monitor · newest session on top <span class="chip">${esc(dshort(mm?.as_of))} close</span></h2><p class="sub">Stockbee-style counts, top 3,000 stocks by $ volume. Counts are stocks.</p>${ix(guard(() => renderMonitor(mm), 'Market Monitor', 'internals-series.json did not load'))}</section>`,
-    `<section class="sec panel" data-sk-label="After similar days"><h2>After similar days · mean-reversion lens</h2><p class="sub">Past sessions whose 2-yr percentile sat in the same 20-point band as the latest session, and what SPY and IWM did next (close to close). Descriptive, not an edge claim.</p>${ix(guard(() => renderForward(mm), 'After similar days', 'internals-series.json did not load'))}</section>`,
-    `<section class="sec panel" data-sk-label="Fear and greed table"><h2>Fear and greed · every raw series as a table</h2><p class="sub">Each series against its own ~2-year history. No composite.</p>${ix(guard(() => renderComponents(inz?.feargreed), 'Fear and greed table', 'internals.json did not load'))}</section>`,
-    `<section class="sec panel" data-sk-label="ETF flows"><h2>ETF net flows by theme</h2>${flowsNote(inz, asof)}${ix(guard(() => `${renderRotation(inz?.flows)}${renderTopFlows(inz?.flows?.top_inflows, 'in')}${renderTopFlows(inz?.flows?.top_outflows, 'out')}`.trim(), 'ETF flows', 'no flow rows'))}</section>`,
-    sourcesHtml(D),
+
+function renderMemberDrawer(M, title) {
+  if (!title) return '';
+  const members = M.membersOf(title);
+  const anyStale = members.some((m) => !m.fresh);
+  const note = anyStale && M.twoSys.mrAsof && M.twoSys.mrAsof < M.twoSys.asof
+    ? `Fresh ${dmd(M.twoSys.asof)} leaders + ${dmd(M.twoSys.mrAsof)} mrmap peers · click any ticker to chart`
+    : 'Click any ticker for instant pop-up chart';
+  return `<div class="bx3-drawer">
+    <div class="bx3-hd" style="margin-bottom:4px">
+      <span class="tt ema-c">${esc(gname(title))} (${members.length} names)</span>
+      <span class="sr">${esc(note)}</span>
+    </div>
+    <div class="bx3-mchips tabular">
+      ${members.slice(0, 24).map((m) => `<button type="button" class="bx3-mchip" data-bx-sym="${esc(m.t)}" title="Pop-up chart ${esc(m.t)}">
+        <b>${esc(m.t)}</b>
+        <span class="${ud(m.d5)}">${sg(m.d5, 1)}</span>
+        <span class="ema-c" style="font-size:10.5px">${sg(m.x, 1, '×')}</span>
+      </button>`).join('') || '<span class="mu2">No mapped members.</span>'}
+    </div>
+  </div>`;
+}
+
+// ---------- SECTION 1: Pulse & Breadth (ALWAYS VISIBLE) ----------
+function renderPulseSec(M) {
+  const bRows = arr(M.bg?.breadth).slice(-60);
+  const a8 = bRows.filter((r) => fin(r.above8));
+  const a20 = bRows.filter((r) => fin(r.above20));
+  const uv = bRows.filter((r) => fin(r.upvol));
+  const ad = bRows.filter((r) => fin(r.adv) && fin(r.dec));
+  const nh = arr(M.inz?.breadth?.rows).find((x) => x?.id === 'new_52w_highs');
+  const nl = arr(M.inz?.breadth?.rows).find((x) => x?.id === 'new_52w_lows');
+  const p50 = arr(M.inz?.breadth?.rows).find((x) => x?.id === 'pct_above_50dma');
+  const p200 = arr(M.inz?.breadth?.rows).find((x) => x?.id === 'pct_above_200dma');
+  const vix = M.fgComp('vix'), vix3 = M.fgComp('vix_over_vix3m'), pc = M.fgComp('cboe_put_call_equity');
+  const vixT = M.fgTile('vix_over_vix3m'), pcT = M.fgTile('cboe_put_call_equity');
+  const spyV50 = M.reg?.spy?.v50;
+  const mm = M.mm, mmR = M.mmRow;
+  const asof = M.twoSys.asof;
+  const dtTag = (dt) => (!dt ? 'n/a' : dt < asof ? `<span class="bx3-tag stale">${esc(dt)}</span>` : esc(dt));
+
+  const bookCard = (title, sub, s, cls) => {
+    const extPct = s.n ? (((s.extUp2 + s.extDn2) / s.n) * 100).toFixed(1) : '0.0';
+    return `<div class="bx3-sub tabular" style="display:flex;flex-direction:column;gap:7px">
+      <div class="bx3-hd" style="margin:0"><span class="tt ${cls}">${title}</span><span class="bx3-tag">${s.n} stocks · ${sub}</span></div>
+      <div class="g3">
+        <div class="bx3-cell ema-box"><span class="k">Above 8 EMA</span><span class="v ${s.above8Pct >= 50 ? 'pos' : 'neg'}">${fin(s.above8Pct) ? s.above8Pct.toFixed(1) + '%' : 'n/a'}</span><span class="s">Up 1d: ${fin(s.up1Pct) ? s.up1Pct.toFixed(0) + '%' : 'n/a'}</span></div>
+        <div class="bx3-cell ema-box"><span class="k">≥ ±2 ATR (8E)</span><span class="v ema-c">${s.extUp2 ?? 0}↑ / ${s.extDn2 ?? 0}↓</span><span class="s">${extPct}% stretched</span></div>
+        <div class="bx3-cell bb-box"><span class="k">Outside BB (20,2)</span><span class="v bb-c">${s.bbUp ?? 0}↑ / ${s.bbDn ?? 0}↓</span><span class="s">2y Ext: ${s.y2Hi ?? 0}↑ / ${s.y2Lo ?? 0}↓</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#cfd3d8">
+        <span>Med 1d: <b class="${ud(s.medD1)}">${sg(s.medD1, 2)}</b></span>
+        <span>Med 5d: <b class="${ud(s.medD5)}">${sg(s.medD5, 2)}</b></span>
+        <span>Med 8EMA×ATR: <b class="ema-c">${sg(s.medX, 2, '×')}</b></span>
+      </div>
+    </div>`;
+  };
+
+  const fuelCard = (title, valHtml, sub, plot, pctl, dt) => `<div class="bx3-card ${fin(pctl) && (pctl <= 10 || pctl >= 90) ? 'ext' : ''}">
+    <div class="bx3-ch"><h3>${title}</h3><span class="bx3-cv tabular">${valHtml}</span></div>
+    <p class="bx3-cs">${sub}</p>
+    ${plot}
+    <div class="bx3-cf tabular"><span>${fin(pctl) ? '2y Pctl: <b>' + pctl.toFixed(0) + '%</b>' : '60-session'}</span><span>${dtTag(dt)}</span></div>
+  </div>`;
+
+  const last8 = a8.at(-1), last20 = a20.at(-1), lastUv = uv.at(-1), lastAd = ad.at(-1);
+  return `<section class="bx3-sec">
+    <div class="bx3-sechd">
+      <h2><span class="num">02</span>Pulse &amp; Breadth</h2>
+      <span class="mu2" style="font-size:11.5px">Two-System SC vs ML/LC split · 5 Mean-Reversion Fuel gauges · MA &amp; Internals ladder</span>
+    </div>
+    <div class="bx3-panel">
+      <div class="bx3-hd"><span class="tt">Two-System Breadth Split (SC vs ML/LC)</span><span class="sr">${M.twoSys.all.n.toLocaleString()} R3000 stocks · mrmap ${esc(M.twoSys.mrAsof || asof)}</span></div>
+      <div class="g2">
+        ${bookCard('Small Cap System (SC)', '< $2B', M.twoSys.sc, 'ema-c')}
+        ${bookCard('Mid & Large Cap System (ML/LC)', '≥ $2B', M.twoSys.ml, 'bb-c')}
+      </div>
+    </div>
+    <div class="bx3-panel">
+      <div class="bx3-hd"><span class="tt">Mean-Reversion Fuel &amp; Extreme Gauges</span><span class="sr">Gold top bar = 2-yr extreme (≤10th or ≥90th pctl) · amber date = behind session</span></div>
+      <div class="g5">
+        ${fuelCard('Above 8 EMA', `<span class="${last8?.above8 >= 50 ? 'pos' : 'neg'}">${last8?.above8?.toFixed(1) ?? 'n/a'}%</span>`, 'R3000 fast breadth · ref 50%', sparkBars(a8.map((r) => r.above8), a8.map((r) => r.date), { ref: 50 }), null, last8?.date)}
+        ${fuelCard('±2 ATR Stretch', `<span class="pos">${mmR?.ext_above2_pct?.toFixed(1) ?? 'n/a'}%</span> / <span class="neg">${mmR?.ext_below2_pct?.toFixed(1) ?? 'n/a'}%</span>`, 'Stretched ≥2 ATR off 8E', sparkBars(arr(mm?.series60?.ext_above2_pct).map((x) => x.value), arr(mm?.series60?.ext_above2_pct).map((x) => x.date), { down: arr(mm?.series60?.ext_below2_pct).map((x) => x.value) }), mmR?.pct?.ext_below2_pct, mmR?.date)}
+        ${fuelCard('VIX / VIX3M', `<span class="${vix3?.value >= 1 ? 'neg' : 'pos'}">${vix3?.value?.toFixed(2) ?? 'n/a'}×</span>`, `VIX ${vix?.value?.toFixed(2) ?? 'n/a'} · >1.0 = panic`, sparkBars(arr(vixT?.spark).map((x) => x.value), arr(vixT?.spark).map((x) => x.date), { ref: 1 }), vix3?.percentile_pct, vix3?.as_of)}
+        ${fuelCard('Equity Put / Call', `<span>${pc?.value?.toFixed(2) ?? 'n/a'}×</span>`, 'Cboe equity P/C', sparkBars(arr(pcT?.spark).map((x) => x.value), arr(pcT?.spark).map((x) => x.date), { ref: pc?.window_median ?? 0.6 }), pc?.percentile_pct, pc?.as_of)}
+        ${fuelCard('SPY vs 50-Day', `<span class="${ud(spyV50?.v)}">${sg(spyV50?.v, 1)}</span>`, 'Market momentum · ref 0%', sparkBars(arr(spyV50?.spark), [], { ref: 0 }), spyV50?.p, M.reg?.as_of)}
+      </div>
+    </div>
+    <div class="bx3-panel">
+      <div class="bx3-hd"><span class="tt">Moving-Average Ladder &amp; Core Internals</span><span class="sr">60-session bars · zero duplicates</span></div>
+      <div class="g4">
+        ${fuelCard('Above 20-Day MA', `<span class="${last20?.above20 >= 50 ? 'pos' : 'neg'}">${last20?.above20?.toFixed(1) ?? 'n/a'}%</span>`, 'Short-term trend breadth', sparkBars(a20.map((r) => r.above20), a20.map((r) => r.date), { ref: 50 }), null, last20?.date)}
+        ${fuelCard('Above 40-Day (T2108)', `<span class="${mmR?.t2108 >= 50 ? 'pos' : 'neg'}">${mmR?.t2108 ?? 'n/a'}%</span>`, 'Stockbee T2108', sparkBars(arr(mm?.series60?.t2108).map((x) => x.value), arr(mm?.series60?.t2108).map((x) => x.date), { ref: 50 }), mm?.history_stats?.t2108?.pct_latest, mmR?.date)}
+        ${fuelCard('Above 50-Day MA', `<span class="${p50?.value >= 50 ? 'pos' : 'neg'}">${p50?.value?.toFixed(1) ?? 'n/a'}%</span>`, 'Intermediate trend', sparkBars(arr(p50?.spark).map((x) => x.value), arr(p50?.spark).map((x) => x.date), { ref: 50 }), p50?.percentile_pct, p50?.as_of)}
+        ${fuelCard('Above 200-Day MA', `<span class="${p200?.value >= 50 ? 'pos' : 'neg'}">${p200?.value?.toFixed(1) ?? 'n/a'}%</span>`, 'Long-term structural trend', sparkBars(arr(p200?.spark).map((x) => x.value), arr(p200?.spark).map((x) => x.date), { ref: 50 }), p200?.percentile_pct, p200?.as_of)}
+        ${fuelCard('Up Volume Share', `<span class="${lastUv?.upvol >= 50 ? 'pos' : 'neg'}">${lastUv?.upvol?.toFixed(1) ?? 'n/a'}%</span>`, '$ volume in rising stocks', sparkBars(uv.map((r) => r.upvol), uv.map((r) => r.date), { ref: 50 }), null, lastUv?.date)}
+        ${fuelCard('52-Wk Highs vs Lows', `<span class="pos">${nh?.value ?? 'n/a'}</span> / <span class="neg">${nl?.value ?? 'n/a'}</span>`, `Net ${sg((nh?.value ?? 0) - (nl?.value ?? 0), 0, '')} stocks`, sparkBars(arr(nh?.spark).map((x) => x.value), arr(nh?.spark).map((x) => x.date), { down: arr(nl?.spark).map((x) => x.value) }), M.fgComp('new_52w_highs_minus_lows')?.percentile_pct, nh?.as_of)}
+        ${fuelCard('Advancers − Decliners', `<span class="${ud((lastAd?.adv ?? 0) - (lastAd?.dec ?? 0))}">${sg((lastAd?.adv ?? 0) - (lastAd?.dec ?? 0), 0, '')}</span>`, `${lastAd?.adv ?? 0} up / ${lastAd?.dec ?? 0} down`, sparkBars(ad.map((r) => r.adv - r.dec), ad.map((r) => r.date), { ref: 0 }), null, lastAd?.date)}
+        ${fuelCard('Up / Down 4% Movers', `<span class="pos">${mmR?.up4 ?? 'n/a'}</span> / <span class="neg">${mmR?.down4 ?? 'n/a'}</span>`, `10d ratio: ${mmR?.ratio10?.toFixed(2) ?? 'n/a'}×`, sparkBars(arr(mm?.series60?.up4).map((x) => x.value), arr(mm?.series60?.up4).map((x) => x.date), { down: arr(mm?.series60?.down4).map((x) => x.value) }), mm?.history_stats?.ratio10?.pct_latest, mmR?.date)}
+      </div>
+    </div>
+  </section>`;
+}
+
+// ---------- SECTION 2: Money Flow & 25 Groups (ALWAYS VISIBLE) ----------
+function renderFlowSec(M, ST) {
+  const sEtfs = [...arr(M.bg?.leaders?.sector_etfs)].sort((a, b) => (b.d5 ?? -999) - (a.d5 ?? -999));
+  const sMax = Math.max(1, ...sEtfs.map((e) => Math.abs(e.d5 || 0)));
+  const groups = [...arr(M.bg?.groups)];
+  const hmSorted = [...groups].sort((a, b) => (b[ST.hmMetric] ?? -999) - (a[ST.hmMetric] ?? -999));
+  const hmMax = Math.max(1, ...hmSorted.map((g) => Math.abs(g[ST.hmMetric] || 0)));
+  const rankSorted = [...groups].sort((a, b) => (b[ST.grpWin] ?? -999) - (a[ST.grpWin] ?? -999));
+  const rkMax = Math.max(0.1, ...rankSorted.map((g) => Math.abs(g[ST.grpWin] || 0)));
+
+  const qUU = groups.filter((g) => g.d1_med > 0 && g.d5_med > 0).sort((a, b) => b.d5_med - a.d5_med);
+  const qDU = groups.filter((g) => g.d1_med < 0 && g.d5_med > 0).sort((a, b) => b.d5_med - a.d5_med);
+  const qUD = groups.filter((g) => g.d1_med > 0 && g.d5_med < 0).sort((a, b) => a.d5_med - b.d5_med);
+  const qDD = groups.filter((g) => g.d1_med < 0 && g.d5_med < 0).sort((a, b) => a.d5_med - b.d5_med);
+  const quad = (title, cls, list) => `<div class="bx3-sub">
+    <div class="bx3-hd" style="margin-bottom:6px"><span class="tt ${cls}">${title}</span><span class="bx3-tag">${list.length}</span></div>
+    <div class="tabular">${list.length ? list.map((g) => `<div class="bx3-row ${ST.selGrp === g.group ? 'sel' : ''}" data-bx-grp="${esc(g.group)}" style="grid-template-columns:1fr auto auto">
+      <span style="color:#e6e8ec;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(gname(g.group))}</span>
+      <span class="${ud(g.d1_med)}" style="font-size:11px">${sg(g.d1_med, 1)}</span>
+      <b class="${ud(g.d5_med)}" style="font-size:11.5px">${sg(g.d5_med, 1)}</b>
+    </div>`).join('') : '<span class="mu2" style="font-size:11.5px">None today</span>'}</div>
+  </div>`;
+
+  return `<section class="bx3-sec">
+    <div class="bx3-sechd">
+      <h2><span class="num">01</span>Money Flow &amp; 25 Tracked Groups</h2>
+      <span class="mu2" style="font-size:11.5px">Click any sector or group tile to inspect its members · click any ticker to pop up its chart</span>
+    </div>
+
+    <div class="bx3-panel">
+      <div class="bx3-hd"><span class="tt">11 GICS Sectors · 5-Day Money Flow</span><span class="sr">Click tile for members · ↗ charts the ETF</span></div>
+      <div class="bx3-hm tabular" style="grid-template-columns:repeat(auto-fill,minmax(136px,1fr))">
+        ${sEtfs.map((e) => `<div class="bx3-tile ${ST.selGrp === e.name ? 'sel' : ''}" data-bx-grp="${esc(e.name)}" style="background:${tileBg(e.d5, sMax)}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+            <span class="tn">${esc(e.t)} · ${esc(e.name)}</span>
+            <button type="button" class="bx3-tag" data-bx-sym="${esc(e.t)}" title="Chart ${esc(e.t)}" style="cursor:pointer">↗</button>
+          </div>
+          <div class="tv ${ud(e.d5)}">${sg(e.d5, 1)}</div>
+          <div class="ts">1d ${sg(e.d1, 1)} · <span class="ema-c">${sg(e.x, 1, '×')}</span></div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="g-flow">
+      <div class="bx3-panel">
+        <div class="bx3-hd">
+          <span class="tt">25 Tracked Thematic Groups · Rotation Heatmap</span>
+          <div style="display:flex;gap:4px">
+            <button type="button" class="bx3-chip ${ST.hmMetric === 'd1_med' ? 'on' : ''}" data-hm="d1_med">1-Day %</button>
+            <button type="button" class="bx3-chip ${ST.hmMetric === 'd5_med' ? 'on' : ''}" data-hm="d5_med">5-Day %</button>
+            <button type="button" class="bx3-chip ${ST.hmMetric === 'above8_pct' ? 'on' : ''}" data-hm="above8_pct">% &gt; 8 EMA</button>
+          </div>
+        </div>
+        <div class="bx3-hm tabular">
+          ${hmSorted.map((g) => {
+            const v = g[ST.hmMetric] ?? 0, is8 = ST.hmMetric === 'above8_pct';
+            return `<div class="bx3-tile ${ST.selGrp === g.group ? 'sel' : ''}" data-bx-grp="${esc(g.group)}" style="background:${tileBg(v, hmMax, is8)}">
+              <div class="tn" title="${esc(gname(g.group))}">${esc(gname(g.group))}</div>
+              <div class="tv ${is8 ? (v >= 50 ? 'pos' : 'neg') : ud(v)}">${is8 ? Math.round(v) + '%' : sg(v, 1)}</div>
+              <div class="ts">1d ${sg(g.d1_med, 1)} · 5d ${sg(g.d5_med, 1)} · ${Math.round(g.above8_pct)}% &gt;8E</div>
+            </div>`;
+          }).join('')}
+        </div>
+        ${renderMemberDrawer(M, ST.selGrp)}
+      </div>
+
+      <div class="bx3-panel" style="display:flex;flex-direction:column">
+        <div class="bx3-hd">
+          <span class="tt">Where Money Is Going · Ranked 25</span>
+          <div style="display:flex;gap:4px">
+            <button type="button" class="bx3-chip ${ST.grpWin === 'd1_med' ? 'on' : ''}" data-gwin="d1_med">Today</button>
+            <button type="button" class="bx3-chip ${ST.grpWin === 'd5_med' ? 'on' : ''}" data-gwin="d5_med">5-Day</button>
+          </div>
+        </div>
+        <div class="tabular" style="flex:1 1 auto;overflow:auto;max-height:600px">
+          ${rankSorted.map((g, i) => {
+            const v = g[ST.grpWin] || 0, w = Math.min(50, (Math.abs(v) / rkMax) * 50);
+            return `<div class="bx3-row ${ST.selGrp === g.group ? 'sel' : ''}" data-bx-grp="${esc(g.group)}" style="grid-template-columns:22px minmax(0,1fr) 86px 54px 40px">
+              <span class="mu2">${i + 1}</span>
+              <span style="color:#e6e8ec;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(gname(g.group))}</span>
+              <div class="bx3-btrk"><div class="bx3-bfill ${v >= 0 ? 'up' : 'dn'}" style="${v >= 0 ? 'left:50%' : 'right:50%'};width:${w.toFixed(1)}%"></div></div>
+              <b class="${ud(v)}" style="text-align:right">${sg(v, 1)}</b>
+              <span class="mu2" style="text-align:right;font-size:11px">${Math.round(g.above8_pct)}%</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="bx3-panel">
+      <div class="bx3-hd"><span class="tt">4-Quadrant Rotation · 25 Tracked Groups</span><span class="sr">Trend Leaders vs Pullbacks vs Bounces vs Breakdowns (1d · 5d)</span></div>
+      <div class="g4">
+        ${quad('Trend Leaders (Up 1d &amp; 5d)', 'pos', qUU)}
+        ${quad('Pullback / Fading (Dn 1d, Up 5d)', 'warn', qDU)}
+        ${quad('Bounce / Turning (Up 1d, Dn 5d)', 'ema-c', qUD)}
+        ${quad('Breakdown / Bleed (Dn 1d &amp; 5d)', 'neg', qDD)}
+      </div>
+    </div>
+  </section>`;
+}
+
+// ---------- SECTION 3: Fear, Vol & Credit + Compact Stockbee Tape (ALWAYS VISIBLE) ----------
+function renderFearSec(M) {
+  const specs = [
+    ['vix', 'VIX (30-Day Implied Vol)', (v) => v.toFixed(2) + ' pts', null],
+    ['vix_over_vix3m', 'VIX / VIX3M (>1.00× = Near-Term Fear)', (v) => v.toFixed(3) + '×', 1.0],
+    ['cboe_put_call_equity', 'Cboe Equity Put / Call', (v) => v.toFixed(2) + '×', null],
+    ['cboe_put_call_index', 'Cboe Index Put / Call', (v) => v.toFixed(2) + '×', null],
+    ['hyg_ief_ratio_change_20d', 'Junk Bond Demand (HYG/IEF 20d)', (v) => sg(v, 2), 0],
+    ['spy_tlt_20d_return_spread', 'Safe Haven Demand (SPY − TLT 20d)', (v) => sg(v, 2, ' pts'), 0],
   ];
-  return `<details class="deep" data-sk-deep="breadth" id="bxDeep"><summary>Deep view <span>Regime page · Market Monitor · after similar days · fear/greed table · ETF flows · sources</span></summary><div class="body">${sections.join('')}</div></details>`;
-}
-function sourcesHtml(D) {
-  const bg = obj(D.bg), m = obj(bg?.meta), srcs = arr(m?.sources);
-  const gaps = arr(m?.gaps);
-  const missing = Object.entries(D.errors || {}).map(([k, v]) => `<li><b>${esc(k)}</b>: ${NM} (${esc(v)})</li>`).join('');
-  return `<section class="sec panel" data-sk-label="Definitions"><h2>Sources and definitions</h2><p class="note">
-<b>Breadth, groups, leaders, tape</b>: breadth-groups.json (built ${esc(mtLabel(m?.built_mt))}); ${esc(srcs.join(' · ') || 'sources')}. 1-day % = close / prior close − 1; 5-day % = close / close 5 sessions earlier − 1; ×ATR = (close − 8 EMA) ÷ Wilder ATR14. Group number = median member (equal weight). Breadth universe: Russell 3000 names, split-suspect names left out.
-<b>50 / 200-day, highs and lows, put/call, VIX, HYG/IEF, SPY − TLT</b>: internals.json and internals-series.json; percentile = mid-rank within the trailing ~2 years. <b>T2108, 4% counts, ±2 ATR stretch</b>: Market Monitor in internals-series.json. <b>Momentum</b>: regime-2y.json.
-<b>Not measured</b>: 2-year percentile for % above 8 EMA, % above 20-day, advance-decline, up volume (60 sessions shown); CNN Fear &amp; Greed, AAII and NAAIM are not collected.${m?.fear_greed_note ? ` ${esc(m.fear_greed_note)}.` : ''}${gaps.length ? ` Feed gaps: ${esc(gaps.join('; '))}.` : ''}</p>${missing ? `<ul class="nmlist">${missing}</ul>` : ''}</section>`;
+  const mmRows = arr(M.mm?.rows).slice(0, 10);
+  const mmTbl = mmRows.length ? `<table class="bx3-tbl tabular">
+    <thead><tr><th>Date</th><th>Up 4%</th><th>Dn 4%</th><th>5d Rat</th><th>10d Rat</th><th>T2108</th><th>≥+2ATR</th><th>≤−2ATR</th></tr></thead>
+    <tbody>${mmRows.map((r) => `<tr>
+      <td class="mu">${esc(r.date)}</td>
+      <td class="pos">${r.up4 ?? '—'}</td>
+      <td class="neg">${r.down4 ?? '—'}</td>
+      <td>${fin(r.ratio5) ? r.ratio5.toFixed(2) + '×' : '—'}</td>
+      <td>${fin(r.ratio10) ? r.ratio10.toFixed(2) + '×' : '—'}</td>
+      <td class="${r.t2108 >= 50 ? 'pos' : 'neg'}">${fin(r.t2108) ? r.t2108 + '%' : '—'}</td>
+      <td class="pos">${fin(r.ext_above2_pct) ? r.ext_above2_pct.toFixed(1) + '%' : '—'}</td>
+      <td class="neg">${fin(r.ext_below2_pct) ? r.ext_below2_pct.toFixed(1) + '%' : '—'}</td>
+    </tr>`).join('')}</tbody>
+  </table>` : '<div class="mu2">Market Monitor unavailable.</div>';
+
+  // Forward returns after similar extreme breadth days (descriptive MR lens)
+  const fwd = arr(M.mm?.forward_after_similar || M.mm?.forward || []);
+  const fwdBox = fwd.length ? `<table class="bx3-tbl tabular">
+    <thead><tr><th>Measure (20-pt band)</th><th>n</th><th>SPY 5d</th><th>IWM 5d</th><th>SPY 10d</th><th>IWM 10d</th></tr></thead>
+    <tbody>${fwd.slice(0, 8).map((f) => `<tr>
+      <td class="mu">${esc(f.label || f.metric || '—')}</td>
+      <td>${f.n ?? '—'}</td>
+      <td class="${ud(f.spy_5d)}">${sg(f.spy_5d, 1)}</td>
+      <td class="${ud(f.iwm_5d)}">${sg(f.iwm_5d, 1)}</td>
+      <td class="${ud(f.spy_10d)}">${sg(f.spy_10d, 1)}</td>
+      <td class="${ud(f.iwm_10d)}">${sg(f.iwm_10d, 1)}</td>
+    </tr>`).join('')}</tbody>
+  </table>` : `<div class="bx3-sub" style="font-size:12px;color:#aeb5bf;line-height:1.5">
+    <div><b>VIX9D / VIX:</b> ${M.fgComp('vix9d_over_vix') ? M.fgComp('vix9d_over_vix').value.toFixed(2) + '× (Pctl ' + M.fgComp('vix9d_over_vix').percentile_pct.toFixed(0) + '%)' : 'n/a'}</div>
+    <div><b>Total Put / Call:</b> ${M.fgComp('cboe_put_call_total') ? M.fgComp('cboe_put_call_total').value.toFixed(2) + '× (Pctl ' + M.fgComp('cboe_put_call_total').percentile_pct.toFixed(0) + '%)' : 'n/a'}</div>
+    <div><b>HYG / IEF Ratio:</b> ${M.fgComp('hyg_ief_ratio') ? M.fgComp('hyg_ief_ratio').value.toFixed(4) + ' (Pctl ' + M.fgComp('hyg_ief_ratio').percentile_pct.toFixed(0) + '%)' : 'n/a'}</div>
+    <div><b>LQD / IEF (IG Credit):</b> ${M.fgComp('lqd_ief_ratio') ? M.fgComp('lqd_ief_ratio').value.toFixed(4) + ' (Pctl ' + M.fgComp('lqd_ief_ratio').percentile_pct.toFixed(0) + '%)' : 'n/a'}</div>
+  </div>`;
+
+  return `<section class="bx3-sec">
+    <div class="bx3-sechd">
+      <h2><span class="num">03</span>Fear, Volatility &amp; Credit</h2>
+      <span class="mu2" style="font-size:11.5px">Raw volatility, options skew &amp; credit spreads (zero composite scores · zero futures/COT clutter)</span>
+    </div>
+    <div class="bx3-panel">
+      <div class="g3 tabular">
+        ${specs.map(([id, lbl, fn, ref]) => {
+          const c = M.fgComp(id), t = M.fgTile(id);
+          const ext = c && (c.percentile_pct <= 10 || c.percentile_pct >= 90);
+          return `<div class="bx3-card ${ext ? 'ext' : ''}">
+            <div class="bx3-ch"><h3>${lbl}</h3><span class="bx3-cv">${c ? fn(c.value) : 'n/a'}</span></div>
+            ${sparkBars(arr(t?.spark).map((x) => x.value), arr(t?.spark).map((x) => x.date), { ref: ref ?? c?.window_median ?? 0, h: 72 })}
+            <div class="bx3-cf"><span>2-yr Pctl: <b>${c?.percentile_pct?.toFixed(1) ?? 'n/a'}%</b></span><span>as of ${esc(c?.as_of || 'n/a')}</span></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="g2">
+      <div class="bx3-panel">
+        <div class="bx3-hd"><span class="tt">Stockbee Market Monitor (Last 10 Sessions)</span><span class="bx3-tag stale">${esc(M.mmRow?.date || 'n/a')}</span></div>
+        ${mmTbl}
+      </div>
+      <div class="bx3-panel">
+        <div class="bx3-hd"><span class="tt">Extra Volatility &amp; Credit Context</span><span class="sr">Raw 2-yr percentiles</span></div>
+        ${fwdBox}
+      </div>
+    </div>
+  </section>`;
 }
 
-// ---------- whole page ----------
-/** D = { bg, internals, series, tape, regime, mrmap, errors:{file:reason} }. Returns the page HTML (no regime body: the host fills it). */
-export function renderBreadthPage(D) {
-  const bg = obj(D?.bg), asof = bg?.as_of || obj(D?.internals)?.meta?.feargreed_as_of || null;
-  const chipTxt = asof ? `${dshort(asof)} close` : `session ${NM}`;
-  const B = breadthCards(D || {});
-  const F = fearCards(D || {});
-  const meta = [
-    `Session <b>${esc(asof ? `${dshort(asof)}, ${asof.slice(0, 4)}` : NM)}</b> close`,
-    `groups and breadth built ${esc(mtLabel(bg?.meta?.built_mt))}`,
-    `stocks from mrmap (built ${esc(mtLabel(obj(D?.mrmap)?.built_mt))})`,
-    `fear/greed and 50/200-day built ${esc(mtLabel(obj(D?.internals)?.meta?.generated_at_mt))}`,
-    'times MT',
-  ].join(' · ');
-  const built = stampIso(bg?.meta?.built_mt);
-  const root = `<div class="sk bx"${asof ? ` data-asof="${esc(asof)}"` : ''}${built ? ` data-built="${esc(built)}"` : ''} style="display:block">`;
-  const breadthSec = `<section class="panel bx-charts"><h2>Market breadth <span class="chip">${esc(chipTxt)}</span><span class="hsub">bars = last 60 sessions · gold dashed line = reference · gold card = 2-yr extreme (≤5th or ≥95th percentile)</span></h2>
-<div class="cgrid">${B.hero}${B.c20}${B.c40}${B.c50}${B.c200}${B.nh}${B.ad}${B.net}${B.uv}${B.u4}${B.st}</div></section>`;
-  const fgSec = `<section class="panel bx-fgc"><h2>Fear and greed · the components <span class="chip">${esc(chipTxt)}</span><span class="hsub">CNN's seven inputs, each raw against its own history · no composite score · gold dashed line = reference (0, 50%, 1.00× or the 2-yr median)</span></h2>
-<div class="fgrid">${F.join('')}</div></section>`;
-  return `${root}<div class="head"><h1>Breadth</h1><span class="bx-meta">${meta}</span></div>${stripHtml(bg)}
-<div class="bx-top">${breadthSec}${groupsHtml(bg, chipTxt)}</div>${fgSec}${leadersHtml(bg, chipTxt)}
-<div class="bx-deepwrap">${deepHtml(D || {}, asof)}</div></div>`;
+// ---------- SECTION 4: ETFs & Stock Leaders (ALWAYS VISIBLE) ----------
+function renderLeadersSec(M, ST) {
+  const sEtfs = [...arr(M.bg?.leaders?.sector_etfs)].sort((a, b) => (b.d5 ?? -999) - (a.d5 ?? -999));
+  const iEtfs = [...arr(M.bg?.leaders?.industry_etfs)].sort((a, b) => (b.d5 ?? -999) - (a.d5 ?? -999));
+  const stks = M.bg?.leaders?.stocks15 || M.bg?.leaders?.stocks || {};
+  const upS = ST.stkWin === 'd1' ? arr(stks.up1) : arr(stks.up5);
+  const dnS = ST.stkWin === 'd1' ? arr(stks.dn1) : arr(stks.dn5);
+  const k = ST.stkWin;
+
+  return `<section class="bx3-sec">
+    <div class="bx3-sechd">
+      <h2><span class="num">04</span>ETFs &amp; Stock Leaders</h2>
+      <span class="mu2" style="font-size:11.5px">Click any ETF or stock row for an instant pop-up chart</span>
+    </div>
+    <div class="g3 tabular">
+      <div class="bx3-panel">
+        <div class="bx3-hd"><span class="tt">11 Sector ETFs (5-Day)</span><span class="sr">5d · 8EMA×ATR</span></div>
+        ${sEtfs.map((e) => `<div class="bx3-row" data-bx-sym="${esc(e.t)}" style="grid-template-columns:52px minmax(0,1fr) 56px 52px">
+          <b style="color:#fff">${esc(e.t)}</b>
+          <span class="mu" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.name)}</span>
+          <b class="${ud(e.d5)}" style="text-align:right">${sg(e.d5, 1)}</b>
+          <span class="ema-c" style="text-align:right">${sg(e.x, 1, '×')}</span>
+        </div>`).join('')}
+      </div>
+      <div class="bx3-panel">
+        <div class="bx3-hd"><span class="tt pos">Top 12 Industry ETFs (5-Day)</span><span class="sr">20d · 5d · 8EMA×ATR</span></div>
+        ${iEtfs.slice(0, 12).map((e) => `<div class="bx3-row" data-bx-sym="${esc(e.t)}" style="grid-template-columns:58px 1fr 56px 52px">
+          <b style="color:#fff">${esc(e.t)}</b>
+          <span class="mu2" style="font-size:11px">20d ${sg(e.d20, 1)}</span>
+          <b class="pos" style="text-align:right">${sg(e.d5, 1)}</b>
+          <span class="ema-c" style="text-align:right">${sg(e.x, 1, '×')}</span>
+        </div>`).join('')}
+      </div>
+      <div class="bx3-panel">
+        <div class="bx3-hd"><span class="tt neg">Bottom 12 Industry ETFs (5-Day)</span><span class="sr">20d · 5d · 8EMA×ATR</span></div>
+        ${iEtfs.slice(-12).reverse().map((e) => `<div class="bx3-row" data-bx-sym="${esc(e.t)}" style="grid-template-columns:58px 1fr 56px 52px">
+          <b style="color:#fff">${esc(e.t)}</b>
+          <span class="mu2" style="font-size:11px">20d ${sg(e.d20, 1)}</span>
+          <b class="neg" style="text-align:right">${sg(e.d5, 1)}</b>
+          <span class="ema-c" style="text-align:right">${sg(e.x, 1, '×')}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="bx3-panel tabular">
+      <div class="bx3-hd">
+        <span class="tt">Stock Leaders &amp; Laggards</span>
+        <div style="display:flex;gap:4px">
+          <button type="button" class="bx3-chip ${ST.stkWin === 'd1' ? 'on' : ''}" data-swin="d1">1d</button>
+          <button type="button" class="bx3-chip ${ST.stkWin === 'd5' ? 'on' : ''}" data-swin="d5">5d</button>
+        </div>
+      </div>
+      <div class="g2">
+        <div>
+          <div class="mu2" style="font-size:10.5px;font-weight:700;margin-bottom:5px;letter-spacing:0.04em">STRONGEST ${upS.length}</div>
+          ${upS.map((s) => `<div class="bx3-row" data-bx-sym="${esc(s.t)}" style="grid-template-columns:60px minmax(0,1fr) 64px 56px">
+            <b style="color:#fff">${esc(s.t)}</b>
+            <span class="mu2" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(gname(s.tag))}</span>
+            <b class="pos" style="text-align:right">${sg(s[k], 1)}</b>
+            <span class="ema-c" style="text-align:right">${sg(s.x, 1, '×')}</span>
+          </div>`).join('')}
+        </div>
+        <div>
+          <div class="mu2" style="font-size:10.5px;font-weight:700;margin-bottom:5px;letter-spacing:0.04em">WEAKEST ${dnS.length}</div>
+          ${dnS.map((s) => `<div class="bx3-row" data-bx-sym="${esc(s.t)}" style="grid-template-columns:60px minmax(0,1fr) 64px 56px">
+            <b style="color:#fff">${esc(s.t)}</b>
+            <span class="mu2" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(gname(s.tag))}</span>
+            <b class="neg" style="text-align:right">${sg(s[k], 1)}</b>
+            <span class="ema-c" style="text-align:right">${sg(s.x, 1, '×')}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </section>`;
 }
 
-// ---------- loading + mounting ----------
-const FILES = { bg: './data/breadth-groups.json', internals: './data/internals.json', series: './data/internals-series.json', tape: './data/breadth-tape.json', regime: './data/regime-2y.json', mrmap: './data/mrmap.json' };
+export function renderBreadthPage(D, ST = { hmMetric: 'd5_med', grpWin: 'd5_med', stkWin: 'd5', selGrp: null }) {
+  const M = D?._model || buildModel(D || {});
+  if (!ST.selGrp) ST.selGrp = arr(M.bg?.groups)[0]?.group || 'QUANTUM';
+  const asof = M.twoSys.asof;
+  const built = stampIso(M.bg?.meta?.built_mt);
+
+  return `<div class="bx3-wrap"${asof ? ` data-asof="${esc(asof)}"` : ''}${built ? ` data-built="${esc(built)}"` : ''}>
+    ${renderTopTape(M)}
+    ${renderFlowSec(M, ST)}
+    ${renderPulseSec(M)}
+    ${renderFearSec(M)}
+    ${renderLeadersSec(M, ST)}
+    <div class="bx3-mbg" id="bxChartModal" hidden>
+      <div class="bx3-modal" role="dialog" aria-modal="true">
+        <div class="bx3-mhd">
+          <div style="display:flex;align-items:center;gap:10px">
+            <b id="bxModSym" style="font-size:17px;color:#fff">—</b>
+            <span id="bxModMeta" class="tabular mu" style="font-size:12px"></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" class="bx3-chip" data-bx-tf="2m">2M</button>
+            <button type="button" class="bx3-chip" data-bx-tf="10m">10M</button>
+            <button type="button" class="bx3-chip" data-bx-tf="1h">1H</button>
+            <button type="button" class="bx3-chip on" data-bx-tf="D">D</button>
+            <button type="button" class="bx3-chip" id="bxModToWl" title="Jump to Watchlist V3 with this ticker">Open in Watchlist ↗</button>
+            <button type="button" class="bx3-chip" id="bxModClose">× Close</button>
+          </div>
+        </div>
+        <div class="bx3-mchart" id="bxModChart"></div>
+        <div class="bx3-mft">
+          <span>Shift + Drag: measure ($ / %) · Drag price/volume axis: scale · Double-click: reset</span>
+          <span class="mu2">8 EMA gold · BB purple</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ---------- Data Loading & Mounting ----------
+const FILES = {
+  bg: './data/breadth-groups.json',
+  internals: './data/internals.json',
+  series: './data/internals-series.json',
+  tape: './data/breadth-tape.json',
+  regime: './data/regime-2y.json',
+  mrmap: './data/mrmap.json',
+  themes: './data/themes-matrix.json',
+  enrich: './data/watchlist-enrich.json',
+};
+
 async function getJson(url) {
   const r = await fetch(url, { cache: 'no-store' });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
+
 export async function loadBreadthData(fetcher = getJson) {
   const keys = Object.keys(FILES);
   const res = await Promise.allSettled(keys.map((k) => fetcher(FILES[k])));
@@ -485,60 +818,131 @@ export async function loadBreadthData(fetcher = getJson) {
     if (r.status === 'fulfilled' && r.value && typeof r.value === 'object') D[keys[i]] = r.value;
     else D.errors[FILES[keys[i]].replace('./data/', '')] = r.status === 'rejected' ? String(r.reason?.message || r.reason) : 'empty file';
   });
+  D._model = buildModel(D);
   return D;
 }
 
-/** host: the element to draw into. opts.regime: () => html string for the Deep view's Regime page (app.js owns that render). */
-export function mountBreadth(host, opts = {}) {
+export function mountBreadth(host) {
   if (!host) return null;
-  if (!document.getElementById('internalsTabCss')) { const st = document.createElement('style'); st.id = 'internalsTabCss'; st.textContent = IX_CSS + IX_CSS2; document.head.appendChild(st); }
-  const ctl = { data: null };
-  let lastRegime = null;
-  ctl.refreshRegime = () => {
-    const el = host.querySelector('#bxRegimeHost');
-    if (!el || typeof opts.regime !== 'function') return;
-    let html = '';
-    try { html = opts.regime(); } catch (e) { html = ''; }
-    // The old Regime page has its own section buttons; two of its names (After similar days, Definitions) repeat the outer ones, so they are renamed here.
-    html = String(html || '').split('data-sk-label="After similar days"').join('data-sk-label="Regime: after similar days"').split('data-sk-label="Definitions"').join('data-sk-label="Regime: definitions"');
-    const next = html || `<p class="sub">Regime page: ${NM} (the regime snapshot did not load).</p>`;
-    // The board repaints this surface on every refresh; redrawing identical HTML would reset the inner buttons and flash the page.
-    if (next === lastRegime && el.firstChild) return;
-    lastRegime = next;
-    el.innerHTML = next;
+  if (!document.getElementById('breadthV3Css')) {
+    const st = document.createElement('style');
+    st.id = 'breadthV3Css';
+    st.textContent = BX_V3_CSS;
+    document.head.appendChild(st);
+  }
+  // Immediately hide any legacy #r2Regime or .sk-secbar injected into #view-breadth
+  const purgeLegacy = () => {
+    const vb = document.getElementById('view-breadth');
+    if (!vb) return;
+    vb.querySelectorAll('#r2Regime, #breadthAsOf, .sk-secbar').forEach((el) => { el.style.display = 'none'; });
   };
-  const setTop = () => { const nav = document.querySelector('.view-tabs'); host.style.setProperty('--bx-top', `${nav ? Math.ceil(nav.getBoundingClientRect().height) : 40}px`); };
-  setTop(); window.addEventListener('resize', setTop);
-  // Switching sections changes the page height; keep the button row where it was on screen so the page does not jump.
-  host.addEventListener('click', (ev) => {
-    const b = ev.target instanceof Element ? ev.target.closest('.bx-deepwrap > .sk-secbar button') : null;
-    if (!b) return;
-    const bar = b.closest('.sk-secbar');
-    const was = bar.getBoundingClientRect().top;
-    const fix = () => { const bar2 = host.querySelector('.bx-deepwrap > .sk-secbar'); if (!bar2) return; const d = bar2.getBoundingClientRect().top - was; if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' }); };
-    requestAnimationFrame(() => { fix(); requestAnimationFrame(fix); });
-    setTimeout(fix, 250);
+  purgeLegacy();
+
+  const ST = { hmMetric: 'd5_med', grpWin: 'd5_med', stkWin: 'd5', selGrp: null, modalSym: null, modalTf: 'D' };
+  const ctl = { data: null, refreshRegime: () => purgeLegacy(), adoptR2: () => { purgeLegacy(); return true; } };
+
+  async function paintPopupChart() {
+    const bg = host.querySelector('#bxChartModal');
+    const cHost = host.querySelector('#bxModChart');
+    if (!bg || !cHost) return;
+    if (!ST.modalSym) { bg.hidden = true; return; }
+    bg.hidden = false;
+    const sym = ST.modalSym, tf = ST.modalTf;
+    const M = ctl.data?._model;
+    const mr = M?.mrBy?.get(sym), fr = M?.freshBy?.get(sym);
+    const price = fr?.c ?? mr?.c, d1 = fr?.d1 ?? mr?.d1, d5 = fr?.d5 ?? mr?.d5, x8 = fr?.x ?? mr?.x;
+    const symEl = host.querySelector('#bxModSym'), metaEl = host.querySelector('#bxModMeta');
+    if (symEl) symEl.textContent = sym;
+    if (metaEl) {
+      metaEl.innerHTML = [
+        price != null ? `<b style="color:#fff">${px(price)}</b>` : '',
+        d1 != null ? `<span class="${ud(d1)}">${sg(d1, 1)} 1d</span>` : '',
+        d5 != null ? `<span class="${ud(d5)}">${sg(d5, 1)} 5d</span>` : '',
+        x8 != null ? `<span class="ema-c">${sg(x8, 2, '×')} 8EMA×ATR</span>` : '',
+      ].filter(Boolean).join(' · ');
+    }
+    host.querySelectorAll('[data-bx-tf]').forEach((b) => b.classList.toggle('on', b.dataset.bxTf === tf));
+    if (typeof window.radarFetchBars !== 'function') {
+      cHost.innerHTML = '<div style="padding:20px;color:#9aa1a9">Chart feed not ready.</div>';
+      return;
+    }
+    cHost.innerHTML = '<div style="padding:20px;color:#9aa1a9">Loading chart…</div>';
+    try {
+      const raw = await window.radarFetchBars(sym, tf);
+      if (ST.modalSym !== sym || ST.modalTf !== tf) return;
+      const bars = normalizeBars(raw);
+      attachChart(cHost, bars, { tf, ticker: sym, key: `bx:${sym}`, fills: [], note: '' });
+    } catch (e) {
+      if (ST.modalSym === sym) cHost.innerHTML = `<div style="padding:20px;color:#c46b72">${esc(e?.message || 'Chart unavailable.')}</div>`;
+    }
+  }
+
+  function paint() {
+    if (!ctl.data) return;
+    const scrollY = window.scrollY;
+    host.innerHTML = renderBreadthPage(ctl.data, ST);
+    purgeLegacy();
+    if (ST.modalSym) paintPopupChart();
+    window.scrollTo({ top: scrollY, behavior: 'instant' });
+  }
+
+  host.addEventListener('click', (e) => {
+    if (e.target.closest('#bxModClose') || e.target === host.querySelector('#bxChartModal')) {
+      ST.modalSym = null;
+      const bg = host.querySelector('#bxChartModal');
+      if (bg) bg.hidden = true;
+      return;
+    }
+    if (e.target.closest('#bxModToWl') && ST.modalSym) {
+      const sym = ST.modalSym;
+      ST.modalSym = null;
+      const bg = host.querySelector('#bxChartModal');
+      if (bg) bg.hidden = true;
+      window.radarSetSelected?.(sym);
+      const wlBtn = document.querySelector('.view-tab[data-view="today"]');
+      if (wlBtn) wlBtn.click();
+      return;
+    }
+    const tfb = e.target.closest('[data-bx-tf]');
+    if (tfb) { ST.modalTf = tfb.dataset.bxTf; paintPopupChart(); return; }
+    const symEl = e.target.closest('[data-bx-sym]');
+    if (symEl) { e.stopPropagation(); ST.modalSym = symEl.dataset.bxSym; paintPopupChart(); return; }
+    const hm = e.target.closest('[data-hm]');
+    if (hm) { ST.hmMetric = hm.dataset.hm; paint(); return; }
+    const gw = e.target.closest('[data-gwin]');
+    if (gw) { ST.grpWin = gw.dataset.gwin; paint(); return; }
+    const sw = e.target.closest('[data-swin]');
+    if (sw) { ST.stkWin = sw.dataset.swin; paint(); return; }
+    const gr = e.target.closest('[data-bx-grp]');
+    if (gr) { ST.selGrp = gr.dataset.bxGrp; paint(); return; }
   });
-  // The earlier Regime page also has a part that mounts itself (rc2-regime.mjs, host #r2Regime, placed above this tab's host).
-  // Move that host, with its listeners, into the Deep view's Regime section; watch briefly in case it mounts after us.
-  const adoptR2 = () => {
-    const slot = host.querySelector('#bxR2Slot'), r2 = document.getElementById('r2Regime');
-    if (!slot || !r2) return false;
-    if (!slot.contains(r2)) slot.appendChild(r2);
-    return true;
-  };
-  ctl.adoptR2 = adoptR2;
-  host.innerHTML = '<div class="loading-card">Loading Breadth…</div>';
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && ST.modalSym) {
+      ST.modalSym = null;
+      const bg = host.querySelector('#bxChartModal');
+      if (bg) bg.hidden = true;
+    }
+  });
+  window.addEventListener('resize', () => {
+    const c = host.querySelector('#bxModChart');
+    if (c && ST.modalSym) redraw(c);
+  });
+
+  // Watch briefly in case rc2-t3 mounts #r2Regime after Breadth loads
+  if (typeof MutationObserver !== 'undefined') {
+    const vb = document.getElementById('view-breadth');
+    if (vb) {
+      const mo = new MutationObserver(() => purgeLegacy());
+      mo.observe(vb, { childList: true, subtree: true });
+      setTimeout(() => mo.disconnect(), 15000);
+    }
+  }
+
+  host.innerHTML = '<div style="padding:18px;color:#9aa1a9">Loading Breadth V3…</div>';
   ctl.ready = loadBreadthData().then((D) => {
     ctl.data = D;
-    host.innerHTML = renderBreadthPage(D);
-    ctl.refreshRegime();
-    if (!adoptR2() && typeof MutationObserver !== 'undefined') {
-      const par = document.getElementById('breadthAsOf')?.parentNode || document.body;
-      const mo = new MutationObserver(() => { if (adoptR2()) mo.disconnect(); });
-      mo.observe(par, { childList: true });
-      setTimeout(() => mo.disconnect(), 20000);
-    }
+    paint();
   });
   return ctl;
 }

@@ -814,3 +814,41 @@ h2.sec-title { margin: 0; font: 600 16px/1.25 var(--font, inherit); color: #e0e5
   .sk.bx .lp { padding: 8px 8px 6px; }
   .sk.bx .gr { grid-template-columns: 18px minmax(0, 1fr) 54px 56px 34px; }
 }
+
+/* ===== Radar V3 Flat Charcoal Top Nav Overhaul (Dec 20, 2026) ===== */
+body, .app-shell { background: #0b0d10 !important; }
+.view-tabs {
+  background: #0d1014 !important;
+  border-bottom: 1px solid #1e222a !important;
+  padding: 0 12px !important;
+  min-height: 42px !important;
+  gap: 8px !important;
+}
+.view-tab-row { gap: 16px !important; }
+.view-tab {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  color: #9aa1a9 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 10px 2px !important;
+}
+.view-tab:hover { color: #e6e8ec !important; background: transparent !important; }
+.view-tab.active {
+  color: #ffffff !important;
+  background: transparent !important;
+  border-bottom: 2px solid #cfd3d8 !important;
+  font-weight: 600 !important;
+}
+.freshness { color: #8d949e !important; font-size: 12px !important; }
+#refreshButton {
+  background: #15181e !important;
+  border: 1px solid #2c313a !important;
+  color: #cfd3d8 !important;
+  border-radius: 4px !important;
+}
+#refreshButton:hover { border-color: #6e7681 !important; color: #ffffff !important; }
+/* Kill legacy rc2-regime (#r2Regime: Event Odds, Regime, Futures Positioning, Econ Releases) on Breadth V3 */
+#r2Regime, #view-breadth #breadthAsOf, #view-breadth .sk-secbar { display: none !important; }
