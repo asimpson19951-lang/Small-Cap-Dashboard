@@ -628,7 +628,7 @@ h2.sec-title { margin: 0; font: 600 16px/1.25 var(--font, inherit); color: #e0e5
 #spreadsRoot .head.er-shead { justify-content: flex-start; align-items: center; margin: 4px 0 8px; }
 .sk .head h2.sec-title, #spreadsRoot h2.sec-title, .ix h2.sec-title { margin: 0; font: 600 17px/1.25 var(--sans, inherit); color: #e0e5e7; }
 
-/* ---- BREADTH tab (V2.25.7): breadth-tab.mjs. All rules scoped under .sk.bx. ---- */
+/* ---- BREADTH tab (V2.27.0): breadth-tab.mjs. All rules scoped under .sk.bx. ---- */
 #breadthSurface:has(> #breadthHost) { columns: auto; display: block; }
 #breadthAsOf:empty { display: none; }
 .sk.bx .panel h2 .hsub { display: inline-block; margin-left: 10px; font: 400 12.5px/1.3 var(--font); color: var(--text-2); }
@@ -851,4 +851,4 @@ body, .app-shell { background: #0b0d10 !important; }
 }
 #refreshButton:hover { border-color: #6e7681 !important; color: #ffffff !important; }
 /* Kill legacy rc2-regime (#r2Regime: Event Odds, Regime, Futures Positioning, Econ Releases) on Breadth V3 */
-#r2Regime, #view-breadth #breadthAsOf, #view-breadth .sk-secbar { display: none !important; }
+#r2Regime, #view-breadth #breadthAsOf, #view-breadth .sk-secbar, #view-gamma #r2Gamma, #view-gamma .sk-secbar, #view-smartmoney #smRoot, #view-smartmoney #r3Smart, #view-smartmoney .r3-host, #view-smartmoney .sk-secbar { display: none !important; }
