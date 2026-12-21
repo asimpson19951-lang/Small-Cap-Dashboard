@@ -4,7 +4,7 @@
 //   RIGHT = Mid & Large Cap (ML/LC >= $2B) Crowd Euphoria & Panic Radar
 // Live $0/mo feeds via local API (port 8782): Stocktwits Trending + Live Streams + ApeWisdom Reddit 200 + Yahoo Trending 25 + Google News RSS.
 // Cross-referenced against mrmap.json (8EMA x ATR, 1d/5d, market cap), watchlist-enrich.json, and sec-filings.json.
-import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.26.0';
+import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.27.0';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
 const LOCAL_API_BASE = 'http://127.0.0.1:8782';
@@ -98,6 +98,20 @@ const CSS = `
 #view-social .soc-tag.yh { background: rgba(113,30,127,0.18); border-color: rgba(113,30,127,0.52); color: #b566c4; }
 #view-social .soc-tag.sec { background: #1d1b15; border-color: #5a4f2a; color: #d6c072; }
 #view-social .soc-tag.euph { background: rgba(94,168,126,0.14); border-color: rgba(94,168,126,0.4); color: #5ea87e; }
+#view-social .soc-tag.bounce { background: rgba(201,181,108,0.12); border-color: rgba(201,181,108,0.38); color: #c9b56c; }
+#view-social .soc-tag.panic { background: rgba(196,107,114,0.14); border-color: rgba(196,107,114,0.42); color: #c46b72; }
+#view-social .soc-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+#view-social .soc-track {
+  position: relative; height: 10px; border-radius: 5px; margin: 7px 0 5px;
+  background: linear-gradient(90deg, #b85660 0%, #7d4c53 24%, #2c313b 50%, #3d6d56 76%, #4da374 100%);
+  border: 1px solid #2a303b;
+}
+#view-social .soc-needle {
+  position: absolute; top: -4px; width: 4px; height: 16px; border-radius: 2px;
+  background: #ffffff; box-shadow: 0 0 8px rgba(255,255,255,0.65); transform: translateX(-50%);
+}
+#view-social .soc-scale { display: flex; justify-content: space-between; font-size: 9.5px; color: #8d949e; text-transform: uppercase; letter-spacing: 0.03em; }
+@media (max-width: 1050px) { #view-social .soc-meters { grid-template-columns: 1fr; } }
 #view-social .soc-tag.panic { background: rgba(196,107,114,0.16); border-color: rgba(196,107,114,0.48); color: #d87a82; }
 
 /* Macro Mania & Panic Strip */
@@ -271,18 +285,65 @@ if (hasDom) {
       const d1 = fin(en?.d1) ?? fin(mr?.d1);
       const d5 = fin(en?.d5) ?? fin(mr?.d5);
       const x8 = fin(en?.x8) ?? fin(mr?.x);
-      const mood = (x8 != null && x8 >= 1.5) || (d5 != null && d5 >= 12) ? 'EUPHORIA'
-        : (x8 != null && x8 <= -1.5) || (d5 != null && d5 <= -10) ? 'PANIC'
-          : (d1 != null && d1 >= 5) ? 'EUPHORIA'
-            : (d1 != null && d1 <= -5) ? 'PANIC' : null;
-      out.push({ ...item, name: nameStr, capM, bkt, isEtf, isSC, c, d1, d5, x8, filings, mood });
+      const h52 = fin(mr?.h52) ?? fin(en?.h52);
+      const off52 = c != null && h52 != null && h52 > 0 ? ((c / h52) - 1) * 100 : null;
+      const beatenDown = off52 != null && off52 <= -22;
+
+      // Honest mean-reversion mood labels:
+      // - EUPHORIA only when truly extended near highs (NOT a mega beaten-down stock like EOSE popping off lows!)
+      // - BOUNCE when a beaten-down stock (>22% off 52w high) pops green
+      // - PANIC when dumping sharply below 8 EMA / 5d washout
+      let mood = null;
+      if ((x8 != null && x8 <= -1.5) || (d5 != null && d5 <= -12) || (d1 != null && d1 <= -6)) {
+        mood = 'PANIC';
+      } else if ((x8 != null && x8 >= 1.5) || (d5 != null && d5 >= 15) || (d1 != null && d1 >= 6)) {
+        mood = beatenDown ? 'BOUNCE' : 'EUPHORIA';
+      }
+      out.push({ ...item, name: nameStr, capM, bkt, isEtf, isSC, c, d1, d5, x8, h52, off52, beatenDown, filings, mood });
     }
     return out;
   }
 
+  function bookMeter(list) {
+    // Transparent 0-100 Crowd Meter (0 = Extreme Panic, 50 = Neutral, 100 = Extreme Euphoria)
+    // Driven purely by visible primitives: median 8EMA x ATR, Euphoria vs Panic share, and 5d move direction.
+    const withX = list.filter((r) => r.x8 != null);
+    const euphN = list.filter((r) => r.mood === 'EUPHORIA').length;
+    const bounceN = list.filter((r) => r.mood === 'BOUNCE').length;
+    const panicN = list.filter((r) => r.mood === 'PANIC').length;
+    const multiN = list.filter((r) => r.sources.length >= 2).length;
+    const xs = withX.map((r) => r.x8).sort((a, b) => a - b);
+    const medX = xs.length ? xs[Math.floor(xs.length / 2)] : 0;
+    const tot = Math.max(1, list.length);
+    const netMood = (euphN - panicN) / tot; // -1..+1
+    const raw = 50 + (medX * 14) + (netMood * 38) + Math.min(8, multiN * 1.2) * (medX >= 0 ? 1 : -1);
+    const score = Math.max(0, Math.min(100, Math.round(raw)));
+    const label = score >= 78 ? 'EXTREME EUPHORIA' : score >= 62 ? 'HOT / STRETCHED' : score <= 22 ? 'EXTREME PANIC' : score <= 38 ? 'FEAR / WASHOUT' : 'BALANCED / NEUTRAL';
+    const cls = score >= 62 ? 'pos' : score <= 38 ? 'neg' : 'warn';
+    return { score, label, cls, medX, euphN, bounceN, panicN, multiN, n: list.length };
+  }
+
+  function renderMeterCard(title, m) {
+    return `<div class="soc-panel tabular">
+      <div class="soc-hd" style="margin-bottom:2px">
+        <span class="tt">${title}</span>
+        <span style="font-size:13px;font-weight:700" class="${m.cls}">${m.score} / 100 · ${m.label}</span>
+      </div>
+      <div class="soc-track"><div class="soc-needle" style="left:${m.score}%"></div></div>
+      <div class="soc-scale"><span>0 · Extreme Panic</span><span>50 · Neutral</span><span>100 · Extreme Euphoria</span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#9aa1a9;margin-top:6px">
+        <span>Med 8EMA × ATR: <b class="ema-c">${sg(m.medX, 2, '×')}</b></span>
+        <span>Euphoria: <b class="pos">${m.euphN}</b></span>
+        <span>Relief Bounce: <b class="warn">${m.bounceN}</b></span>
+        <span>Panic: <b class="neg">${m.panicN}</b></span>
+        <span>Multi-Src: <b style="color:#fff">${m.multiN}</b></span>
+      </div>
+    </div>`;
+  }
+
   function applyFilter(list, f) {
-    if (f === 'EUPHORIA') return list.filter((r) => r.mood === 'EUPHORIA' || (r.d1 != null && r.d1 > 0) || (r.x8 != null && r.x8 > 0));
-    if (f === 'PANIC') return list.filter((r) => r.mood === 'PANIC' || (r.d1 != null && r.d1 < 0) || (r.x8 != null && r.x8 < 0));
+    if (f === 'EUPHORIA') return list.filter((r) => r.mood === 'EUPHORIA');
+    if (f === 'PANIC') return list.filter((r) => r.mood === 'PANIC');
     if (f === 'STRETCH') return list.filter((r) => r.x8 != null && Math.abs(r.x8) >= 1.5);
     if (f === 'SEC') return list.filter((r) => r.filings.length > 0);
     if (f === 'MULTI') return list.filter((r) => r.sources.length >= 2);
@@ -293,7 +354,9 @@ if (hasDom) {
     const srcTags = r.sources.map((s) => `<span class="soc-tag ${s.toLowerCase()}">${s}</span>`).join('');
     const etfTag = r.isEtf ? `<span class="soc-tag">ETF</span>` : '';
     const secTag = r.filings.length ? `<span class="soc-tag sec">${esc(r.filings[0].form)}</span>` : '';
-    const moodTag = r.mood === 'EUPHORIA' ? `<span class="soc-tag euph">EUPHORIA</span>` : r.mood === 'PANIC' ? `<span class="soc-tag panic">PANIC</span>` : '';
+    const moodTag = r.mood === 'EUPHORIA' ? `<span class="soc-tag euph">EUPHORIA</span>`
+      : r.mood === 'BOUNCE' ? `<span class="soc-tag bounce" title="${r.off52 != null ? `${r.off52.toFixed(0)}% off 52-wk high` : 'Beaten down'}">BOUNCE</span>`
+        : r.mood === 'PANIC' ? `<span class="soc-tag panic">PANIC</span>` : '';
     const buzzBits = [];
     if (r.stRank != null) buzzBits.push(`ST #${r.stRank}${r.stWatchers ? ` (${numK(r.stWatchers)} watchers)` : ''}`);
     if (r.rdMentions != null) {
@@ -301,6 +364,7 @@ if (hasDom) {
       buzzBits.push(`Reddit ${r.rdMentions} mentions${surge ? ` (${surge})` : ''}`);
     }
     if (r.yhRank != null) buzzBits.push(`Yahoo #${r.yhRank}`);
+    if (r.off52 != null && r.off52 <= -22) buzzBits.push(`${r.off52.toFixed(0)}% off 52wH`);
 
     const rowCls = r.mood === 'PANIC' ? 'panic-row' : (r.mood === 'EUPHORIA' || r.sources.length >= 2 ? 'hot' : '');
     return `<div class="soc-row ${rowCls}" data-soc-sym="${esc(r.t)}">
@@ -344,17 +408,25 @@ if (hasDom) {
     const maniaNews = S.pulse?.macroRadar?.mania || [];
     const panicNews = S.pulse?.macroRadar?.panic || [];
 
+    const scMeter = bookMeter(scAll);
+    const mlMeter = bookMeter(mlAll);
+
     root.innerHTML = `<div class="soc-shell">
       <div class="soc-panel soc-bar">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <b style="color:#fff;font-size:13px">SOCIAL SENTIMENT &amp; ARBITRAGE</b>
           <span class="mu2" style="font-size:11.5px">Stocktwits (${S.pulse?.counts?.stocktwits ?? 0}) · Reddit (${S.pulse?.counts?.reddit ?? 0}) · Yahoo (${S.pulse?.counts?.yahoo ?? 0}) · Updated ${esc(mtClock(S.pulse?.asof))}</span>
         </div>
-        <div style="display:flex;align-items:center;gap:7px">
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
           <input id="socSearch" class="soc-in" placeholder="Check ticker (SLV, NVDA…)" maxlength="10" autocomplete="off" spellcheck="false">
           <button type="button" class="soc-chip" id="socCheckBtn">Check Crowd</button>
           <button type="button" class="soc-chip" id="socRefreshBtn">${S.loading ? 'Refreshing…' : '↻ Refresh Live'}</button>
         </div>
+      </div>
+
+      <div class="soc-meters">
+        ${renderMeterCard('Small Cap Crowd Meter (SC < $2B)', scMeter)}
+        ${renderMeterCard('Mid & Large Cap Crowd Meter (ML/LC ≥ $2B)', mlMeter)}
       </div>
 
       ${multi.length ? `<div class="soc-panel" style="padding:7px 11px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -452,6 +524,26 @@ if (hasDom) {
     if (d.error) { side.innerHTML = `<div class="soc-flag high">${esc(d.error)}</div>`; return; }
 
     const st = d.stocktwits || {}, rd = d.reddit;
+    const mr = S.mrBy.get(sym), en = S.enrichBy.get(sym);
+    const c = fin(en?.c) ?? fin(mr?.c), h52 = fin(mr?.h52) ?? fin(en?.h52);
+    const x8 = fin(en?.x8) ?? fin(mr?.x);
+    const off52 = c != null && h52 != null && h52 > 0 ? ((c / h52) - 1) * 100 : null;
+    const beatenDown = off52 != null && off52 <= -22;
+
+    // Transparent 0-100 ticker Crowd Meter: combines Stocktwits Bull/Bear %, 8EMA x ATR stretch, and caps upside if deeply beaten down off 52wH
+    const sentPart = st.bullPct != null ? (st.bullPct - 50) * 0.65 : 0; // -32.5 .. +32.5
+    const xPart = x8 != null ? Math.max(-22, Math.min(22, x8 * 9)) : 0;
+    const velBoost = st.msgsPerHour != null && st.msgsPerHour >= 25 ? (sentPart >= 0 ? 6 : -6) : 0;
+    let rawScore = Math.max(0, Math.min(100, Math.round(50 + sentPart + xPart + velBoost)));
+    if (beatenDown && rawScore > 64) rawScore = 64; // Beaten-down stock (like EOSE) caps at Relief Bounce, never Extreme Euphoria
+    const mLbl = beatenDown && rawScore >= 55 ? 'RELIEF BOUNCE / BAGHOLDER HOPE'
+      : rawScore >= 78 ? 'EXTREME EUPHORIA'
+        : rawScore >= 62 ? 'HOT / CROWDED LONG'
+          : rawScore <= 22 ? 'EXTREME PANIC'
+            : rawScore <= 38 ? 'FEAR / CAPITULATION'
+              : 'NEUTRAL';
+    const mCls = beatenDown && rawScore >= 55 ? 'warn' : rawScore >= 62 ? 'pos' : rawScore <= 38 ? 'neg' : 'mu';
+
     const bullW = st.bullPct != null ? st.bullPct : 50;
     const bearW = st.bearPct != null ? st.bearPct : 50;
     const flagsHtml = (d.flags || []).length
@@ -459,6 +551,19 @@ if (hasDom) {
       : `<div class="soc-sub mu2">No promo, dilution, or extreme euphoria/panic flags in the last ${st.msgsSampled || 0} posts.</div>`;
 
     side.innerHTML = `
+      <div class="soc-sub tabular">
+        <div class="soc-hd" style="margin-bottom:2px">
+          <span class="tt">Crowd Meter</span>
+          <span class="${mCls}" style="font-size:12px;font-weight:700">${rawScore} / 100 · ${mLbl}</span>
+        </div>
+        <div class="soc-track"><div class="soc-needle" style="left:${rawScore}%"></div></div>
+        <div class="soc-scale"><span>0 · Panic</span><span>50 · Neutral</span><span>100 · Euphoria</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#8d949e;margin-top:4px">
+          <span>8EMA × ATR: <b class="ema-c">${sg(x8, 2, '×')}</b></span>
+          <span>Off 52w High: <b class="${beatenDown ? 'warn' : 'mu'}">${off52 != null ? off52.toFixed(0) + '%' : 'n/a'}</b></span>
+        </div>
+      </div>
+
       <div class="soc-sub tabular">
         <div class="soc-hd" style="margin-bottom:4px">
           <span class="tt">Live Retail Sentiment (Stocktwits)</span>

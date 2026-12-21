@@ -7,8 +7,8 @@
 //   3 · Fear, Vol & Credit (6 raw Fear/Vol/Credit sparkbars + compact 10-session Stockbee Market Monitor & After Similar Days)
 //   4 · ETFs & Stock Leaders (11 Sector ETFs + Top/Bottom 12 Industry ETFs + Stock Leaders & Laggards 1d/5d)
 // Clicking ANY ticker, ETF, or group member opens a quick pop-up TradingView chart right over Breadth (2M/10M/1H/D + Shift ruler).
-import { mtWallToIso } from './internals-tab.mjs?v=V2.26.0';
-import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.26.0';
+import { mtWallToIso } from './internals-tab.mjs?v=V2.27.0';
+import { attachChart, normalizeBars, redraw } from './chart-core.mjs?v=V2.27.0';
 
 const MINUS = '−';
 const GRN = '#5ea87e';
