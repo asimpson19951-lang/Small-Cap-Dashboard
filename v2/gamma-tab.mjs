@@ -1,7 +1,7 @@
 // gamma-tab.mjs: Gamma V3 — Dealer Positioning, Gamma Flip, Call/Put Walls & Volatility Pinning (Dec 20, 2026)
 // Flat muted charcoal skin matching Watchlist V3, Breadth V3 & Social V1.
 // Reads ./data/gamma.json (111 names + SPX GEX/DIX 60d regime). Click any ticker for pop-up TradingView chart + Shift ruler.
-import { attachChart, normalizeBars } from './chart-core.mjs?v=V2.28.0';
+import { attachChart, normalizeBars } from './chart-core.mjs?v=V2.28.1';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
 const MINUS = '−';
@@ -81,7 +81,12 @@ const CSS = `
 #view-gamma .gm-chip:hover { border-color: #4b525e; color: #fff; }
 #view-gamma .gm-chip.on { background: #232830; border-color: var(--ema-gold); color: #fff; font-weight: 600; }
 
-#view-gamma .gm-idx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 8px; }
+#view-gamma .gm-idx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 980px) { #view-gamma .gm-idx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { #view-gamma .gm-idx-grid { grid-template-columns: 1fr; } }
+#view-gamma .gm-lvl-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; font-size: 11px; }
+#view-gamma .gm-lvl-pill { display: inline-flex; align-items: center; gap: 5px; background: #14171c; border: 1px solid #262c37; border-radius: 4px; padding: 3px 7px; color: #cfd3d8; }
+#view-gamma .gm-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 #view-gamma .gm-idx-card {
   background: #14171c; border: 1px solid #22262f; border-radius: 5px; padding: 8px 10px;
   cursor: pointer; transition: border-color 110ms, background 110ms;
@@ -197,42 +202,76 @@ if (hasDom) {
   function renderProfileSvg(r) {
     const prof = Array.isArray(r?.gex_profile) ? r.gex_profile : [];
     if (!prof.length) return `<div class="mu2" style="padding:18px;text-align:center">No strike-level gamma curve available for ${esc(r?.t || '')}.</div>`;
-    const W = 420, H = 205, PL = 46, PR = 14, PT = 16, PB = 26;
+    const W = 460, H = 228, PL = 50, PR = 14, PT = 28, PB = 26;
     const xs = prof.map((p) => Number(p[0])), ys = prof.map((p) => Number(p[1]));
     const minX = Math.min(...xs), maxX = Math.max(...xs);
     const maxAbsY = Math.max(1, ...ys.map((y) => Math.abs(y)));
     const sx = (x) => PL + ((x - minX) / Math.max(0.0001, maxX - minX)) * (W - PL - PR);
-    const sy = (y) => PT + (H - PT - PB) / 2 - (y / maxAbsY) * ((H - PT - PB) / 2 - 6);
     const midY = PT + (H - PT - PB) / 2;
+    const halfH = (H - PT - PB) / 2 - 8;
+    const sy = (y) => midY - (y / maxAbsY) * halfH;
 
-    const bw = Math.max(3, ((W - PL - PR) / Math.max(1, prof.length)) * 0.72);
+    const bw = Math.max(4, Math.min(18, ((W - PL - PR) / Math.max(1, prof.length)) * 0.68));
     const bars = prof.map(([strike, gex]) => {
       const x = sx(strike) - bw / 2;
       const y = gex >= 0 ? sy(gex) : midY;
-      const h = Math.max(1, Math.abs(sy(gex) - midY));
-      const fill = gex >= 0 ? 'rgba(94,168,126,0.75)' : 'rgba(196,107,114,0.78)';
-      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" rx="1"><title>Strike $${strike.toFixed(2)}: ${usd(gex)} GEX</title></rect>`;
+      const h = Math.max(1.5, Math.abs(sy(gex) - midY));
+      const fill = gex >= 0 ? 'rgba(94,168,126,0.72)' : 'rgba(196,107,114,0.76)';
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" rx="1.5"><title>Strike $${strike.toFixed(2)}: ${usd(gex)} GEX</title></rect>`;
     }).join('');
 
-    const vLine = (val, color, lbl, dash = '3,3', dy = 10) => {
-      val = fin(val);
-      if (val == null || val < minX || val > maxX) return '';
-      const x = sx(val);
-      return `<line x1="${x.toFixed(1)}" y1="${PT}" x2="${x.toFixed(1)}" y2="${H - PB}" stroke="${color}" stroke-width="1.3" stroke-dasharray="${dash}"/>`
-        + `<text x="${Math.min(W - PR - 2, Math.max(PL + 2, x + 3)).toFixed(1)}" y="${PT + dy}" fill="${color}" font-size="9.5" font-weight="700">${lbl} $${val.toFixed(val < 10 ? 2 : 1)}</text>`;
-    };
+    // Build clean non-overlapping top badges + crisp vertical level lines (Spot solid white, Flip dashed gold, Walls soft dashed)
+    const rawMarkers = [
+      { val: fin(r.put_wall), color: '#c46b72', lbl: 'PUT', dash: '2,3', w: 1.2 },
+      { val: fin(r.flip), color: '#c98c32', lbl: 'FLIP', dash: '4,2', w: 1.4 },
+      { val: fin(r.spot), color: '#ffffff', lbl: 'SPOT', dash: '', w: 1.8 },
+      { val: fin(r.call_wall), color: '#5ea87e', lbl: 'CALL', dash: '2,3', w: 1.2 },
+    ].filter((m) => m.val != null && m.val >= minX && m.val <= maxX)
+      .map((m) => ({ ...m, x: sx(m.val), lx: sx(m.val) }))
+      .sort((a, b) => a.x - b.x);
 
-    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;background:#0d1015;border:1px solid #20252f;border-radius:4px">
-      <line x1="${PL}" y1="${midY.toFixed(1)}" x2="${W - PR}" y2="${midY.toFixed(1)}" stroke="#303643" stroke-width="1"/>
+    // Push badge centers apart horizontally so SPOT & FLIP never collide even when 0.2% apart
+    const MIN_GAP = 42;
+    for (let pass = 0; pass < 4; pass++) {
+      for (let i = 1; i < rawMarkers.length; i++) {
+        const gap = rawMarkers[i].lx - rawMarkers[i - 1].lx;
+        if (gap < MIN_GAP) {
+          const shift = (MIN_GAP - gap) / 2;
+          rawMarkers[i - 1].lx -= shift;
+          rawMarkers[i].lx += shift;
+        }
+      }
+      for (const m of rawMarkers) {
+        m.lx = Math.max(PL + 20, Math.min(W - PR - 20, m.lx));
+      }
+    }
+
+    const linesSvg = rawMarkers.map((m) =>
+      `<line x1="${m.x.toFixed(1)}" y1="${PT}" x2="${m.x.toFixed(1)}" y2="${H - PB}" stroke="${m.color}" stroke-width="${m.w}" ${m.dash ? `stroke-dasharray="${m.dash}"` : ''} opacity="${m.lbl === 'SPOT' ? '0.95' : '0.75'}"/>`
+      + (Math.abs(m.lx - m.x) > 3 ? `<line x1="${m.x.toFixed(1)}" y1="${PT}" x2="${m.lx.toFixed(1)}" y2="${PT - 6}" stroke="${m.color}" stroke-width="0.9" opacity="0.65"/>` : '')
+      + `<rect x="${(m.lx - 18).toFixed(1)}" y="5" width="36" height="16" rx="3" fill="#0b0d10" stroke="${m.color}" stroke-width="1"/>`
+      + `<text x="${m.lx.toFixed(1)}" y="16" fill="${m.color}" font-size="9" font-weight="700" text-anchor="middle">${m.lbl}</text>`
+    ).join('');
+
+    const legendStrip = `<div class="gm-lvl-strip tabular">
+      <span class="gm-lvl-pill"><span class="gm-dot" style="background:#fff"></span>Spot <b style="color:#fff">${px(r.spot)}</b></span>
+      <span class="gm-lvl-pill"><span class="gm-dot" style="background:#c98c32"></span>Flip <b class="ema-c">${px(r.flip)}</b>${r.flip_dist_pct != null ? ` <span class="mu2">(${sg(r.flip_dist_pct, 1)})</span>` : ''}</span>
+      <span class="gm-lvl-pill"><span class="gm-dot" style="background:#5ea87e"></span>Call Wall <b class="pos">${px(r.call_wall)}</b></span>
+      <span class="gm-lvl-pill"><span class="gm-dot" style="background:#c46b72"></span>Put Wall <b class="neg">${px(r.put_wall)}</b></span>
+    </div>`;
+
+    const midX = (minX + maxX) / 2;
+    return `${legendStrip}<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;background:#0d1015;border:1px solid #20252f;border-radius:5px">
+      <line x1="${PL}" y1="${PT + 8}" x2="${W - PR}" y2="${PT + 8}" stroke="#191e27" stroke-width="1"/>
+      <line x1="${PL}" y1="${H - PB - 8}" x2="${W - PR}" y2="${H - PB - 8}" stroke="#191e27" stroke-width="1"/>
+      <line x1="${PL}" y1="${midY.toFixed(1)}" x2="${W - PR}" y2="${midY.toFixed(1)}" stroke="#333a47" stroke-width="1"/>
       ${bars}
-      ${vLine(r.put_wall, '#c46b72', 'PUT', '2,2', 22)}
-      ${vLine(r.call_wall, '#5ea87e', 'CALL', '2,2', 22)}
-      ${vLine(r.flip, '#c98c32', 'FLIP', '4,2', 11)}
-      ${vLine(r.spot, '#ffffff', 'SPOT', '', 33)}
-      <text x="${PL - 4}" y="${PT + 8}" fill="#8d949e" font-size="9" text-anchor="end">${usd(maxAbsY)}</text>
-      <text x="${PL - 4}" y="${midY + 3}" fill="#8d949e" font-size="9" text-anchor="end">$0</text>
-      <text x="${PL - 4}" y="${H - PB}" fill="#8d949e" font-size="9" text-anchor="end">${usd(-maxAbsY)}</text>
+      ${linesSvg}
+      <text x="${PL - 6}" y="${PT + 11}" fill="#8d949e" font-size="9" text-anchor="end">${usd(maxAbsY)}</text>
+      <text x="${PL - 6}" y="${midY + 3}" fill="#8d949e" font-size="9" text-anchor="end">$0</text>
+      <text x="${PL - 6}" y="${H - PB - 4}" fill="#8d949e" font-size="9" text-anchor="end">${usd(-maxAbsY)}</text>
       <text x="${PL}" y="${H - 8}" fill="#8d949e" font-size="9">$${minX.toFixed(minX < 10 ? 2 : 0)}</text>
+      <text x="${((PL + W - PR) / 2).toFixed(1)}" y="${H - 8}" fill="#8d949e" font-size="9" text-anchor="middle">$${midX.toFixed(midX < 10 ? 2 : 0)}</text>
       <text x="${W - PR}" y="${H - 8}" fill="#8d949e" font-size="9" text-anchor="end">$${maxX.toFixed(maxX < 10 ? 2 : 0)}</text>
     </svg>`;
   }
