@@ -15,7 +15,7 @@
 //       * (5) Today's DAS Fills (ALL caps — ONLY shown if traded today)
 //       * My Radar note (ONLY shown if matched to the selected ticker)
 //       * Latest Headline & 24h News
-import { attachChart, normalizeBars, redraw, focusDate } from './chart-core.mjs?v=V2.28.3';
+import { attachChart, normalizeBars, redraw, focusDate } from './chart-core.mjs?v=V2.28.4';
 import { marketSessionClock, isTradingSession, sessionCloseMinute } from './market-calendar.mjs';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
@@ -398,7 +398,7 @@ if (hasDom) {
     rows: [], mlUniverse: [], live: new Map(), news: [], das: undefined,
     sqCache: new Map(), sqPending: new Set(), sqActiveDate: null, pendingFocusDate: null,
     edgarCache: new Map(), edgarPending: new Set(), socialCache: new Map(), socialPending: new Set(),
-    tiLookup: false, modalOpen: false, modalTab: 'dilution',
+    tiLookup: false, tiSyncOn: true, tiSyncConnected: false, tiLastSeq: 0, modalOpen: false, modalTab: 'dilution',
     chartFor: null, chartAt: 0, chartTfDrawn: null, mounted: false, feedsP: null,
   };
   try {
@@ -1475,6 +1475,7 @@ if (hasDom) {
             </div>
             <div style="display:flex;align-items:center;gap:8px">
               <span id="exRead" class="tabular" style="font-size:12.5px"></span>
+              <button type="button" id="exTiSync" class="chip" hidden title="Live Trade Ideas auto-sync (click to pause/resume)">TI Sync</button>
               <input id="tdTick" class="ex-in" maxlength="10" placeholder="TI Link…" title="Trade Ideas External Link target — or type any ticker + Enter for instant Company Info, Dilution & Social Arb" style="width:76px;text-transform:uppercase" autocomplete="off" spellcheck="false">
               <div class="chart-tabs" id="tdTf" role="group" aria-label="Chart timeframe">
                 <button type="button" data-td-tf="2m">2M</button>
@@ -1551,6 +1552,14 @@ if (hasDom) {
     $('exSort').addEventListener('change', (e) => { S.sort = e.target.value; paintTape(); });
     $('exSearch').addEventListener('input', (e) => { S.q = e.target.value.trim(); paintTape(); });
     $('exSearch').addEventListener('keydown', (e) => e.stopPropagation());
+    const tiBtn = $('exTiSync');
+    if (tiBtn) {
+      tiBtn.addEventListener('click', () => {
+        S.tiSyncOn = !S.tiSyncOn;
+        tiBtn.classList.toggle('on', S.tiSyncOn);
+        tiBtn.textContent = S.tiSyncOn ? 'TI Sync ●' : 'TI Sync (Paused)';
+      });
+    }
     const tdTickEl = $('tdTick');
     tdTickEl.addEventListener('focus', (e) => { try { e.target.select(); } catch {} });
     tdTickEl.addEventListener('keydown', (e) => {
@@ -1655,6 +1664,35 @@ if (hasDom) {
 
     build(root); paintAll();
     if (urlSym) activateWatchlistAndSelect(urlSym);
+
+    // Local Trade Ideas Auto-Sync Bridge (127.0.0.1:8789) — zero setup in TI, zero new tabs, silent on phone
+    let tiFailCount = 0;
+    const pollTiBridge = async () => {
+      if (!S.tiSyncOn) return;
+      try {
+        const r = await fetch('http://127.0.0.1:8789/ti-symbol', { cache: 'no-store' });
+        if (!r.ok) throw new Error('offline');
+        const j = await r.json();
+        tiFailCount = 0;
+        const btn = $('exTiSync');
+        if (btn) {
+          btn.hidden = false;
+          btn.classList.toggle('on', S.tiSyncOn && !!j.ti_running);
+          btn.textContent = !S.tiSyncOn ? 'TI Sync (Paused)' : (j.ti_running ? 'TI Sync ●' : 'TI Sync (Waiting TI)');
+        }
+        if (j.symbol && j.seq && j.seq !== S.tiLastSeq) {
+          const isFirst = S.tiLastSeq === 0;
+          S.tiLastSeq = j.seq;
+          // Auto-load on every click in TI (and on initial load unless a ?ticker= URL was explicitly opened)
+          if (!isFirst || !urlSym) activateWatchlistAndSelect(j.symbol);
+        }
+      } catch {
+        tiFailCount++;
+        if (tiFailCount >= 3) { const btn = $('exTiSync'); if (btn) btn.hidden = true; }
+      }
+    };
+    setInterval(() => { if (tiFailCount < 10 || tiFailCount % 20 === 0) pollTiBridge(); else tiFailCount++; }, 500);
+    setTimeout(pollTiBridge, 400);
     document.addEventListener('radar:cycle', () => refresh());
     document.addEventListener('radar:charttf', () => { paintTf(); if (panelShown($('view-today'))) paintChart(true); });
     document.addEventListener('radar:view', (e) => { if (e.detail?.view === 'today') refresh({ force: true }); });
