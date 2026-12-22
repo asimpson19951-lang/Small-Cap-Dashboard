@@ -15,7 +15,7 @@
 //       * (5) Today's DAS Fills (ALL caps — ONLY shown if traded today)
 //       * My Radar note (ONLY shown if matched to the selected ticker)
 //       * Latest Headline & 24h News
-import { attachChart, normalizeBars, redraw, focusDate } from './chart-core.mjs?v=V2.28.2';
+import { attachChart, normalizeBars, redraw, focusDate } from './chart-core.mjs?v=V2.28.3';
 import { marketSessionClock, isTradingSession, sessionCloseMinute } from './market-calendar.mjs';
 
 const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
@@ -371,6 +371,15 @@ const CSS = `
 #view-today .lad-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 #view-today .sec-link { color: #c9b56c; text-decoration: none; font-weight: 600; }
 #view-today .sec-link:hover { text-decoration: underline; }
+#view-today .arb-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: #1d2129; margin: 5px 0 6px; }
+#view-today .arb-b { background: #4cc38a; height: 100%; }
+#view-today .arb-r { background: #e06c6c; height: 100%; }
+#view-today .arb-track { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #c95860 0%, #3a404d 50%, #4cc38a 100%); margin: 6px 0 4px; }
+#view-today .arb-needle { position: absolute; top: -3px; width: 10px; height: 12px; border-radius: 2px; background: #fff; border: 1.5px solid #0b0d10; transform: translateX(-50%); }
+#view-today .arb-links { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+#view-today .arb-lnk { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 3px; border: 1px solid #2b313d; background: #14171c; color: #cfd5de; font-size: 10.5px; font-weight: 600; text-decoration: none; }
+#view-today .arb-lnk:hover { border-color: #c9b56c; color: #c9b56c; }
+#view-today .ti-flash { border-color: #c9b56c !important; box-shadow: 0 0 0 1px rgba(201, 181, 108, 0.35); }
 
 @media (max-width: 1180px) {
   #view-today .ex-shell { height: auto; overflow: visible; }
@@ -388,7 +397,8 @@ if (hasDom) {
     mr: null, enrich: null, cons: null, econ: null, spreads: null, sec: null, halts: null, bg: null, themes: null,
     rows: [], mlUniverse: [], live: new Map(), news: [], das: undefined,
     sqCache: new Map(), sqPending: new Set(), sqActiveDate: null, pendingFocusDate: null,
-    edgarCache: new Map(), edgarPending: new Set(), modalOpen: false, modalTab: 'dilution',
+    edgarCache: new Map(), edgarPending: new Set(), socialCache: new Map(), socialPending: new Set(),
+    tiLookup: false, modalOpen: false, modalTab: 'dilution',
     chartFor: null, chartAt: 0, chartTfDrawn: null, mounted: false, feedsP: null,
   };
   try {
@@ -629,6 +639,27 @@ if (hasDom) {
       .finally(() => { S.edgarPending.delete(t); });
   }
 
+  function ensureSocialDossier(t) {
+    if (!t || S.socialCache.has(t) || S.socialPending.has(t)) return;
+    S.socialPending.add(t);
+    const isLocal = typeof window !== 'undefined' && ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+    const qs = `ticker=${encodeURIComponent(t)}`;
+    const sb = typeof window !== 'undefined' && typeof window.radarSupabaseConfig === 'function' ? window.radarSupabaseConfig() : null;
+    const tryCloud = sb?.url && sb?.key
+      ? fetch(`${sb.url}/functions/v1/desk-dossier?action=social-ticker&${qs}`, {
+          cache: 'no-store',
+          headers: { apikey: sb.key, Authorization: `Bearer ${sb.key}` },
+        }).then((r) => { if (!r.ok) throw new Error(`Social HTTP ${r.status}`); return r.json(); })
+      : Promise.reject(new Error('Supabase config missing'));
+    const req = isLocal
+      ? tryCloud.catch(() => fetch(`http://127.0.0.1:8782/api/social-ticker?${qs}`, { cache: 'no-store' }).then((r) => r.json()))
+      : tryCloud;
+    req
+      .then((j) => { S.socialCache.set(t, j); if (S.sel === t) paintCenterAndDossier(); })
+      .catch((e) => { S.socialCache.set(t, { ticker: t, error: String(e?.message || 'Social check unavailable') }); if (S.sel === t) paintCenterAndDossier(); })
+      .finally(() => { S.socialPending.delete(t); });
+  }
+
   function sectorIntelFor(t, secName, indName, stockD5) {
     const etfs = S.bg?.leaders?.sector_etfs || S.bg?.tape?.sector_etfs || [];
     const spy = (S.bg?.tape?.indexes || []).find((x) => x.t === 'SPY');
@@ -855,7 +886,8 @@ if (hasDom) {
     const e8p = r?.e8p ?? m?.e8p;
     const atr = r?.atr ?? m?.atr;
     const cap = r?.cap ?? m?.cap;
-    const tier = r?.tier ?? capTier(cap, m?.bkt);
+    const offWatch = !r && !m;
+    const tier = r?.tier ?? (cap == null && !m?.bkt ? 'SC' : capTier(cap, m?.bkt));
     const avgSh = r?.avgSh ?? estAvgShares(m, price);
     const thin = avgSh != null && avgSh < MIN_SHARES;
     const rsiVal = r?.rsi14 ?? dm?.rsi14 ?? null;
@@ -875,9 +907,11 @@ if (hasDom) {
 
     // Center header + clickable Country of Origin Flag Pill + readout bar
     ensureEdgarDossier(t, cap, price);
+    ensureSocialDossier(t);
     const ed = S.edgarCache.get(t);
+    const soc = S.socialCache.get(t);
     if ($('exSym')) $('exSym').textContent = t;
-    if ($('exTier')) $('exTier').textContent = `${tier}${r?.bkt ? ' · ' + r.bkt : ''}`;
+    if ($('exTier')) $('exTier').textContent = offWatch ? `${tier} · TI LOOKUP` : `${tier}${r?.bkt ? ' · ' + r.bkt : ''}`;
     const origEl = $('exOriginPill');
     if (origEl) {
       if (ed && !ed.error && ed.origin) {
@@ -900,7 +934,7 @@ if (hasDom) {
         origEl.hidden = true;
       }
     }
-    if ($('exName')) $('exName').textContent = r?.name || m?.name || '';
+    if ($('exName')) $('exName').textContent = r?.name || m?.name || ed?.companyName || ed?.name || '';
     if ($('exRead')) $('exRead').innerHTML = `<b style="color:#fff">${px(price)}</b> · <span class="${ud(d1)}">${pct(d1, 1)}</span> · <span class="${ud(d5)}">${pct(d5, 1)} 5d</span>`;
     if ($('exLeg')) {
       $('exLeg').innerHTML =
@@ -920,9 +954,122 @@ if (hasDom) {
       </div><div class="range-bar"><div class="range-dot" style="left:${pctPos.toFixed(1)}%"></div></div>`;
     }
 
-    // RIGHT DOSSIER (Cap-Aware!)
+    // RIGHT DOSSIER (Cap-Aware! Trade Ideas / Off-Watchlist puts Company + Dilution + Social Arb right at the top!)
     const cell = (k, v, cls = '', boxCls = '') => `<div class="prim-cell ${boxCls}"><span class="k">${k}</span><span class="v ${cls}">${v}</span></div>`;
     const parts = [];
+    const buildCompanyAndDilution = () => {
+      const blocks = [];
+      // Company Info Snapshot (auto-populated from live SEC EDGAR + board metadata)
+      const coName = r?.name || m?.name || ed?.companyName || ed?.name || null;
+      const coSic = ed?.sicDescription || r?.indName || m?.indName || r?.secName || m?.secName || null;
+      const hq = ed?.origin?.hq;
+      const hqTxt = hq ? `${hq.flag || '🌐'} ${[hq.city, hq.state || hq.name].filter(Boolean).join(', ')}` : (ed?.origin?.label || (S.edgarPending.has(t) ? 'Checking SEC…' : 'n/a'));
+      const filerTxt = ed?.origin ? (ed.origin.isFpi ? 'Foreign (20-F/6-K)' : 'US Domestic (10-K/Q)') : 'n/a';
+      if (offWatch || S.tiLookup || (ed && !ed.error)) {
+        blocks.push(`<div class="panel ex-card" style="border-left:2px solid #c9b56c">
+          <div class="box-hd"><span class="tt">Company Info</span><span class="sr">${offWatch ? 'Live Lookup' : esc(tier)}</span></div>
+          <div style="font-size:12.5px;font-weight:700;color:#fff;margin-bottom:5px">${esc(coName || (S.edgarPending.has(t) ? `Looking up ${t} on SEC EDGAR…` : t))}</div>
+          <div class="prim-grid tabular">
+            ${cell('Industry / SIC', esc(coSic || 'n/a'))}
+            ${cell('HQ / Origin', esc(hqTxt))}
+            ${cell('Filer Type', esc(filerTxt))}
+            ${cell('Market Cap', capf(cap))}
+          </div>
+        </div>`);
+      }
+
+      // SEC EDGAR & Dilution — Quick Glance + Clickable Ask-EDGAR Style Modal (SC, MC & Off-Watchlist)
+      if (tier === 'SC' || tier === 'MC' || offWatch) {
+        const filings = S.sec?.by?.get(t) || [];
+        let quickGrid = '';
+        if (ed && !ed.error) {
+          const c = ed.cash || {}, o = ed.offering || {};
+          const runwayTxt = c.ocfPositive ? 'CF Positive' : (c.runwayMonths != null ? `${c.runwayMonths} mo` : 'n/a');
+          const needTxt = `${c.cashNeed || 'UNKNOWN'}${c.goingConcern ? ' · GC' : ''}`;
+          const abParts = [o.abilityLevel || 'LOW'];
+          if (o.atmActive) abParts.push('ATM');
+          if (o.babyShelf) abParts.push('Baby');
+          else if (o.latestShelf?.effective) abParts.push('S-3 Eff');
+          else if (o.latestShelf) abParts.push(o.latestShelf.form);
+          const freqTxt = o.raises24m > 0 ? `${o.raises24m} in 24m (${o.lastRaise ? o.lastRaise.ageDays + 'd' : '—'})` : '0 in 24m';
+          const shTxt = o.shares12m?.growthPct12m != null
+            ? `${pct(o.shares12m.growthPct12m, 1)}${o.shares12m.likelyReverseSplit ? ' R/S' : ''}`
+            : 'n/a';
+          quickGrid = `<div class="prim-grid tabular" style="margin-bottom:6px">
+            ${cell('Cash Runway / Need', `${runwayTxt} · ${needTxt}`, riskCls(c.cashNeed))}
+            ${cell('Offering Ability', abParts.join(' · '), riskCls(o.abilityLevel))}
+            ${cell('Offering Freq', freqTxt, riskCls(o.freqLevel))}
+            ${cell('12m Share Chg', shTxt, o.shares12m?.growthPct12m > 15 ? 'risk-hi' : '')}
+          </div>`;
+        } else if (S.edgarPending.has(t)) {
+          quickGrid = `<div class="mu2" style="font-size:11.5px;margin-bottom:6px">Pulling live SEC EDGAR cash runway, shelves &amp; filings…</div>`;
+        }
+
+        let secHtml = filings.length
+          ? filings.slice(0, 2).map((f) => `<a class="sec-link" href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">${esc(f.form)} (${esc(f.filed_date)})</a>`).join(' · ')
+          : `<span class="mu2">No new filings in last 7d scan.</span>`;
+        if (r?.dil) secHtml += `<div style="margin-top:4px;color:#cfd3d8"><b>Verified DB (${esc(r.dil.date)}):</b> ${esc(r.dil.short)}</div>`;
+        if (ed && !ed.error && ed.origin?.flags?.some((f) => f.level === 'high' || f.level === 'warn')) {
+          const topF = ed.origin.flags.find((f) => f.level === 'high') || ed.origin.flags[0];
+          secHtml += `<div style="margin-top:5px;color:${topF.level === 'high' ? '#df858c' : '#d9c578'}"><b>${ed.origin.flag} Origin Flag:</b> ${esc(topF.label)}</div>`;
+        }
+        blocks.push(`<div class="panel ex-card clickable-card" data-open-modal="dilution" style="font-size:12px" title="Click to open full Ask-EDGAR style Dilution & Board profile">
+          <div class="box-hd"><span class="tt">SEC EDGAR &amp; Dilution</span><button type="button" class="edgar-card-btn" data-open-modal="dilution">Full Profile ↗</button></div>
+          ${quickGrid}
+          <div class="subcard" style="line-height:1.4">${secHtml}</div>
+        </div>`);
+      }
+
+      // Live Social Arb & Outside-the-Box Crowd Radar (StockTwits + Reddit + Promo Flags + 1-Click Arb Links)
+      const qSym = encodeURIComponent(t);
+      const arbLinks = `<div class="arb-links">
+        <a class="arb-lnk" href="https://x.com/search?q=%24${qSym}&f=live" target="_blank" rel="noopener noreferrer">X $${esc(t)} Live ↗</a>
+        <a class="arb-lnk" href="https://stocktwits.com/symbol/${qSym}" target="_blank" rel="noopener noreferrer">StockTwits ↗</a>
+        <a class="arb-lnk" href="https://www.reddit.com/search/?q=%24${qSym}+OR+${qSym}+stock&sort=new&t=week" target="_blank" rel="noopener noreferrer">Reddit 7d ↗</a>
+        <a class="arb-lnk" href="https://trends.google.com/trends/explore?date=now%207-d&geo=US&q=${qSym}%20stock" target="_blank" rel="noopener noreferrer">Google Trends ↗</a>
+        <a class="arb-lnk" href="http://openinsider.com/search?q=${qSym}" target="_blank" rel="noopener noreferrer">OpenInsider ↗</a>
+        <a class="arb-lnk" href="https://www.sec.gov/edgar/search/#/q=${qSym}" target="_blank" rel="noopener noreferrer">SEC Full-Text ↗</a>
+      </div>`;
+      let socBody = `<div class="mu2" style="font-size:11.5px">Pulling live StockTwits velocity, Bull/Bear %, Reddit mentions &amp; promo flags…</div>`;
+      if (soc && !soc.error) {
+        const st = soc.stocktwits || {}, rd = soc.reddit;
+        const h52s = fin(r?.h52 ?? m?.h52 ?? dm?.h52);
+        const off52s = price != null && h52s > 0 ? ((price / h52s) - 1) * 100 : null;
+        const beaten = off52s != null && off52s <= -22;
+        const sentP = st.bullPct != null ? (st.bullPct - 50) * 0.65 : 0;
+        const xP = x8 != null ? Math.max(-22, Math.min(22, x8 * 9)) : 0;
+        const velB = st.msgsPerHour != null && st.msgsPerHour >= 25 ? (sentP >= 0 ? 6 : -6) : 0;
+        let scScore = Math.max(0, Math.min(100, Math.round(50 + sentP + xP + velB)));
+        if (beaten && scScore > 64) scScore = 64;
+        const scLbl = beaten && scScore >= 55 ? 'RELIEF BOUNCE' : scScore >= 78 ? 'EXTREME EUPHORIA' : scScore >= 62 ? 'HOT / CROWDED' : scScore <= 22 ? 'EXTREME PANIC' : scScore <= 38 ? 'CAPITULATION' : 'NEUTRAL';
+        const scCls = beaten && scScore >= 55 ? 'warn' : scScore >= 62 ? 'pos' : scScore <= 38 ? 'neg' : 'mu';
+        const flags = (soc.flags || []).slice(0, 2).map((fl) => `<div style="margin-top:4px;font-size:11px;color:${fl.level === 'high' ? '#df858c' : '#d9c578'}"><b>${fl.level === 'high' ? '⚠ HIGH' : '⚠ WATCH'}:</b> ${esc(fl.label)}</div>`).join('');
+        const rdLine = rd ? `<div style="margin-top:4px;font-size:11px;color:#cfd3d8"><b>Reddit 24h:</b> #${rd.rank} · ${rd.mentions} mentions (${rd.surgePct != null ? (rd.surgePct >= 999 ? 'NEW' : pct(rd.surgePct, 0)) : '—'})</div>` : '';
+        const themeLine = st.trendingSummary ? `<div style="margin-top:4px;font-size:11px;color:#cfd3d8;line-height:1.35">${esc(st.trendingSummary)}</div>` : '';
+        const gNews = (soc.news || []).slice(0, 2).map((n) => `<div style="margin-top:3px;font-size:11px"><a class="sec-link" href="${esc(n.url || '#')}" target="_blank" rel="noopener noreferrer" style="color:#cfd5de">${esc(n.title)}</a></div>`).join('');
+        socBody = `<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px">
+            <span class="mu2">Crowd Meter</span><b class="${scCls} tabular">${scScore}/100 · ${scLbl}</b>
+          </div>
+          <div class="arb-track"><div class="arb-needle" style="left:${scScore}%"></div></div>
+          <div class="prim-grid tabular" style="margin-top:6px">
+            ${cell('ST Bull / Bear', st.bullPct != null ? `${st.bullPct}% / ${st.bearPct ?? (100 - st.bullPct)}%` : 'No tags', st.bullPct >= 75 ? 'pos' : st.bullPct != null && st.bullPct <= 30 ? 'neg' : '')}
+            ${cell('Velocity / Watch', `${st.msgsPerHour != null ? st.msgsPerHour + '/hr' : 'n/a'} · ${st.watchers != null ? shf(st.watchers) : '—'}`)}
+          </div>
+          ${st.tagged ? `<div class="arb-bar"><div class="arb-b" style="width:${st.bullPct}%"></div><div class="arb-r" style="width:${100 - st.bullPct}%"></div></div>` : ''}
+          ${rdLine}${flags}${themeLine}${gNews}`;
+      } else if (soc && soc.error) {
+        socBody = `<div class="mu2" style="font-size:11.5px">${esc(soc.error)} — use 1-click checks below:</div>`;
+      }
+      blocks.push(`<div class="panel ex-card" style="border-left:2px solid #a23bc4">
+        <div class="box-hd"><span class="tt">Social Arb &amp; Crowd Radar</span><span class="sr">Live $0/mo</span></div>
+        ${socBody}
+        ${arbLinks}
+      </div>`);
+      return blocks;
+    };
+
+    const prioritizeProfile = offWatch || S.tiLookup || tier === 'SC';
+    if (prioritizeProfile) parts.push(...buildCompanyAndDilution());
 
     // 1. Primitives Card (with Gold 8 EMA + Purple Bollinger Band expansion)
     parts.push(`<div class="panel ex-card">
@@ -1062,47 +1209,8 @@ if (hasDom) {
       </div>`);
     }
 
-    // 6. SEC EDGAR & Dilution — Quick Glance + Clickable Ask-EDGAR Style Modal (SC & MC ONLY, hidden on LC!)
-    if (tier === 'SC' || tier === 'MC') {
-      const filings = S.sec?.by?.get(t) || [];
-      let quickGrid = '';
-      if (ed && !ed.error) {
-        const c = ed.cash || {}, o = ed.offering || {};
-        const runwayTxt = c.ocfPositive ? 'CF Positive' : (c.runwayMonths != null ? `${c.runwayMonths} mo` : 'n/a');
-        const needTxt = `${c.cashNeed || 'UNKNOWN'}${c.goingConcern ? ' · GC' : ''}`;
-        const abParts = [o.abilityLevel || 'LOW'];
-        if (o.atmActive) abParts.push('ATM');
-        if (o.babyShelf) abParts.push('Baby');
-        else if (o.latestShelf?.effective) abParts.push('S-3 Eff');
-        else if (o.latestShelf) abParts.push(o.latestShelf.form);
-        const freqTxt = o.raises24m > 0 ? `${o.raises24m} in 24m (${o.lastRaise ? o.lastRaise.ageDays + 'd' : '—'})` : '0 in 24m';
-        const shTxt = o.shares12m?.growthPct12m != null
-          ? `${pct(o.shares12m.growthPct12m, 1)}${o.shares12m.likelyReverseSplit ? ' R/S' : ''}`
-          : 'n/a';
-        quickGrid = `<div class="prim-grid tabular" style="margin-bottom:6px">
-          ${cell('Cash Runway / Need', `${runwayTxt} · ${needTxt}`, riskCls(c.cashNeed))}
-          ${cell('Offering Ability', abParts.join(' · '), riskCls(o.abilityLevel))}
-          ${cell('Offering Freq', freqTxt, riskCls(o.freqLevel))}
-          ${cell('12m Share Chg', shTxt, o.shares12m?.growthPct12m > 15 ? 'risk-hi' : '')}
-        </div>`;
-      } else if (S.edgarPending.has(t)) {
-        quickGrid = `<div class="mu2" style="font-size:11.5px;margin-bottom:6px">Pulling live SEC EDGAR cash runway, shelves &amp; filings…</div>`;
-      }
-
-      let secHtml = filings.length
-        ? filings.slice(0, 2).map((f) => `<a class="sec-link" href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">${esc(f.form)} (${esc(f.filed_date)})</a>`).join(' · ')
-        : `<span class="mu2">No new filings in last 7d scan.</span>`;
-      if (r?.dil) secHtml += `<div style="margin-top:4px;color:#cfd3d8"><b>Verified DB (${esc(r.dil.date)}):</b> ${esc(r.dil.short)}</div>`;
-      if (tier === 'SC' && ed && !ed.error && ed.origin?.flags?.some((f) => f.level === 'high' || f.level === 'warn')) {
-        const topF = ed.origin.flags.find((f) => f.level === 'high') || ed.origin.flags[0];
-        secHtml += `<div style="margin-top:5px;color:${topF.level === 'high' ? '#df858c' : '#d9c578'}"><b>${ed.origin.flag} Origin Flag:</b> ${esc(topF.label)}</div>`;
-      }
-      parts.push(`<div class="panel ex-card clickable-card" data-open-modal="dilution" style="font-size:12px" title="Click to open full Ask-EDGAR style Dilution & Board profile">
-        <div class="box-hd"><span class="tt">SEC EDGAR &amp; Dilution</span><button type="button" class="edgar-card-btn" data-open-modal="dilution">Full Profile ↗</button></div>
-        ${quickGrid}
-        <div class="subcard" style="line-height:1.4">${secHtml}</div>
-      </div>`);
-    }
+    // 6. SEC EDGAR & Dilution + Social Arb (when not already promoted to top for SC / TI Lookup)
+    if (!prioritizeProfile) parts.push(...buildCompanyAndDilution());
 
     // 7. Recent News Headlines (ALL caps, lazy-loaded per letter shard from ./data/headlines/<shard>.json)
     const hlItems = ensureHeadlines(t);
@@ -1367,7 +1475,7 @@ if (hasDom) {
             </div>
             <div style="display:flex;align-items:center;gap:8px">
               <span id="exRead" class="tabular" style="font-size:12.5px"></span>
-              <input id="tdTick" class="ex-in" maxlength="10" placeholder="Jump…" style="width:66px;text-transform:uppercase" autocomplete="off" spellcheck="false">
+              <input id="tdTick" class="ex-in" maxlength="10" placeholder="TI Link…" title="Trade Ideas External Link target — or type any ticker + Enter for instant Company Info, Dilution & Social Arb" style="width:76px;text-transform:uppercase" autocomplete="off" spellcheck="false">
               <div class="chart-tabs" id="tdTf" role="group" aria-label="Chart timeframe">
                 <button type="button" data-td-tf="2m">2M</button>
                 <button type="button" data-td-tf="10m">10M</button>
@@ -1443,8 +1551,17 @@ if (hasDom) {
     $('exSort').addEventListener('change', (e) => { S.sort = e.target.value; paintTape(); });
     $('exSearch').addEventListener('input', (e) => { S.q = e.target.value.trim(); paintTape(); });
     $('exSearch').addEventListener('keydown', (e) => e.stopPropagation());
-    $('tdTick').addEventListener('keydown', (e) => { if (e.key === 'Enter') { select(e.target.value); e.target.value = ''; } e.stopPropagation(); });
-    $('tdTick').addEventListener('keyup', (e) => e.stopPropagation());
+    const tdTickEl = $('tdTick');
+    tdTickEl.addEventListener('focus', (e) => { try { e.target.select(); } catch {} });
+    tdTickEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const clean = String(e.target.value || '').trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
+        if (clean) activateWatchlistAndSelect(clean);
+        e.target.value = '';
+      }
+      e.stopPropagation();
+    });
+    tdTickEl.addEventListener('keyup', (e) => e.stopPropagation());
     document.addEventListener('keydown', (e) => {
       if (!panelShown($('view-today')) || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
       if (e.key === 'Escape' && S.modalOpen) { S.modalOpen = false; paintModal(); return; }
@@ -1458,9 +1575,86 @@ if (hasDom) {
     });
   }
 
+  function parseUrlTicker() {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const raw = sp.get('ticker') || sp.get('sym') || (window.location.hash.match(/ticker=([A-Za-z0-9.\-]+)/)?.[1] || '');
+      const clean = String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
+      return /^[A-Z][A-Z0-9.\-]{0,9}$/.test(clean) ? clean : null;
+    } catch { return null; }
+  }
+
+  function activateWatchlistAndSelect(sym) {
+    const clean = String(sym || '').trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
+    if (!/^[A-Z][A-Z0-9.\-]{0,9}$/.test(clean)) return;
+    S.tiLookup = true;
+    const todayBtn = document.querySelector('.view-tab[data-view="today"]');
+    if (todayBtn && !todayBtn.classList.contains('active')) todayBtn.click();
+    select(clean, { chart: true });
+    const inp = $('tdTick');
+    if (inp) {
+      inp.placeholder = `TI: ${clean}`;
+      inp.classList.add('ti-flash');
+      setTimeout(() => inp.classList.remove('ti-flash'), 900);
+    }
+    const dos = $('exDossier');
+    if (dos) dos.scrollTop = 0;
+  }
+
   async function boot() {
     const root = $('todayRoot'); if (!root || S.mounted) return;
-    S.mounted = true; build(root); paintAll();
+    S.mounted = true;
+
+    // Single-tab reuse for Trade Ideas "Send to Web" (?ticker=[SYMBOL])
+    const TAB_ID = `t_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const HB_KEY = 'desk_v3_main_hb';
+    const JUMP_KEY = 'desk_v3_jump_ticker';
+    const urlSym = parseUrlTicker();
+    const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('desk_v3_ticker') : null;
+
+    if (urlSym) {
+      let forwarded = false;
+      try {
+        const hb = JSON.parse(window.localStorage.getItem(HB_KEY) || 'null');
+        if (hb && hb.id !== TAB_ID && Date.now() - hb.ts < 6000) {
+          if (bc) bc.postMessage({ type: 'select', ticker: urlSym, from: TAB_ID });
+          window.localStorage.setItem(JUMP_KEY, JSON.stringify({ ticker: urlSym, ts: Date.now(), from: TAB_ID }));
+          forwarded = true;
+        }
+      } catch {}
+      if (forwarded) {
+        try { window.close(); } catch {}
+      }
+      S.sel = urlSym;
+      S.tiLookup = true;
+    }
+
+    // Keep heartbeat alive + listen for Trade Ideas ticker pushes from launcher tabs
+    const pulseHb = () => { try { window.localStorage.setItem(HB_KEY, JSON.stringify({ id: TAB_ID, ts: Date.now() })); } catch {} };
+    pulseHb();
+    setInterval(pulseHb, 2000);
+    if (bc) {
+      bc.onmessage = (ev) => {
+        if (ev?.data?.type === 'select' && ev.data.ticker && ev.data.from !== TAB_ID) {
+          activateWatchlistAndSelect(ev.data.ticker);
+          try { window.focus(); } catch {}
+        }
+      };
+    }
+    window.addEventListener('storage', (ev) => {
+      if (ev.key !== JUMP_KEY || !ev.newValue) return;
+      try {
+        const msg = JSON.parse(ev.newValue);
+        if (msg?.ticker && msg.from !== TAB_ID && Date.now() - msg.ts < 8000) {
+          activateWatchlistAndSelect(msg.ticker);
+          try { window.focus(); } catch {}
+        }
+      } catch {}
+    });
+    window.radarSelectTicker = activateWatchlistAndSelect;
+
+    build(root); paintAll();
+    if (urlSym) activateWatchlistAndSelect(urlSym);
     document.addEventListener('radar:cycle', () => refresh());
     document.addEventListener('radar:charttf', () => { paintTf(); if (panelShown($('view-today'))) paintChart(true); });
     document.addEventListener('radar:view', (e) => { if (e.detail?.view === 'today') refresh({ force: true }); });
