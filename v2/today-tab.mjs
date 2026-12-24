@@ -164,6 +164,128 @@ export function regShoExemptBadges(ticker, idx) {
   const t1Date = regsho?.date || idx.session || null;
   return { regsho, exempt, t1Date, t1Short: t1Date ? shortIsoDate(t1Date) : null, badges };
 }
+export const usdShort = (v) => {
+  v = fin(v);
+  if (v == null) return 'n/a';
+  const a = Math.abs(v), sgv = v < 0 ? '−' : '';
+  if (a >= 1e9) return `${sgv}$${(a / 1e9).toFixed(2)}B`;
+  if (a >= 1e6) return `${sgv}$${(a / 1e6).toFixed(1)}M`;
+  if (a >= 1e3) return `${sgv}$${Math.round(a / 1e3)}K`;
+  return `${sgv}$${Math.round(a)}`;
+};
+export const fmtSignedUsd = (v) => {
+  v = fin(v);
+  if (v == null) return 'n/a';
+  const s = v > 0 ? '+' : v < 0 ? '−' : '';
+  const a = Math.abs(v);
+  if (a >= 1e9) return `${s}$${(a / 1e9).toFixed(2)}B`;
+  if (a >= 1e6) return `${s}$${(a / 1e6).toFixed(1)}M`;
+  if (a >= 1e3) return `${s}$${Math.round(a / 1e3)}K`;
+  return `${s}$${Math.round(a)}`;
+};
+export function indexGamma(doc) {
+  const by = new Map();
+  const list = Array.isArray(doc?.tickers) ? doc.tickers : (Array.isArray(doc?.rows) ? doc.rows : []);
+  for (const row of list) {
+    const sym = String(row?.t ?? row?.ticker ?? '').trim().toUpperCase();
+    if (sym) by.set(sym, row);
+  }
+  return {
+    by,
+    oiAsof: doc?.oi_asof || null,
+    levelsForSession: doc?.levels_for_session || null,
+  };
+}
+export function renderDealerGammaStrip(ticker, tier, gammaIdx) {
+  if (tier !== 'MC' && tier !== 'LC') return '';
+  const sym = String(ticker || '').trim().toUpperCase();
+  if (!sym || !gammaIdx?.by) return '';
+  const row = gammaIdx.by.get(sym);
+  if (!row || row.greeks_ok === false) return '';
+  const cw = fin(row.call_wall);
+  const pw = fin(row.put_wall);
+  const flip = fin(row.flip);
+  const flipDist = fin(row.flip_dist_pct);
+  const netGex = fin(row.net_gex);
+  const oiStamp = gammaIdx.oiAsof ? `OI ${esc(gammaIdx.oiAsof)}` : 'OI n/a';
+  const sessTip = gammaIdx.levelsForSession ? `Levels for ${gammaIdx.levelsForSession} · Dealer assumed long calls / short puts` : 'Dealer assumed long calls / short puts';
+  const gexCls = netGex == null ? '' : (netGex > 0 ? 'gamma-pos' : netGex < 0 ? 'gamma-neg' : '');
+  const flipSub = flip != null && flipDist != null ? `<span class="sub">${esc(pct(flipDist, 1))}</span>` : '';
+  return `<div class="panel ex-card gamma-card" data-dealer-gamma="${esc(sym)}" title="${esc(sessTip)}">
+    <div class="box-hd"><span class="tt">Dealer Gamma</span><span class="sr tabular">${oiStamp}</span></div>
+    <div class="gamma-strip tabular">
+      <div class="gamma-cell"><span class="k">Call Wall</span><span class="v ${cw != null ? 'gamma-pos' : ''}">${esc(px(cw))}</span></div>
+      <div class="gamma-cell"><span class="k">Put Wall</span><span class="v ${pw != null ? 'gamma-neg' : ''}">${esc(px(pw))}</span></div>
+      <div class="gamma-cell"><span class="k">Zero-Gamma Flip</span><span class="v ${flip != null ? 'gamma-flip' : ''}">${esc(px(flip))}</span>${flipSub}</div>
+      <div class="gamma-cell"><span class="k">Net GEX</span><span class="v ${gexCls}">${esc(fmtSignedUsd(netGex))}</span></div>
+    </div>
+  </div>`;
+}
+export function renderOfferingSnippet(snippet) {
+  if (!snippet || typeof snippet !== 'object') return '';
+  const quote = String(snippet.quote || '').trim();
+  if (!quote) return '';
+  const form = String(snippet.form || 'SEC').trim();
+  const filingDate = String(snippet.filingDate || '').trim();
+  const metaLbl = filingDate ? `${form} · ${filingDate}` : form;
+  const safeUrl = /^https?:\/\//i.test(String(snippet.url || '')) ? snippet.url : null;
+  const linkHtml = safeUrl
+    ? `<a class="sec-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(metaLbl)} ↗</a>`
+    : `<span class="mu2">${esc(metaLbl)}</span>`;
+  return `<div class="edgar-excerpt" data-offering-snippet="1">
+    <div class="edgar-exc-hd"><span class="edgar-exc-lbl">SEC Cover Excerpt</span>${linkHtml}</div>
+    <div class="edgar-exc-q">“${esc(quote)}”</div>
+  </div>`;
+}
+export function renderForm4SummaryBar(form4Summary) {
+  if (!form4Summary || typeof form4Summary !== 'object') return '';
+  const win = fin(form4Summary.windowDays) ?? 90;
+  if (form4Summary.fpiExempt === true) {
+    return `<div class="f4-bar tabular" data-form4-summary="fpi"><span class="mu">Form 4 (${win}d):</span> <span class="mu2">n/a (FPI exempt)</span></div>`;
+  }
+  const buyUsd = fin(form4Summary.buyUsd);
+  const buyCount = fin(form4Summary.buyCount);
+  const sellUsd = fin(form4Summary.sellUsd);
+  const sellCount = fin(form4Summary.sellCount);
+  const buyTxt = buyUsd != null ? usdShort(buyUsd) : 'n/a';
+  const buyN = buyCount != null ? String(Math.round(buyCount)) : 'n/a';
+  const sellTxt = sellUsd != null ? usdShort(sellUsd) : 'n/a';
+  const sellN = sellCount != null ? String(Math.round(sellCount)) : 'n/a';
+  const pill10b51 = form4Summary.has10b51 === true
+    ? ` <span class="tag f4-10b51" title="Includes Rule 10b5-1 trading plan filing">10b5-1</span>`
+    : '';
+  return `<div class="f4-bar tabular" data-form4-summary="domestic"><span class="mu">Form 4 (${win}d):</span> <span class="${buyUsd > 0 ? 'f4-buy' : 'mu'}">Buy ${esc(buyTxt)} (${esc(buyN)})</span> <span class="mu2">·</span> <span class="${sellUsd > 0 ? 'f4-sell' : 'mu'}">Sell ${esc(sellTxt)} (${esc(sellN)})</span>${pill10b51}</div>`;
+}
+export function renderForm4Filings(form4Summary) {
+  if (!form4Summary || form4Summary.fpiExempt === true) return '';
+  const filings = Array.isArray(form4Summary.filings) ? form4Summary.filings : [];
+  if (!filings.length) return '';
+  const rows = filings.map((f) => {
+    const buyUsd = fin(f?.buyUsd);
+    const sellUsd = fin(f?.sellUsd);
+    const buyTx = fin(f?.buyTx) ?? 0;
+    const sellTx = fin(f?.sellTx) ?? 0;
+    const buySh = fin(f?.buyShares);
+    const sellSh = fin(f?.sellShares);
+    const pills = [];
+    if (buyTx > 0 || (buyUsd != null && buyUsd > 0)) {
+      const lbl = buyUsd != null && buyUsd > 0 ? usdShort(buyUsd) : (buySh != null && buySh > 0 ? `${shf(buySh)} sh` : 'Buy');
+      pills.push(`<span class="tag f4-pill-buy">P ${esc(lbl)}</span>`);
+    }
+    if (sellTx > 0 || (sellUsd != null && sellUsd > 0)) {
+      const lbl = sellUsd != null && sellUsd > 0 ? usdShort(sellUsd) : (sellSh != null && sellSh > 0 ? `${shf(sellSh)} sh` : 'Sell');
+      pills.push(`<span class="tag f4-pill-sell">S ${esc(lbl)}</span>`);
+    }
+    if (!pills.length) pills.push(`<span class="mu2">Non-P/S</span>`);
+    if (f?.is10b51 === true) pills.push(`<span class="tag f4-10b51">10b5-1</span>`);
+    const safeUrl = /^https?:\/\//i.test(String(f?.url || '')) ? f.url : null;
+    const link = safeUrl
+      ? `<a class="sec-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Form ${esc(f?.form || '4')} ↗</a>`
+      : `<span class="mu2">Form ${esc(f?.form || '4')}</span>`;
+    return `<tr><td class="tabular mu2">${esc(f?.date || 'n/a')}</td><td><b style="color:#fff">${esc(f?.owner || 'Unknown')}</b></td><td class="mu">${esc(f?.title || f?.role || '—')}</td><td><div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">${pills.join('')}</div></td><td>${link}</td></tr>`;
+  }).join('');
+  return `<table class="ex-mtable" data-form4-filings="1"><thead><tr><th>Date</th><th>Insider</th><th>Title</th><th>Open-Market P/S</th><th>Filing</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
 export function todayTrueRange(bar, prevClose, p) { if (!bar || !(prevClose > 0) || fin(bar.h) == null || fin(bar.l) == null) return null; const h = p != null ? Math.max(bar.h, p) : bar.h, l = p != null ? Math.min(bar.l, p) : bar.l; return Math.max(h - l, Math.abs(h - prevClose), Math.abs(l - prevClose)); }
 export function sessionBar(dBars, sessionDate) { const bars = dBars || []; const i = bars.findIndex((b) => dayKey(b.t) === sessionDate); if (i < 0) return null; return { h: bars[i].h, l: bars[i].l, c: bars[i].c, prevC: i > 0 ? bars[i - 1].c : null, day: sessionDate }; }
 export function liveReading(r, live, overlay, bar = null) {
@@ -446,6 +568,25 @@ const CSS = `
 #view-today .arb-lnk { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 3px; border: 1px solid #2b313d; background: #14171c; color: #cfd5de; font-size: 10.5px; font-weight: 600; text-decoration: none; }
 #view-today .arb-lnk:hover { border-color: #c9b56c; color: #c9b56c; }
 #view-today .ti-flash { border-color: #c9b56c !important; box-shadow: 0 0 0 1px rgba(201, 181, 108, 0.35); }
+#view-today .gamma-card { padding: 8px 10px; }
+#view-today .gamma-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+#view-today .gamma-cell { background: #14171c; border: 1px solid #22262f; border-radius: 4px; padding: 5px 6px; min-width: 0; }
+#view-today .gamma-cell .k { display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.03em; color: #8d949e; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-today .gamma-cell .v { display: block; font-size: 11.5px; font-weight: 700; color: #e6e8ec; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+#view-today .gamma-cell .sub { display: block; font-size: 10px; color: #9aa1a9; margin-top: 1px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+#view-today .gamma-pos { color: #26c16a !important; }
+#view-today .gamma-neg { color: #f23645 !important; }
+#view-today .gamma-flip { color: #ff9800 !important; }
+#view-today .edgar-excerpt { margin-top: 6px; padding: 6px 8px; background: #0f1217; border: 1px solid #252b35; border-left: 2px solid #ff9800; border-radius: 4px; font-size: 11px; line-height: 1.4; }
+#view-today .edgar-exc-hd { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+#view-today .edgar-exc-lbl { color: #ff9800; font-weight: 700; }
+#view-today .edgar-exc-q { color: #d8dce2; font-style: italic; }
+#view-today .f4-bar { margin-top: 6px; padding: 5px 7px; background: #14171c; border: 1px solid #22262f; border-radius: 4px; font-size: 11px; line-height: 1.4; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+#view-today .f4-buy { color: #26c16a; font-weight: 700; }
+#view-today .f4-sell { color: #f23645; font-weight: 700; }
+#view-today .f4-10b51 { background: #1a1e26; border-color: #3a4250; color: #9aa8bd; font-size: 9.5px; letter-spacing: 0.02em; }
+#view-today .f4-pill-buy { background: rgba(38,193,106,0.14); border-color: rgba(38,193,106,0.45); color: #26c16a; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+#view-today .f4-pill-sell { background: rgba(242,54,69,0.14); border-color: rgba(242,54,69,0.45); color: #f23645; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 @media (max-width: 1180px) {
   #view-today .ex-shell { height: auto; overflow: visible; }
@@ -460,7 +601,7 @@ if (hasDom) {
   const S = {
     loaded: false, sys: 'SC', side: 'ALL', sort: 'absX', q: '', floor1M: false, mlFull: true, sel: null,
     activeGroupId: null, rotOpen: false, rotGroups: [],
-    mr: null, enrich: null, cons: null, econ: null, spreads: null, sec: null, halts: null, bg: null, themes: null, regshoEx: null,
+    mr: null, enrich: null, cons: null, econ: null, spreads: null, sec: null, halts: null, bg: null, themes: null, regshoEx: null, gamma: null, gammaPromise: null,
     rows: [], mlUniverse: [], live: new Map(), news: [], das: undefined,
     sqCache: new Map(), sqPending: new Set(), sqActiveDate: null, pendingFocusDate: null,
     edgarCache: new Map(), edgarPending: new Set(), socialCache: new Map(), socialPending: new Set(),
@@ -632,15 +773,14 @@ if (hasDom) {
     }).finally(() => { S.sqPending.delete(t); });
   }
 
-  const usdShort = (v) => {
-    v = fin(v);
-    if (v == null) return 'n/a';
-    const a = Math.abs(v), sgv = v < 0 ? '−' : '';
-    if (a >= 1e9) return `${sgv}$${(a / 1e9).toFixed(2)}B`;
-    if (a >= 1e6) return `${sgv}$${(a / 1e6).toFixed(1)}M`;
-    if (a >= 1e3) return `${sgv}$${Math.round(a / 1e3)}K`;
-    return `${sgv}$${Math.round(a)}`;
-  };
+  function ensureGamma() {
+    if (S.gamma || S.gammaPromise) return S.gamma;
+    S.gammaPromise = fetchJson('./data/gamma.json')
+      .then((j) => { S.gamma = indexGamma(j); if (S.sel) paintCenterAndDossier(); })
+      .catch(() => { S.gamma = indexGamma(null); });
+    return null;
+  }
+
   const riskCls = (lvl) => {
     const s = String(lvl || '').toUpperCase();
     if (s.startsWith('HIGH')) return 'risk-hi';
@@ -1093,10 +1233,14 @@ if (hasDom) {
           const topF = ed.origin.flags.find((f) => f.level === 'high') || ed.origin.flags[0];
           secHtml += `<div style="margin-top:5px;color:${topF.level === 'high' ? '#df858c' : '#d9c578'}"><b>${ed.origin.flag} Origin Flag:</b> ${esc(topF.label)}</div>`;
         }
+        const snippetHtml = ed && !ed.error ? renderOfferingSnippet(ed.offeringSnippet) : '';
+        const form4BarHtml = ed && !ed.error ? renderForm4SummaryBar(ed.form4Summary) : '';
         blocks.push(`<div class="panel ex-card clickable-card" data-open-modal="dilution" style="font-size:12px" title="Click to open full Ask-EDGAR style Dilution & Board profile">
           <div class="box-hd"><span class="tt">SEC EDGAR &amp; Dilution</span><button type="button" class="edgar-card-btn" data-open-modal="dilution">Full Profile ↗</button></div>
           ${quickGrid}
           <div class="subcard" style="line-height:1.4">${secHtml}</div>
+          ${snippetHtml}
+          ${form4BarHtml}
         </div>`);
       }
 
@@ -1256,7 +1400,7 @@ if (hasDom) {
       </div>`);
     }
 
-    // 4. Earnings & Options Implied Move (Block #2 — MC & LC ONLY)
+    // 4. Earnings & Options Implied Move + Compact Dealer Gamma Strip (Block #2 — MC & LC ONLY)
     if (tier === 'MC' || tier === 'LC') {
       const ne = nextEarnings(t, S.cons);
       const sp = ((S.spreads || {}).earnings || []).find((e) => String(e.ticker || '').toUpperCase() === t);
@@ -1268,6 +1412,9 @@ if (hasDom) {
           ${cell('Implied / Past', `${sp?.implied_move_pct != null ? '±' + sp.implied_move_pct.toFixed(1) + '%' : '—'} / ${sp?.mean_abs_pct != null ? '±' + sp.mean_abs_pct.toFixed(1) + '%' : '—'}`)}
         </div>
       </div>`);
+      ensureGamma();
+      const gammaStripHtml = renderDealerGammaStrip(t, tier, S.gamma);
+      if (gammaStripHtml) parts.push(gammaStripHtml);
     }
 
     // 5. Halt & Volatility Context + Last 5 Squeezes (clickable dates jump chart right to that squeeze — SC ONLY)
@@ -1413,12 +1560,19 @@ if (hasDom) {
         ? `<div class="subcard" style="font-size:12px">${o.formerNames.map((fn) => `<div style="padding:2px 0"><b style="color:#e6e8ec">${esc(fn.name)}</b> <span class="mu2">(${esc(String(fn.from || '').slice(0, 10))} → ${esc(String(fn.to || '').slice(0, 10))})</span></div>`).join('')}</div>`
         : `<div class="subcard mu2">No prior corporate names on record.</div>`;
 
+      const form4BarHtml = renderForm4SummaryBar(ed.form4Summary);
+      const form4FilingsHtml = renderForm4Filings(ed.form4Summary);
+      const form4Section = form4BarHtml
+        ? `<div><div class="box-hd"><span class="tt">Form 4 Open-Market Activity</span><span class="sr">Code P / S only</span></div>${form4BarHtml}${form4FilingsHtml ? `<div style="margin-top:6px">${form4FilingsHtml}</div>` : ''}</div>`
+        : '';
+
       body.innerHTML = `
         <div class="ex-mgrid2">
           <div class="ex-mtile"><span class="k">Listed Headquarters (SEC Business Address)</span><div class="v">${esc(hq.flag || '🌐')} ${esc(hq.name || 'Unknown')}</div><span class="s">${esc([hq.street, hq.city, hq.state, hq.zip].filter(Boolean).join(', ') || 'No address on file')}${hq.phone ? ' · Phone: ' + esc(hq.phone) : ''}</span></div>
           <div class="ex-mtile"><span class="k">Jurisdiction of Incorporation</span><div class="v">${esc(inc.flag || '🌐')} ${esc(inc.name || 'Unknown')}</div><span class="s">${o.isFpi ? 'Foreign Private Issuer (20-F / 6-K)' : 'US Domestic Filer (10-K / 10-Q)'}${o.prcHkVieDisclosure ? ' · PRC/HK/VIE Ops Disclosed' : ''}</span></div>
         </div>
         <div><div class="box-hd"><span class="tt">Suspicious / Hidden-Origin Checks</span><span class="sr">Objective SEC facts</span></div>${flagsHtml}</div>
+        ${form4Section}
         <div><div class="box-hd"><span class="tt">Officers &amp; Board of Directors (${insiders.length})</span><span class="sr">SEC Form 3/4/5 &amp; Filings</span></div>${insTable}</div>
         <div><div class="box-hd"><span class="tt">Former Corporate Names</span><span class="sr">Shell / Rebrand history</span></div>${formerHtml}</div>`;
       return;
@@ -1462,6 +1616,8 @@ if (hasDom) {
           </div>
         </div>
       </div>
+      ${renderOfferingSnippet(ed.offeringSnippet)}
+      ${renderForm4SummaryBar(ed.form4Summary)}
       <div>
         <div class="box-hd"><span class="tt">24-Month Dilution Filing Timeline (${(o.filings || []).length})</span><span class="sr">424B · S-3/F-3 · S-1/F-1 · EFFECT · 8-K 3.02</span></div>
         ${filingsHtml}
