@@ -100,6 +100,70 @@ export function indexHalts(doc) {
   for (const r of doc?.rows || []) { const t = String(r?.symbol || '').toUpperCase(); if (!t) continue; if (!by.has(t)) by.set(t, []); by.get(t).push(r); }
   return { by, asofMt: doc?.asof_mt || null, count: doc?.count || 0 };
 }
+export function indexRegShoExempt(doc) {
+  const regsho = new Map();
+  for (const [k, v] of Object.entries(doc?.regsho || {})) {
+    const t = String(k || '').trim().toUpperCase();
+    if (t && v) regsho.set(t, v);
+  }
+  const exempt = new Map();
+  for (const [k, v] of Object.entries(doc?.exempt || {})) {
+    const t = String(k || '').trim().toUpperCase();
+    if (t && v) exempt.set(t, v);
+  }
+  return {
+    regsho,
+    exempt,
+    session: doc?.session || null,
+    builtMt: doc?.built_mt || null,
+    counts: doc?.counts || { regsho_total: regsho.size, exempt_spikes: exempt.size, both: 0 },
+  };
+}
+function shortIsoDate(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return 'T+1';
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
+export function regShoExemptBadges(ticker, idx) {
+  const sym = String(ticker || '').trim().toUpperCase();
+  if (!sym || !idx) return { regsho: null, exempt: null, t1Date: null, t1Short: null, badges: [] };
+  const regsho = idx.regsho?.get(sym) || null;
+  const exempt = idx.exempt?.get(sym) || null;
+  const badges = [];
+  if (regsho) {
+    const dt = regsho.date || idx.session || null;
+    const dtS = dt ? shortIsoDate(dt) : 'T+1';
+    const ex = regsho.ex || 'US Exchange';
+    badges.push({
+      kind: 'REG_SHO',
+      label: 'REG SHO',
+      shortLabel: 'REG SHO',
+      cls: 'regsho',
+      t1Date: dt,
+      title: `Reg SHO Threshold Security · ${ex}${regsho.rule3210 ? ' · Rule 3210' : ''} · T+1 ${dtS}${dt ? ` (${dt})` : ''}`,
+    });
+  }
+  if (exempt) {
+    const dt = idx.session || null;
+    const dtS = dt ? shortIsoDate(dt) : 'T+1';
+    const pctVal = fin(exempt.pct);
+    const volVal = fin(exempt.vol);
+    const totVal = fin(exempt.tot);
+    const ratioVal = fin(exempt.ratio);
+    const avg20Val = fin(exempt.avg20);
+    const pctTxt = pctVal != null ? `${pctVal.toFixed(1)}%` : 'spike';
+    const ratioTxt = ratioVal != null ? ` · ${ratioVal.toFixed(1)}× 20d avg (${shf(avg20Val)} sh)` : '';
+    badges.push({
+      kind: 'EXEMPT_SPIKE',
+      label: `EXEMPT SPIKE · ${pctTxt}`,
+      shortLabel: 'EXEMPT',
+      cls: 'exempt',
+      t1Date: dt,
+      title: `FINRA Short Exempt Spike · ${pctTxt} of vol (${shf(volVal)} / ${shf(totVal)} sh)${ratioTxt} · T+1 ${dtS}${dt ? ` (${dt})` : ''}`,
+    });
+  }
+  const t1Date = regsho?.date || idx.session || null;
+  return { regsho, exempt, t1Date, t1Short: t1Date ? shortIsoDate(t1Date) : null, badges };
+}
 export function todayTrueRange(bar, prevClose, p) { if (!bar || !(prevClose > 0) || fin(bar.h) == null || fin(bar.l) == null) return null; const h = p != null ? Math.max(bar.h, p) : bar.h, l = p != null ? Math.min(bar.l, p) : bar.l; return Math.max(h - l, Math.abs(h - prevClose), Math.abs(l - prevClose)); }
 export function sessionBar(dBars, sessionDate) { const bars = dBars || []; const i = bars.findIndex((b) => dayKey(b.t) === sessionDate); if (i < 0) return null; return { h: bars[i].h, l: bars[i].l, c: bars[i].c, prevC: i > 0 ? bars[i - 1].c : null, day: sessionDate }; }
 export function liveReading(r, live, overlay, bar = null) {
@@ -317,6 +381,8 @@ const CSS = `
 #view-today .tag.sec { background: #1d1b15; border-color: #4a4226; color: #c9b56c; }
 #view-today .tag.bb { background: rgba(113,30,127,0.18); border-color: rgba(113,30,127,0.52); color: var(--bb-purple-hi); }
 #view-today .tag.ema { background: rgba(201,140,50,0.14); border-color: rgba(201,140,50,0.42); color: var(--ema-gold); }
+#view-today .tag.regsho { background: #1c181a; border-color: #5c353a; color: #df8c93; letter-spacing: 0.02em; }
+#view-today .tag.exempt { background: #1b1a15; border-color: #594c26; color: #d6bf72; letter-spacing: 0.02em; }
 #view-today .ex-sel, #view-today .ex-in {
   background: #15181e; border: 1px solid #2c313a; color: #e6e8ec; border-radius: 4px;
   padding: 3px 7px; font-size: 11.5px; outline: none; font-family: inherit;
@@ -394,7 +460,7 @@ if (hasDom) {
   const S = {
     loaded: false, sys: 'SC', side: 'ALL', sort: 'absX', q: '', floor1M: false, mlFull: true, sel: null,
     activeGroupId: null, rotOpen: false, rotGroups: [],
-    mr: null, enrich: null, cons: null, econ: null, spreads: null, sec: null, halts: null, bg: null, themes: null,
+    mr: null, enrich: null, cons: null, econ: null, spreads: null, sec: null, halts: null, bg: null, themes: null, regshoEx: null,
     rows: [], mlUniverse: [], live: new Map(), news: [], das: undefined,
     sqCache: new Map(), sqPending: new Set(), sqActiveDate: null, pendingFocusDate: null,
     edgarCache: new Map(), edgarPending: new Set(), socialCache: new Map(), socialPending: new Set(),
@@ -430,6 +496,7 @@ if (hasDom) {
       ['bg', './data/breadth-groups.json'],
       ['themes', './data/themes-matrix.json'],
       ['shortInt', './data/short-interest.json', (j) => new Map((j?.rows || []).map((r) => [String(r.ticker || '').toUpperCase(), r]))],
+      ['regshoEx', './data/regsho-exempt.json', (j) => indexRegShoExempt(j)],
     ];
     await Promise.all(jobs.map(async ([key, path, fn]) => {
       try { const j = await fetchJson(path); S[key] = fn ? fn(j) : j; } catch {}
@@ -852,6 +919,8 @@ if (hasDom) {
       const secTag = filings.length
         ? `<span class="tag sec" style="margin-left:4px">${esc(filings[0].form)}</span>`
         : (showDil && r.dil ? `<span class="tag" style="margin-left:4px">DIL</span>` : '');
+      const rsEx = regShoExemptBadges(r.t, S.regshoEx);
+      const rsExTags = rsEx.badges.map((b) => `<span class="tag ${b.cls}" style="margin-left:4px" title="${esc(b.title)}">${esc(b.shortLabel)}</span>`).join('');
       const thinTag = r.thin ? `<span class="tag" style="margin-left:4px;color:#cf8c91">&lt;1M</span>` : '';
       const subBits = [];
       if (r.streakLbl && r.streakLbl !== '—') subBits.push(`<span class="${r.side === 'down' ? 'stk-dn' : r.side === 'up' ? 'stk-up' : ''}">${esc(r.streakLbl)}</span>`);
@@ -860,7 +929,7 @@ if (hasDom) {
       if (!subBits.length) subBits.push(`${esc(r.secName || r.tier)} · ${capf(r.cap)}`);
       return `<div class="tape-row ${r.ext ? 'gold-row' : ''} ${r.t === S.sel ? 'sel-row' : ''}" data-t="${r.t}" tabindex="-1">
         <div>
-          <b style="color:#fff">${r.t}</b>${secTag}${thinTag}
+          <b style="color:#fff">${r.t}</b>${secTag}${rsExTags}${thinTag}
           <div class="mu2" style="font-size:11px;margin-top:2px">${subBits.join(' · ')}</div>
         </div>
         <div style="text-align:right">
@@ -932,6 +1001,17 @@ if (hasDom) {
         origEl.title = 'Checking SEC EDGAR origin & board…';
       } else {
         origEl.hidden = true;
+      }
+    }
+    const rsEx = regShoExemptBadges(t, S.regshoEx);
+    const rsExEl = $('exRegShoBadges');
+    if (rsExEl) {
+      if (rsEx.badges.length) {
+        rsExEl.hidden = false;
+        rsExEl.innerHTML = rsEx.badges.map((b) => `<span class="tag ${b.cls}" title="${esc(b.title)}">${esc(b.label)}</span>`).join('');
+      } else {
+        rsExEl.hidden = true;
+        rsExEl.innerHTML = '';
       }
     }
     if ($('exName')) $('exName').textContent = r?.name || m?.name || ed?.companyName || ed?.name || '';
@@ -1139,6 +1219,20 @@ if (hasDom) {
     const siPct = fin(si?.short_pct_of_float);
     const dtc = fin(si?.days_to_cover);
     const siCls = siPct != null ? (siPct >= 20 ? 'ema-c' : siPct >= 10 ? 'warn' : '') : '';
+    let rsExSub = '';
+    if (rsEx.badges.length) {
+      const bits = [];
+      if (rsEx.regsho) bits.push(`<span class="tag regsho" title="${esc(rsEx.badges.find((b) => b.kind === 'REG_SHO')?.title || '')}">REG SHO</span> <span class="mu">${esc(rsEx.regsho.ex || 'Threshold')}</span>`);
+      if (rsEx.exempt) {
+        const ex = rsEx.exempt;
+        const exTitle = rsEx.badges.find((b) => b.kind === 'EXEMPT_SPIKE')?.title || '';
+        bits.push(`<span class="tag exempt" title="${esc(exTitle)}">EXEMPT SPIKE</span> <b style="color:#e6e8ec">${ex.pct != null ? ex.pct.toFixed(1) + '%' : '—'}</b> <span class="mu2">(${shf(ex.vol)} sh${ex.ratio != null ? ` · ${ex.ratio.toFixed(1)}× 20d` : ''})</span>`);
+      }
+      rsExSub = `<div class="subcard tabular" style="margin-top:6px;font-size:11px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;line-height:1.45">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">${bits.join('')}</div>
+        <span class="mu2" style="font-size:10.5px">T+1 ${esc(rsEx.t1Short || 'n/a')}</span>
+      </div>`;
+    }
     parts.push(`<div class="panel ex-card">
       <div class="box-hd"><span class="tt">52-Week Range &amp; Short Interest</span><span class="sr">${si?.settlement_date ? 'SI ' + esc(si.settlement_date) : 'Own range'}</span></div>
       <div class="prim-grid tabular">
@@ -1147,6 +1241,7 @@ if (hasDom) {
         ${cell('Short % Float', siPct != null ? `${siPct.toFixed(1)}%` : 'n/a', siCls)}
         ${cell('Days to Cover', dtc != null ? `${dtc.toFixed(1)}d` : 'n/a', dtc != null && dtc >= 5 ? 'warn' : '')}
       </div>
+      ${rsExSub}
     </div>`);
 
     // Live Nasdaq Halt Alert (ALL caps — only shown if halted in current halts.json feed)
@@ -1471,6 +1566,7 @@ if (hasDom) {
               <b id="exSym" style="font-size:17px;color:#fff">—</b>
               <span id="exTier" class="tag"></span>
               <button type="button" id="exOriginPill" class="orig-pill" hidden></button>
+              <span id="exRegShoBadges" style="display:inline-flex;align-items:center;gap:4px" hidden></span>
               <span id="exName" class="mu" style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
             </div>
             <div style="display:flex;align-items:center;gap:8px">
