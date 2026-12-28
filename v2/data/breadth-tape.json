@@ -1,33 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T02:32:00.510Z",
+  "generated_at": "2026-12-28T21:36:37.458Z",
   "breadth": {
     "source": "monster_day_breadth",
     "definition": "Daily entries beyond the calibrated 8EMA extension band in the mid/large-cap study universe.",
     "status": "current",
-    "as_of": "2026-12-25",
-    "expected_session": "2026-12-25",
+    "as_of": "2026-12-28",
+    "expected_session": "2026-12-28",
     "rows": [
-      {
-        "et_date": "2026-10-05",
-        "above": 83,
-        "below": 20,
-        "side_max": 83,
-        "side_max_side": "ABOVE",
-        "total": 103,
-        "universe_evaluated": 2093,
-        "universe_warm": 2092,
-        "themes_burning": 3,
-        "theme_names": [
-          "Cooling",
-          "Tariff Win",
-          "Fintech"
-        ],
-        "percentile_reached": 50,
-        "monster": false,
-        "trigger_kind": null,
-        "measured_at": "2026-10-05T20:05:03.945+00:00"
-      },
       {
         "et_date": "2026-10-06",
         "above": 79,
@@ -1173,6 +1153,26 @@
         "monster": false,
         "trigger_kind": null,
         "measured_at": "2026-12-25T21:05:03.503+00:00"
+      },
+      {
+        "et_date": "2026-12-28",
+        "above": 9,
+        "below": 4,
+        "side_max": 9,
+        "side_max_side": "ABOVE",
+        "total": 13,
+        "universe_evaluated": 2067,
+        "universe_warm": 2065,
+        "themes_burning": 3,
+        "theme_names": [
+          "Oil Shock",
+          "Oil Tanker Freight Squeeze",
+          "Rare Earths"
+        ],
+        "percentile_reached": null,
+        "monster": false,
+        "trigger_kind": null,
+        "measured_at": "2026-12-28T21:00:24.432+00:00"
       }
     ]
   },
@@ -1181,7 +1181,7 @@
     "definition": "Distinct RTH HOD/LOD re-anchors after the opening session anchor; delayed board rail, not a market-wide execution feed.",
     "status": "stale",
     "as_of": "2026-12-22",
-    "expected_session": "2026-12-25",
+    "expected_session": "2026-12-28",
     "et_date": "2026-12-22",
     "latest_bar": "2026-12-22T20:44:00.000Z",
     "median_lag_sec": 881,
@@ -1688,11 +1688,10 @@
   "calendar": {
     "definition": "Official U.S. macro release schedules plus the existing Finnhub-backed theme-member earnings calendar.",
     "window": {
-      "from": "2026-12-23T02:32:00.510Z",
-      "to": "2027-02-09T02:32:00.510Z"
+      "from": "2026-12-25T21:36:37.458Z",
+      "to": "2027-02-11T21:36:37.458Z"
     },
     "sources": [
-      "BEA",
       "BLS",
       "finnhub",
       "Federal Reserve"
@@ -1701,12 +1700,12 @@
       {
         "source": "BLS",
         "mode": "last_verified",
-        "verified_at": "2026-12-25T17:52:37.724Z"
+        "verified_at": "2026-12-26T02:32:00.510Z"
       },
       {
         "source": "BEA",
         "mode": "live",
-        "verified_at": "2026-12-26T02:32:00.510Z"
+        "verified_at": "2026-12-28T21:36:37.458Z"
       },
       {
         "source": "Federal Reserve",
@@ -1715,20 +1714,6 @@
       }
     ],
     "events": [
-      {
-        "starts_at": "2026-12-23T08:30:00-05:00",
-        "kind": "MACRO",
-        "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
-        "source": "BEA",
-        "source_url": "https://www.bea.gov/news/schedule/full"
-      },
-      {
-        "starts_at": "2026-12-23T08:30:00-05:00",
-        "kind": "MACRO",
-        "title": "Personal Income and Outlays, November 2026",
-        "source": "BEA",
-        "source_url": "https://www.bea.gov/news/schedule/full"
-      },
       {
         "starts_at": "2027-01-05T10:00:00-05:00",
         "kind": "MACRO",
@@ -1835,11 +1820,151 @@
         "surprise_pct": null
       },
       {
+        "starts_at": "2027-01-25T12:00:00-05:00",
+        "kind": "EARNINGS",
+        "title": "STX earnings",
+        "ticker": "STX",
+        "themes": [
+          "Memory"
+        ],
+        "session": null,
+        "source": "finnhub",
+        "eps_estimate": 9.3697,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-25T16:05:00-05:00",
+        "kind": "EARNINGS",
+        "title": "NOC earnings",
+        "ticker": "NOC",
+        "themes": [
+          "Defense"
+        ],
+        "session": "AMC",
+        "source": "finnhub",
+        "eps_estimate": 8.0238,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-25T16:05:00-05:00",
+        "kind": "EARNINGS",
+        "title": "NUE earnings",
+        "ticker": "NUE",
+        "themes": [
+          "Tariff Win"
+        ],
+        "session": "AMC",
+        "source": "finnhub",
+        "eps_estimate": 6.4742,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-26T12:00:00-05:00",
+        "kind": "EARNINGS",
+        "title": "LRCX earnings",
+        "ticker": "LRCX",
+        "themes": [
+          "Memory"
+        ],
+        "session": null,
+        "source": "finnhub",
+        "eps_estimate": 2.3881,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-26T16:05:00-05:00",
+        "kind": "EARNINGS",
+        "title": "GD earnings",
+        "ticker": "GD",
+        "themes": [
+          "Defense"
+        ],
+        "session": "AMC",
+        "source": "finnhub",
+        "eps_estimate": 4.6932,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-27T07:00:00-05:00",
+        "kind": "EARNINGS",
+        "title": "GEV earnings",
+        "ticker": "GEV",
+        "themes": [
+          "Grid and Power Equipment"
+        ],
+        "session": "BMO",
+        "source": "finnhub",
+        "eps_estimate": 6.8676,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-27T12:00:00-05:00",
+        "kind": "EARNINGS",
+        "title": "SNDK earnings",
+        "ticker": "SNDK",
+        "themes": [
+          "Memory"
+        ],
+        "session": null,
+        "source": "finnhub",
+        "eps_estimate": 7.2562,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-27T12:00:00-05:00",
+        "kind": "EARNINGS",
+        "title": "WDC earnings",
+        "ticker": "WDC",
+        "themes": [
+          "Memory"
+        ],
+        "session": null,
+        "source": "finnhub",
+        "eps_estimate": 5.9314,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
         "starts_at": "2027-01-27T14:00:00-05:00",
         "kind": "MACRO",
         "title": "FOMC decision",
         "source": "Federal Reserve",
         "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      },
+      {
+        "starts_at": "2027-01-27T16:05:00-05:00",
+        "kind": "EARNINGS",
+        "title": "LMT earnings",
+        "ticker": "LMT",
+        "themes": [
+          "Defense"
+        ],
+        "session": "AMC",
+        "source": "finnhub",
+        "eps_estimate": 8.2994,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-27T16:05:00-05:00",
+        "kind": "EARNINGS",
+        "title": "STLD earnings",
+        "ticker": "STLD",
+        "themes": [
+          "Tariff Win"
+        ],
+        "session": "AMC",
+        "source": "finnhub",
+        "eps_estimate": 5.8236,
+        "eps_actual": null,
+        "surprise_pct": null
       },
       {
         "starts_at": "2027-01-29T08:30:00-05:00",
@@ -2171,6 +2296,69 @@
         "session": null,
         "market_cap": null,
         "eps_estimate": null
+      },
+      {
+        "ticker": "AMPG",
+        "report_date": "2027-01-04",
+        "session": "AMC",
+        "market_cap": 100346582.58,
+        "eps_estimate": -0.0918
+      },
+      {
+        "ticker": "ANGO",
+        "report_date": "2027-01-04",
+        "session": null,
+        "market_cap": 640238705.61,
+        "eps_estimate": -0.0663
+      },
+      {
+        "ticker": "EAD",
+        "report_date": "2027-01-04",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "ERC",
+        "report_date": "2027-01-04",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "GLV",
+        "report_date": "2027-01-04",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "NMI",
+        "report_date": "2027-01-04",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "NMZ",
+        "report_date": "2027-01-04",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "NOBH",
+        "report_date": "2027-01-04",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "SRAX",
+        "report_date": "2027-01-04",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
       }
     ]
   },
@@ -2186,6 +2374,117 @@
             "report_date": "2027-01-13",
             "session": null,
             "eps_estimate": 0.1224,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          }
+        ]
+      },
+      {
+        "name": "Defense",
+        "events": [
+          {
+            "ticker": "NOC",
+            "report_date": "2027-01-25",
+            "session": "AMC",
+            "eps_estimate": 8.0238,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          },
+          {
+            "ticker": "GD",
+            "report_date": "2027-01-26",
+            "session": "AMC",
+            "eps_estimate": 4.6932,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          },
+          {
+            "ticker": "LMT",
+            "report_date": "2027-01-27",
+            "session": "AMC",
+            "eps_estimate": 8.2994,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          }
+        ]
+      },
+      {
+        "name": "Grid and Power Equipment",
+        "events": [
+          {
+            "ticker": "GEV",
+            "report_date": "2027-01-27",
+            "session": "BMO",
+            "eps_estimate": 6.8676,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          }
+        ]
+      },
+      {
+        "name": "Memory",
+        "events": [
+          {
+            "ticker": "STX",
+            "report_date": "2027-01-25",
+            "session": null,
+            "eps_estimate": 9.3697,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          },
+          {
+            "ticker": "LRCX",
+            "report_date": "2027-01-26",
+            "session": null,
+            "eps_estimate": 2.3881,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          },
+          {
+            "ticker": "SNDK",
+            "report_date": "2027-01-27",
+            "session": null,
+            "eps_estimate": 7.2562,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          },
+          {
+            "ticker": "WDC",
+            "report_date": "2027-01-27",
+            "session": null,
+            "eps_estimate": 5.9314,
             "eps_actual": null,
             "surprise_pct": null,
             "status": "SCHEDULED",
@@ -2242,6 +2541,37 @@
             "status": "SCHEDULED",
             "source": "finnhub",
             "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          },
+          {
+            "ticker": "NUE",
+            "report_date": "2027-01-25",
+            "session": "AMC",
+            "eps_estimate": 6.4742,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          },
+          {
+            "ticker": "STLD",
+            "report_date": "2027-01-27",
+            "session": "AMC",
+            "eps_estimate": 5.8236,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [
+              {
+                "headline": "Virginia Credit Union Commits $100,000 to Support Roanoke County Career and Technology Center",
+                "source": "GlobeNewswire Inc.",
+                "published_at": "2026-12-22T11:00:00+00:00",
+                "source_tier": 1
+              }
+            ],
             "transcript_status": "UNAVAILABLE"
           }
         ]
