@@ -1,34 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T04:20:47.116Z",
+  "generated_at": "2026-12-29T18:58:10.133Z",
   "breadth": {
     "source": "monster_day_breadth",
     "definition": "Daily entries beyond the calibrated 8EMA extension band in the mid/large-cap study universe.",
     "status": "current",
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "expected_session": "2026-12-28",
     "rows": [
-      {
-        "et_date": "2026-10-06",
-        "above": 79,
-        "below": 38,
-        "side_max": 79,
-        "side_max_side": "ABOVE",
-        "total": 117,
-        "universe_evaluated": 2091,
-        "universe_warm": 2089,
-        "themes_burning": 4,
-        "theme_names": [
-          "Cooling",
-          "Rare Earths",
-          "Grid and Power Equipment",
-          "Nuclear"
-        ],
-        "percentile_reached": 50,
-        "monster": false,
-        "trigger_kind": null,
-        "measured_at": "2026-10-06T20:00:41.802+00:00"
-      },
       {
         "et_date": "2026-10-07",
         "above": 19,
@@ -1173,6 +1152,26 @@
         "monster": false,
         "trigger_kind": null,
         "measured_at": "2026-12-28T21:00:24.432+00:00"
+      },
+      {
+        "et_date": "2026-12-29",
+        "above": 13,
+        "below": 11,
+        "side_max": 13,
+        "side_max_side": "ABOVE",
+        "total": 24,
+        "universe_evaluated": 2067,
+        "universe_warm": 2066,
+        "themes_burning": 3,
+        "theme_names": [
+          "Oil Shock",
+          "Oil Tanker Freight Squeeze",
+          "Rare Earths"
+        ],
+        "percentile_reached": null,
+        "monster": false,
+        "trigger_kind": null,
+        "measured_at": "2026-12-29T18:55:05.548+00:00"
       }
     ]
   },
@@ -1688,8 +1687,8 @@
   "calendar": {
     "definition": "Official U.S. macro release schedules plus the existing Finnhub-backed theme-member earnings calendar.",
     "window": {
-      "from": "2026-12-26T04:20:47.116Z",
-      "to": "2027-02-12T04:20:47.116Z"
+      "from": "2026-12-26T18:58:10.133Z",
+      "to": "2027-02-12T18:58:10.133Z"
     },
     "sources": [
       "BLS",
@@ -1700,12 +1699,12 @@
       {
         "source": "BLS",
         "mode": "last_verified",
-        "verified_at": "2026-12-28T21:36:37.458Z"
+        "verified_at": "2026-12-29T04:20:47.116Z"
       },
       {
         "source": "BEA",
         "mode": "live",
-        "verified_at": "2026-12-29T04:20:47.116Z"
+        "verified_at": "2026-12-29T18:58:10.133Z"
       },
       {
         "source": "Federal Reserve",
@@ -1963,6 +1962,48 @@
         "session": "AMC",
         "source": "finnhub",
         "eps_estimate": 5.8236,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-28T12:00:00-05:00",
+        "kind": "EARNINGS",
+        "title": "XOM earnings",
+        "ticker": "XOM",
+        "themes": [
+          "Oil Shock"
+        ],
+        "session": null,
+        "source": "finnhub",
+        "eps_estimate": 4.0008,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-28T16:05:00-05:00",
+        "kind": "EARNINGS",
+        "title": "CVX earnings",
+        "ticker": "CVX",
+        "themes": [
+          "Oil Shock"
+        ],
+        "session": "AMC",
+        "source": "finnhub",
+        "eps_estimate": 5.553,
+        "eps_actual": null,
+        "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-28T16:05:00-05:00",
+        "kind": "EARNINGS",
+        "title": "SOFI earnings",
+        "ticker": "SOFI",
+        "themes": [
+          "Fintech"
+        ],
+        "session": "AMC",
+        "source": "finnhub",
+        "eps_estimate": 0.2019,
         "eps_actual": null,
         "surprise_pct": null
       },
@@ -2572,6 +2613,23 @@
         ]
       },
       {
+        "name": "Fintech",
+        "events": [
+          {
+            "ticker": "SOFI",
+            "report_date": "2027-01-28",
+            "session": "AMC",
+            "eps_estimate": 0.2019,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          }
+        ]
+      },
+      {
         "name": "Grid and Power Equipment",
         "events": [
           {
@@ -2672,6 +2730,30 @@
             "source": "finnhub",
             "headlines": [],
             "transcript_status": "UNAVAILABLE"
+          },
+          {
+            "ticker": "CVX",
+            "report_date": "2027-01-28",
+            "session": "AMC",
+            "eps_estimate": 5.553,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
+          },
+          {
+            "ticker": "XOM",
+            "report_date": "2027-01-28",
+            "session": null,
+            "eps_estimate": 4.0008,
+            "eps_actual": null,
+            "surprise_pct": null,
+            "status": "SCHEDULED",
+            "source": "finnhub",
+            "headlines": [],
+            "transcript_status": "UNAVAILABLE"
           }
         ]
       },
@@ -2711,14 +2793,7 @@
             "surprise_pct": null,
             "status": "SCHEDULED",
             "source": "finnhub",
-            "headlines": [
-              {
-                "headline": "Virginia Credit Union Commits $100,000 to Support Roanoke County Career and Technology Center",
-                "source": "GlobeNewswire Inc.",
-                "published_at": "2026-12-22T11:00:00+00:00",
-                "source_tier": 1
-              }
-            ],
+            "headlines": [],
             "transcript_status": "UNAVAILABLE"
           }
         ]
