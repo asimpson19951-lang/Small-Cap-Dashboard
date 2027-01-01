@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T18:54:34.025Z",
+  "generated_at": "2027-01-01T03:02:47.439Z",
   "breadth": {
     "source": "monster_day_breadth",
     "definition": "Daily entries beyond the calibrated 8EMA extension band in the mid/large-cap study universe.",
     "status": "current",
     "as_of": "2026-12-31",
-    "expected_session": "2026-12-30",
+    "expected_session": "2026-12-31",
     "rows": [
       {
         "et_date": "2026-10-09",
@@ -1158,11 +1158,11 @@
       },
       {
         "et_date": "2026-12-31",
-        "above": 6,
-        "below": 152,
-        "side_max": 152,
+        "above": 5,
+        "below": 101,
+        "side_max": 101,
         "side_max_side": "BELOW",
-        "total": 158,
+        "total": 106,
         "universe_evaluated": 2068,
         "universe_warm": 2065,
         "themes_burning": 3,
@@ -1174,7 +1174,7 @@
         "percentile_reached": 75,
         "monster": false,
         "trigger_kind": null,
-        "measured_at": "2026-12-31T18:51:54.66+00:00"
+        "measured_at": "2026-12-31T21:05:05.743+00:00"
       }
     ]
   },
@@ -1183,7 +1183,7 @@
     "definition": "Distinct RTH HOD/LOD re-anchors after the opening session anchor; delayed board rail, not a market-wide execution feed.",
     "status": "stale",
     "as_of": "2026-12-22",
-    "expected_session": "2026-12-30",
+    "expected_session": "2026-12-31",
     "et_date": "2026-12-22",
     "latest_bar": "2026-12-22T20:44:00.000Z",
     "median_lag_sec": 881,
@@ -1690,24 +1690,25 @@
   "calendar": {
     "definition": "Official U.S. macro release schedules plus the existing Finnhub-backed theme-member earnings calendar.",
     "window": {
-      "from": "2026-12-28T18:54:34.025Z",
-      "to": "2027-02-14T18:54:34.025Z"
+      "from": "2026-12-29T03:02:47.439Z",
+      "to": "2027-02-15T03:02:47.439Z"
     },
     "sources": [
       "BLS",
       "finnhub",
+      "BEA",
       "Federal Reserve"
     ],
     "source_status": [
       {
         "source": "BLS",
         "mode": "last_verified",
-        "verified_at": "2026-12-31T02:56:33.133Z"
+        "verified_at": "2026-12-31T18:54:34.025Z"
       },
       {
         "source": "BEA",
         "mode": "live",
-        "verified_at": "2026-12-31T18:54:34.025Z"
+        "verified_at": "2027-01-01T03:02:47.439Z"
       },
       {
         "source": "Federal Reserve",
@@ -1743,6 +1744,13 @@
         "title": "Employment Situation",
         "source": "BLS",
         "source_url": "https://www.bls.gov/schedule/news_release/bls.ics"
+      },
+      {
+        "starts_at": "2027-01-08T08:30:00-05:00",
+        "kind": "MACRO",
+        "title": "U.S. International Trade in Goods and Services, October 2025",
+        "source": "BEA",
+        "source_url": "https://www.bea.gov/news/schedule/full"
       },
       {
         "starts_at": "2027-01-13T08:30:00-05:00",
@@ -1820,6 +1828,27 @@
         "eps_estimate": 0.7447,
         "eps_actual": null,
         "surprise_pct": null
+      },
+      {
+        "starts_at": "2027-01-22T08:30:00-05:00",
+        "kind": "MACRO",
+        "title": "Gross Domestic Product, 3rd Quarter 2025 (Updated Estimate), GDP by Industry, and Corporate Profits (Revised)",
+        "source": "BEA",
+        "source_url": "https://www.bea.gov/news/schedule/full"
+      },
+      {
+        "starts_at": "2027-01-22T10:00:00-05:00",
+        "kind": "MACRO",
+        "title": "Personal Income and Outlays, October and November 2025",
+        "source": "BEA",
+        "source_url": "https://www.bea.gov/news/schedule/full"
+      },
+      {
+        "starts_at": "2027-01-23T08:30:00-05:00",
+        "kind": "MACRO",
+        "title": "Gross Domestic Product by State and Personal Income by State, 3rd Quarter 2025",
+        "source": "BEA",
+        "source_url": "https://www.bea.gov/news/schedule/full"
       },
       {
         "starts_at": "2027-01-25T12:00:00-05:00",
@@ -2018,6 +2047,13 @@
         "source_url": "https://www.bls.gov/schedule/news_release/bls.ics"
       },
       {
+        "starts_at": "2027-01-29T08:30:00-05:00",
+        "kind": "MACRO",
+        "title": "U.S. International Trade in Goods and Services, November 2025",
+        "source": "BEA",
+        "source_url": "https://www.bea.gov/news/schedule/full"
+      },
+      {
         "starts_at": "2027-02-02T10:00:00-05:00",
         "kind": "MACRO",
         "title": "Job Openings and Labor Turnover Survey",
@@ -2030,37 +2066,16 @@
         "title": "Productivity and Costs (P)",
         "source": "BLS",
         "source_url": "https://www.bls.gov/schedule/news_release/bls.ics"
+      },
+      {
+        "starts_at": "2027-02-05T08:30:00-05:00",
+        "kind": "MACRO",
+        "title": "Gross Domestic Product by County and Personal Income by County, 2024",
+        "source": "BEA",
+        "source_url": "https://www.bea.gov/news/schedule/full"
       }
     ],
     "earnings_all": [
-      {
-        "ticker": "DVLT",
-        "report_date": "2026-12-30",
-        "session": null,
-        "market_cap": 144928585.123,
-        "eps_estimate": -0.0306
-      },
-      {
-        "ticker": "NIPG",
-        "report_date": "2026-12-30",
-        "session": null,
-        "market_cap": 93482400,
-        "eps_estimate": null
-      },
-      {
-        "ticker": "SJ",
-        "report_date": "2026-12-30",
-        "session": null,
-        "market_cap": 29299309.92,
-        "eps_estimate": null
-      },
-      {
-        "ticker": "YMT",
-        "report_date": "2026-12-30",
-        "session": null,
-        "market_cap": 862593.51,
-        "eps_estimate": null
-      },
       {
         "ticker": "BRW",
         "report_date": "2026-12-31",
@@ -2540,6 +2555,20 @@
       {
         "ticker": "WNDW",
         "report_date": "2027-01-07",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "ACP",
+        "report_date": "2027-01-08",
+        "session": null,
+        "market_cap": null,
+        "eps_estimate": null
+      },
+      {
+        "ticker": "LQWC",
+        "report_date": "2027-01-08",
         "session": null,
         "market_cap": null,
         "eps_estimate": null
