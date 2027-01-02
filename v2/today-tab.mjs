@@ -393,6 +393,8 @@ const CSS = `
 }
 #view-today .ex-rot-lane {
   display: flex; align-items: center; gap: 5px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; min-width: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 92%, transparent 100%);
 }
 #view-today .ex-rot-lane::-webkit-scrollbar { display: none; }
 #view-today .ex-rot-div { width: 1px; height: 20px; background: #242933; }
@@ -573,6 +575,14 @@ const CSS = `
 #view-today .gamma-cell { background: #14171c; border: 1px solid #22262f; border-radius: 4px; padding: 5px 6px; min-width: 0; }
 #view-today .gamma-cell .k { display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.03em; color: #8d949e; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #view-today .gamma-cell .v { display: block; font-size: 11.5px; font-weight: 700; color: #e6e8ec; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+@media (max-width: 860px) {
+  #view-today .ex-shell { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+  #view-today .ex-grid3 { display: flex !important; flex-direction: column !important; flex: none !important; height: auto !important; gap: 10px !important; }
+  #view-today .ex-rail { max-height: 210px; min-height: 150px; flex: none !important; }
+  #view-today .ex-center { overflow: visible !important; flex: none !important; height: auto !important; }
+  #view-today .td-chart { min-height: 340px !important; height: 340px !important; flex: none !important; }
+  #view-today .ex-dossier { overflow: visible !important; padding-right: 0; flex: none !important; height: auto !important; }
+}
 #view-today .gamma-cell .sub { display: block; font-size: 10px; color: #9aa1a9; margin-top: 1px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 #view-today .gamma-pos { color: #26c16a !important; }
 #view-today .gamma-neg { color: #f23645 !important; }
@@ -1132,7 +1142,7 @@ if (hasDom) {
           : (hiFlag ? ' ⚠ CHECK' : (warnFlag && tier === 'SC' ? ' ⚠' : ''));
         origEl.hidden = false;
         origEl.className = `orig-pill ${hiFlag ? 'flag-high' : (warnFlag ? 'flag-warn' : '')}`;
-        origEl.textContent = `${o.flag} ${o.code}${warnTag}`;
+        origEl.textContent = `${o.code}${warnTag}`;
         origEl.title = `${o.label} · Click for Officers, Board of Directors & Origin Checks`;
       } else if (S.edgarPending.has(t)) {
         origEl.hidden = false;
@@ -1163,15 +1173,20 @@ if (hasDom) {
         `<span>RSI 14 <b style="color:#fff">${rsiVal != null ? rsiVal.toFixed(1) : 'n/a'}</b></span>`;
     }
 
-    // Center bottom 2-Yr Stretch Range Gauge
+    // Center bottom 2-Yr Stretch Range Gauge (hide when n/a to give chart extra vertical room)
     const rngEl = $('exRange');
     if (rngEl) {
       const lo = fin(r?.lo ?? m?.lo), hi = fin(r?.hi ?? m?.hi);
-      const pctPos = lo != null && hi != null && x8 != null ? Math.max(0, Math.min(100, ((x8 - lo) / (hi - lo || 1)) * 100)) : 50;
-      rngEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="mu">2-Yr Stretch Range: <b style="color:#e6e8ec">${xa(lo)} to ${xa(hi)}</b></span>
-        <span>Now: <b class="ema-c">${xa(x8)}</b> · 2-Yr Pctl: <b class="${r?.ext ? 'warn' : ''}">${pctlText({ pc: r?.pc ?? m?.pc, x8, lo, hi, ext: r?.ext })}</b></span>
-      </div><div class="range-bar"><div class="range-dot" style="left:${pctPos.toFixed(1)}%"></div></div>`;
+      if (lo == null && hi == null) {
+        rngEl.hidden = true;
+      } else {
+        rngEl.hidden = false;
+        const pctPos = lo != null && hi != null && x8 != null ? Math.max(0, Math.min(100, ((x8 - lo) / (hi - lo || 1)) * 100)) : 50;
+        rngEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="mu">2-Yr Stretch Range: <b style="color:#e6e8ec">${xa(lo)} to ${xa(hi)}</b></span>
+          <span>Now: <b class="ema-c">${xa(x8)}</b> · 2-Yr Pctl: <b class="${r?.ext ? 'warn' : ''}">${pctlText({ pc: r?.pc ?? m?.pc, x8, lo, hi, ext: r?.ext })}</b></span>
+        </div><div class="range-bar"><div class="range-dot" style="left:${pctPos.toFixed(1)}%"></div></div>`;
+      }
     }
 
     // RIGHT DOSSIER (Cap-Aware! Trade Ideas / Off-Watchlist puts Company + Dilution + Social Arb right at the top!)
@@ -1183,7 +1198,7 @@ if (hasDom) {
       const coName = r?.name || m?.name || ed?.companyName || ed?.name || null;
       const coSic = ed?.sicDescription || r?.indName || m?.indName || r?.secName || m?.secName || null;
       const hq = ed?.origin?.hq;
-      const hqTxt = hq ? `${hq.flag || '🌐'} ${[hq.city, hq.state || hq.name].filter(Boolean).join(', ')}` : (ed?.origin?.label || (S.edgarPending.has(t) ? 'Checking SEC…' : 'n/a'));
+      const hqTxt = hq ? `${[hq.city, hq.state || hq.name].filter(Boolean).join(', ')}${hq.code ? ' (' + hq.code + ')' : ''}` : (ed?.origin?.label || (S.edgarPending.has(t) ? 'Checking SEC…' : 'n/a'));
       const filerTxt = ed?.origin ? (ed.origin.isFpi ? 'Foreign (20-F/6-K)' : 'US Domestic (10-K/Q)') : 'n/a';
       if (offWatch || S.tiLookup || (ed && !ed.error)) {
         blocks.push(`<div class="panel ex-card" style="border-left:2px solid #c9b56c">
@@ -1231,7 +1246,7 @@ if (hasDom) {
         if (r?.dil) secHtml += `<div style="margin-top:4px;color:#cfd3d8"><b>Verified DB (${esc(r.dil.date)}):</b> ${esc(r.dil.short)}</div>`;
         if (ed && !ed.error && ed.origin?.flags?.some((f) => f.level === 'high' || f.level === 'warn')) {
           const topF = ed.origin.flags.find((f) => f.level === 'high') || ed.origin.flags[0];
-          secHtml += `<div style="margin-top:5px;color:${topF.level === 'high' ? '#df858c' : '#d9c578'}"><b>${ed.origin.flag} Origin Flag:</b> ${esc(topF.label)}</div>`;
+          secHtml += `<div style="margin-top:5px;color:${topF.level === 'high' ? '#df858c' : '#d9c578'}"><b>[${esc(ed.origin.code || 'FLAG')}] Origin Flag:</b> ${esc(topF.label)}</div>`;
         }
         const snippetHtml = ed && !ed.error ? renderOfferingSnippet(ed.offeringSnippet) : '';
         const form4BarHtml = ed && !ed.error ? renderForm4SummaryBar(ed.form4Summary) : '';

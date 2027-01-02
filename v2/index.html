@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="application-build" content="V2.28.7">
+  <meta name="application-build" content="V2.28.8">
   <meta name="color-scheme" content="dark">
   <title>Mean Reversion Radar — V3</title>
   <link rel="manifest" href="../manifest.json">
@@ -55,7 +55,7 @@
          do nothing; app.js sends a deep link, hash or Back / Forward entry for a hidden tab to Watchlist. Nothing else is
          removed: the hidden tabs' panels and code stay. To bring a tab back, add its data-view id to the list. To bring
          all 12 back, delete this script. -->
-    <script>window.RADAR_VISIBLE_TABS = ['today', 'breadth', 'social', 'smartmoney', 'gamma', 'calendar'];
+    <script>window.RADAR_VISIBLE_TABS = ['today', 'breadth', 'social', 'calendar'];
 (function (keep) { var b = document.querySelectorAll('.view-tab[data-view]'); for (var i = 0; i < b.length; i++) if (keep.indexOf(b[i].getAttribute('data-view')) < 0) b[i].parentNode.removeChild(b[i]); })(window.RADAR_VISIBLE_TABS);</script>
 
     <main>
@@ -343,7 +343,7 @@
   <script type="module" src="./shortvol-tab.mjs?v=V2.28.4"></script>
   <script type="module" src="./rs-rotation.mjs?v=V2.28.4"></script>
   <script type="module" src="./rc2-t1.mjs?v=V2.28.4"></script>
-  <script type="module" src="./today-tab.mjs?v=V2.28.7"></script>
+  <script type="module" src="./today-tab.mjs?v=V2.28.8"></script>
 <script type="module" src="./social-tab.mjs?v=V2.28.5"></script>
 <script type="module" src="./calendar-tab.mjs?v=V2.28.4"></script>
   <script type="module" src="./phone.mjs?v=V2.28.4"></script>
