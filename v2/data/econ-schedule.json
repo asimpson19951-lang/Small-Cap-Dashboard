@@ -1,5 +1,5 @@
 {
-  "built_at": "2027-01-01T04:59:58.239Z",
+  "built_at": "2027-01-02T04:55:08.566Z",
   "source": "agency release calendars (Census, BEA, Federal Reserve, UMich, Conference Board; DOL = Thursday rule)",
   "note": "BLS rows are in bls-schedule.json. Consensus is not here (no allowed source). All times US Eastern in starts_at.",
   "sources": {
@@ -7,42 +7,60 @@
       "url": "https://www.census.gov/retail/release_schedule.html",
       "http": 200,
       "rows": 15,
-      "checked_at": "2027-01-01T04:59:58.239Z"
+      "checked_at": "2027-01-02T04:55:08.566Z"
     },
     "BEA": {
       "url": "https://www.bea.gov/news/schedule",
       "http": 200,
-      "rows": 0,
-      "checked_at": "2027-01-01T04:59:58.239Z"
+      "rows": 24,
+      "checked_at": "2027-01-02T04:55:08.566Z"
     },
     "Federal Reserve": {
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "http": 200,
       "rows": 16,
-      "checked_at": "2027-01-01T04:59:58.239Z"
+      "checked_at": "2027-01-02T04:55:08.566Z"
     },
     "UMich": {
       "url": "https://www.sca.isr.umich.edu/",
       "http": 200,
       "rows": 1,
-      "checked_at": "2027-01-01T04:59:58.239Z"
+      "checked_at": "2027-01-02T04:55:08.566Z"
     },
     "Conference Board": {
       "url": "https://www.conference-board.org/topics/consumer-confidence",
       "http": 200,
       "rows": 1,
-      "checked_at": "2027-01-01T04:59:58.239Z"
+      "checked_at": "2027-01-02T04:55:08.566Z"
     },
     "DOL": {
       "url": "https://www.dol.gov/ui/data.pdf",
       "http": 403,
       "note": "dol.gov and its robots.txt answered HTTP 403 to a plain-UA client on Nov 24 2026; dates below are the Thursday rule, NOT read from a DOL calendar",
       "rows": 13,
-      "checked_at": "2027-01-01T04:59:58.239Z"
+      "checked_at": "2027-01-02T04:55:08.566Z"
     }
   },
   "carried_rows": 13,
   "events": [
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-01-28T08:30:00-05:00",
+      "title": "GDP (Advance Estimate), 4th Quarter and Year 2026"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-01-28T08:30:00-05:00",
+      "title": "Personal Income and Outlays, December 2026 (includes PCE price index)"
+    },
     {
       "kind": "MACRO",
       "source": "Federal Reserve",
@@ -51,6 +69,24 @@
       "verified": true,
       "starts_at": "2026-01-28T14:00:00-05:00",
       "title": "FOMC Rate Decision (meeting January 27-28, statement time 12:00 PM MT is the usual convention, not printed on the page)"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-02-25T08:30:00-05:00",
+      "title": "GDP (Second Estimate), 4th Quarter and Year 2026"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-02-25T08:30:00-05:00",
+      "title": "Personal Income and Outlays, January 2027 (includes PCE price index)"
     },
     {
       "kind": "MACRO",
@@ -63,12 +99,66 @@
     },
     {
       "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-03-31T08:30:00-04:00",
+      "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 4th Quarter and Year 2026"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-03-31T08:30:00-04:00",
+      "title": "Personal Income and Outlays, February 2027 (includes PCE price index)"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-04-29T08:30:00-04:00",
+      "title": "GDP (Advance Estimate), 1st Quarter 2027"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-04-29T08:30:00-04:00",
+      "title": "Personal Income and Outlays, March 2027 (includes PCE price index)"
+    },
+    {
+      "kind": "MACRO",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "basis": "agency page",
       "verified": true,
       "starts_at": "2026-04-29T14:00:00-04:00",
       "title": "FOMC Rate Decision (meeting April 28-29, statement time 12:00 PM MT is the usual convention, not printed on the page)"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-05-27T08:30:00-04:00",
+      "title": "GDP (Second Estimate) and Corporate Profits, 1st Quarter 2027"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-05-27T08:30:00-04:00",
+      "title": "Personal Income and Outlays, April 2027 (includes PCE price index)"
     },
     {
       "kind": "MACRO",
@@ -81,12 +171,66 @@
     },
     {
       "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-06-25T08:30:00-04:00",
+      "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 1st Quarter 2027"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-06-25T08:30:00-04:00",
+      "title": "Personal Income and Outlays, May 2027 (includes PCE price index)"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-07-29T08:30:00-04:00",
+      "title": "GDP (Advance Estimate), 2nd Quarter 2027"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-07-29T08:30:00-04:00",
+      "title": "Personal Income and Outlays, June 2027 (includes PCE price index)"
+    },
+    {
+      "kind": "MACRO",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "basis": "agency page",
       "verified": true,
       "starts_at": "2026-07-29T14:00:00-04:00",
       "title": "FOMC Rate Decision (meeting July 28-29, statement time 12:00 PM MT is the usual convention, not printed on the page)"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-08-25T08:30:00-04:00",
+      "title": "GDP (Second Estimate) and Corporate Profits, 2nd Quarter 2027"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-08-25T08:30:00-04:00",
+      "title": "Personal Income and Outlays, July 2027 (includes PCE price index)"
     },
     {
       "kind": "MACRO",
@@ -99,12 +243,48 @@
     },
     {
       "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-09-30T08:30:00-04:00",
+      "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 2nd Quarter 2027; State Consumer Spending, 2026"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-09-30T08:30:00-04:00",
+      "title": "Personal Income and Outlays, August 2027 (includes PCE price index)"
+    },
+    {
+      "kind": "MACRO",
       "source": "Census",
       "source_url": "https://www.census.gov/retail/release_schedule.html",
       "basis": "agency page",
       "verified": true,
       "starts_at": "2026-10-15T08:30:00-04:00",
       "title": "Advance Monthly Retail Trade (September 2026 data)"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-10-28T08:30:00-04:00",
+      "title": "GDP (Advance Estimate), 3rd Quarter 2027"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-10-28T08:30:00-04:00",
+      "title": "Personal Income and Outlays, September 2027 (includes PCE price index)"
     },
     {
       "kind": "MACRO",
@@ -132,6 +312,24 @@
       "verified": false,
       "starts_at": "2026-11-19T08:30:00-05:00",
       "title": "Unemployment Insurance Weekly Claims (jobless claims)"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-11-24T08:30:00-05:00",
+      "title": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2027"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-11-24T08:30:00-05:00",
+      "title": "Personal Income and Outlays, October 2027 (includes PCE price index)"
     },
     {
       "kind": "MACRO",
@@ -222,6 +420,24 @@
       "verified": true,
       "starts_at": "2026-12-18T10:00:00-05:00",
       "title": "University of Michigan Consumer Sentiment (Final December)"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-12-22T08:30:00-05:00",
+      "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2027"
+    },
+    {
+      "kind": "MACRO",
+      "source": "BEA",
+      "source_url": "https://www.bea.gov/news/schedule",
+      "basis": "agency page",
+      "verified": true,
+      "starts_at": "2026-12-22T08:30:00-05:00",
+      "title": "Personal Income and Outlays, November 2027 (includes PCE price index)"
     },
     {
       "kind": "MACRO",
